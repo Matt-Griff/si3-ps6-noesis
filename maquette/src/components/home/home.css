@@ -1,0 +1,16 @@
+#home{
+    background-color: #D6E6F2;
+    height: 100vh;
+    width: 100vw;
+}
+
+.slider{
+    display: flex;
+    gap: 10px;
+    padding-left: 2vw;
+}
+
+.game-title{
+    padding-left: 2vw;
+    margin-bottom: 0.5em;
+}

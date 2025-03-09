@@ -1,0 +1,35 @@
+#buttons {
+    display: flex;
+    width: 100vw;
+    height: 100px;
+    gap: 100px;
+    align-items: center;
+    background-color: #6EA8D6;
+    justify-content: center;
+}
+
+.nav-icon{
+    width: 80px;
+    height: 80px;
+}
+
+#buttons>.nav-icon:hover{
+    background-color: #4A86C5;
+    border-radius: 5px;
+}
+
+#logo{
+    position: absolute;
+    top: 10px;
+    left: 20px;
+}
+
+#gear {
+    position: absolute;
+    top: 10px;
+    right: 20px; 
+}
+
+.navbar{
+    position:-webkit-sticky; position:sticky; top:0;
+}

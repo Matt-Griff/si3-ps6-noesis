@@ -1,0 +1,11 @@
+.game-icon{
+    border-radius: 10px;
+    height: 224px;
+    width: 400px;
+}
+
+.game-component{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
