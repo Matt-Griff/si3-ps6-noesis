@@ -8,9 +8,10 @@
     display: flex;
     gap: 10px;
     padding-left: 2vw;
+    margin-bottom: 5vh;
 }
 
-.game-title{
+.section-title{
     padding-left: 2vw;
     margin-bottom: 0.5em;
 }

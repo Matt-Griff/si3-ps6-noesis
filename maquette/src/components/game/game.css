@@ -6,6 +6,29 @@
 
 .game-component{
     display: flex;
+    transition: transform .2s;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
+    background-color: #0ec3f6;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.game-component:hover{
+    transform: scale(1.1);
+    position: relative;
+    z-index: 9999;
+}
+
+.game-title{
+    margin-left: 5px;
+    margin-top: 5px;
+}
+
+.game-description{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 395px;
+    margin-left: 5px;
 }
