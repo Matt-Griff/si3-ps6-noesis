@@ -1,5 +1,5 @@
 body {
-    font-family: 'Georgia', sans-serif;
+    font-family: 'Roboto', sans-serif;
     background-color: #f9f5ec;
     text-align: center;
     padding: 20px;
@@ -136,7 +136,7 @@ body {
     padding: 8px 20px;
     font-size: 18px;
     border: none;
-    font-family: 'Lexend', sans-serif;
+    font-family: 'Roboto', sans-serif;
     border-radius: 5px;
     height: 50px;
     cursor: pointer;
@@ -154,7 +154,7 @@ body {
     border: none;
     border-radius: 5px;
     height: 50px;
-    font-family: 'Lexend', sans-serif;
+    font-family: 'Roboto', sans-serif;
     cursor: pointer;
     transition: background-color 0.3s ease, transform 0.2s ease;
     width: 150px; 
@@ -180,7 +180,7 @@ body {
     background-color: darkgreen; 
     padding: 0; 
     font-size: 16px;
-    font-family: 'Lexend', sans-serif;
+    font-family: 'Roboto', sans-serif;
     font-weight: bold;
     border: none;
     border-radius: 50%; 
