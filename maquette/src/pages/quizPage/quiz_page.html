@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend&display=swap" rel="stylesheet">
+    <title>Quiz Mémoire</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <matrio path="components/Navbar/Navbar"></matrio>
+
+    <div class="main-container">
+        <!-- Quiz Container -->
+        <div class="quiz-container">
+            <div class="container-quiz">
+                <h1>Quiz du jour</h1>
+                <div class="question-quiz">Quelle est la capitale de la France ?</div>
+                <div class="answers-quiz">
+                    <button class="answer-btn-quiz top-left">
+                        <img src="assets/rome.jpg" alt="Rome">
+                        <span>A. Rome</span>
+                    </button>
+                    <button class="answer-btn-quiz top-right">
+                        <img src="assets/barcelone.jpg" alt="Barcelone">
+                        <span>B. Barcelone</span>
+                    </button>
+                    <button class="answer-btn-quiz bottom-left">
+                        <img src="assets/paris.jpg" alt="Paris">
+                        <span>C. Paris</span>
+                    </button>
+                    <button class="answer-btn-quiz bottom-right">
+                        <img src="assets/berlin.jpg" alt="Berlin">
+                        <span>D. Berlin</span>
+                    </button>
+                    <button class="validate-btn-quiz">Valider</button>
+                </div>
+                <div class="buttons-container-quiz">
+                    <div class="precedent-container-quiz">
+                        <button class="answer-btn-quiz precedent-btn">Précédent</button>
+                    </div>
+                    <div class="skip-container-quiz">
+                        <button class="answer-btn-quiz skip-btn">Passer</button>
+                    </div>
+                </div>
+                <div class="progress-quiz">
+                    <div class="progress-bar-quiz"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <matrio path="components/quiz_evolution_bar/quiz_evolution_bar"></matrio>
+</body>
+</html>
