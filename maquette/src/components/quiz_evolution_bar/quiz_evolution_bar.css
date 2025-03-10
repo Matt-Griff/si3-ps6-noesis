@@ -1,0 +1,56 @@
+.sidebar {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 250px;
+    flex-shrink:0;
+    height: 100%;
+    margin-top: 80px;
+    position: absolute; 
+    top: 20px;
+    right: 20px; 
+}
+
+.evolution {
+    margin-bottom: 20px;
+}
+
+.progress-evolution {
+    width: 100%;
+    background-color: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress-bar-evolution {
+    height: 10px;
+    background-color: #0056b3;
+    border-radius: 10px;
+}
+
+.question-links {
+    margin-top: 20px;
+}
+
+.question-numbers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); 
+    gap: 10px;
+}
+
+.question-link {
+    background-color: #0056b3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.question-link:hover {
+    background-color: lightskyblue;
+    transform: scale(1.05);
+}
