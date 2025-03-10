@@ -4,8 +4,9 @@
     height: 100px;
     gap: 100px;
     align-items: center;
-    background-color: #6EA8D6;
+    background-color: #f5f5f5;
     justify-content: center;
+    border-bottom: solid #bdbdbd;
 }
 
 .nav-icon{
@@ -13,9 +14,16 @@
     height: 80px;
 }
 
-#buttons>.nav-icon:hover{
-    background-color: #4A86C5;
+#buttons>.nav-element:hover{
+    background-color: #a8a9ff;
     border-radius: 5px;
+}
+
+.nav-element{
+    display: flex;
+    align-items: center;
+    padding-right: 10px;
+    gap: 5px;
 }
 
 #logo{
