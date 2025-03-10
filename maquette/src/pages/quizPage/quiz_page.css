@@ -1,29 +1,28 @@
 body {
     font-family: 'Roboto', sans-serif;
     background-color: #f9f5ec;
-    text-align: center;
-    padding: 20px;
     margin: 0;
     color: #333;
 }
 
 
 .container-quiz {
-    max-width: 750px;
-    margin: 80px 0 20px 50px; 
+    width: calc(100vw - 250px - 140px);
+    height: calc(100vh - 180px);
     background: white;
-    padding: 20px;
+    text-align: center;
     border-radius: 10px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     animation: fadeIn 1s ease-in-out;
+    margin-left: 20px;
+    margin-right: 20px;
+    margin-top: 20px;
+    padding: 20px;
 }
 
 .main-container {
     display: flex;
-    justify-content: space-between; 
-    gap: 20px; 
-    padding: 20px;
-    margin-top: 80px; 
+    justify-content: space-between;  
     height: calc(100vh - 100px);
 }
 
@@ -224,17 +223,6 @@ body {
     to {
         width: 30%;
     }
-}
-
-.sidebar {
-    background-color: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    width: 300px;
-    flex-shrink:0;
-    height: 100%;
-    margin-top: 80px;
 }
 
 .evolution {
