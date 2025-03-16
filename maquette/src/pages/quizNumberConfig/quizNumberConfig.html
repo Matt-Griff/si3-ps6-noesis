@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuizNumber</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Roboto"
+    />
+  </head>
+  <body>
+    <matrio path="components/navbar/navbar"> </matrio>
+    <div class="quizNumberConfig">
+      <div id="configContainer1">
+        <div class="configTitle">
+          <div class="configContainerTitle">Configuration : QuizNumber</div>
+        </div>
+      </div>
+      <div id="configContainer2">
+        <div class="configSettings">
+          <div class="configSettingsTitle">
+            <div class="configContainerTitle">Pré-configuration</div>
+          </div>
+          <div class="configSettingsDescription">
+            Stade de la maladie d'Alzheimer
+          </div>
+          <div class="configContainerParam">
+            <div>
+              <input type="radio" id="quizNumber" name="quizNumber" value="1" />
+              <label for="quizNumber">2 - 3</label>
+            </div>
+            <div>
+              <input type="radio" id="quizNumber" name="quizNumber" value="2" />
+              <label for="quizNumber">4 - 5</label>
+            </div>
+            <div>
+              <input type="radio" id="quizNumber" name="quizNumber" value="3" />
+              <label for="quizNumber">6 - 7</label>
+            </div>
+            <div>
+              <input type="radio" id="quizNumber" name="quizNumber" value="4" />
+              <label for="quizNumber">Personnalise</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="configContainer3">
+        <div class="configAide">
+          <div class="configSettingsTitle">
+            <div class="configContainerTitle">Aides</div>
+          </div>
+          <div class="configAideParam">
+            <input type="checkbox" id="aide" name="aide" value="1" />
+            <label for="aide"
+              >Réaffichage des nombres après 1 minute pour 20 secondes.
+            </label>
+          </div>
+          <div class="configAideParam">
+            <input type="checkbox" id="temps" name="temps" value="1" />
+            <label for="temps"
+              >Suppression de toutes les mauvaises réponses, en conservant une
+              seule.</label
+            >
+          </div>
+        </div>
+      </div>
+      <div id="configContainer4">
+        <div class="configTailleTexte">
+          <div class="configSettingsTitle">
+            <div class="configContainerTitle">Taille du texte</div>
+          </div>
+          <div class="configTailleTexteParam">
+            <input type="radio" id="tailleTexte" name="tailleTexte" value="1" />
+            <label for="tailleTexte">Normal</label>
+            <input type="radio" id="tailleTexte" name="tailleTexte" value="2" />
+            <label for="tailleTexte">Grande</label>
+            <input type="radio" id="tailleTexte" name="tailleTexte" value="3" />
+            <label for="tailleTexte">Tres grande</label>
+          </div>
+        </div>
+      </div>
+      <div id="configContainer12">
+        <div class="buttonContainer"> 
+          <button id="backButton" class="backButton">Retour</button>
+          <button id="saveButton" class="saveButton">Sauvegarder</button>
+        </div>
+      </div>
+      <div id="configContainer6">
+        <div class="config1">
+          <div class="configSettingsTitle">
+            <div class="configContainerTitle"> Nombre de seconde visibles où les nombres vont être visibles
+            </div>
+          </div>
+          <div class="configContainerParam">
+            <div class="configParamButton color1">
+              <input
+                type="radio"
+                id="seconde1"
+                name="seconde"
+                value="1"
+                checked
+              />
+              <label for="seconde1">1 min</label>
+            </div>
+            <div class="configParamButton color2">
+              <input type="radio" id="seconde2" name="seconde" value="2" />
+              <label for="seconde2">30 s</label>
+            </div>
+            <div class="configParamButton color3">
+              <input type="radio" id="seconde3" name="seconde" value="3" />
+              <label for="seconde3">15 s</label>
+            </div>
+            <div class="configParamButton">
+              <input
+                type="number"
+                id="secondeCustom"
+                name="seconde"
+                placeholder="Personnalisé"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="configContainer7">
+        <div class="config1">
+          <div class="configSettingsTitle">
+            <div class="configContainerTitle">Nombre de chiffres à mémoriser</div>
+          </div>
+          <div class="configContainerParam">
+            <div class="configParamButton color1">
+              <input
+                type="radio"
+                id="chiffre1"
+                name="chiffre"
+                value="2"
+                checked
+              />
+              <label for="chiffre1">2</label>
+            </div>
+            <div class="configParamButton color2">
+              <input type="radio" id="chiffre2" name="chiffre" value="4" />
+              <label for="chiffre2">4</label>
+            </div>
+            <div class="configParamButton color3">
+              <input type="radio" id="chiffre3" name="chiffre" value="8" />
+              <label for="chiffre3">8</label>
+            </div>
+            <div class="configParamButton">
+              <input
+                type="number"
+                id="chiffreCustom"
+                name="chiffre"
+                placeholder="Personnalisé"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="configContainer8">
+        <div class="config1">
+          <div class="configSettingsTitle">
+            <div class="configContainerTitle">Taille des nombres</div>
+          </div>
+          <div class="configContainerParam">
+            <div class="configParamButton color1">
+              <input
+                type="radio"
+                id="taille1"
+                name="taille"
+                value="1"
+                checked
+              />
+              <label for="taille1">1</label>
+            </div>
+            <div class="configParamButton color2">
+              <input type="radio" id="taille2" name="taille" value="2" />
+              <label for="taille2">2</label>
+            </div>
+            <div class="configParamButton color3">
+              <input type="radio" id="taille3" name="taille" value="3" />
+              <label for="taille3">3</label>
+            </div>
+            <div class="configParamButton">
+              <input
+                type="number"
+                id="tailleCustom"
+                name="taille"
+                placeholder="4"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="configContainer9">
+        <div class="config1">
+          <div class="configSettingsTitle">
+            <div class="configContainerTitle">Nombre de tentatives</div>
+          </div>
+          <div class="configContainerParam">
+            <div class="configParamButton color1">
+              <input
+                type="radio"
+                id="tentative1"
+                name="tentative"
+                value="3"
+                checked
+              />
+              <label for="tentative1">3</label>
+            </div>
+            <div class="configParamButton color2">
+              <input type="radio" id="tentative2" name="tentative" value="2" />
+              <label for="tentative2">2</label>
+            </div>
+            <div class="configParamButton color3">
+              <input type="radio" id="tentative3" name="tentative" value="1" />
+              <label for="tentative3">1</label>
+            </div>
+            <div class="configParamButton">
+              <input
+                type="number"
+                id="tentativeCustom"
+                name="tentative"
+                placeholder="Personnalisé"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="configContainer10">
+        <div class="config1">
+          <div class="configSettingsTitle">
+            <div class="configContainerTitle">Nombre de réponse</div>
+          </div>
+          <div class="configContainerParam">
+            <div class="configParamButton color1">
+              <input
+                type="radio"
+                id="reponse1"
+                name="reponse"
+                value="2"
+                checked
+              />
+              <label for="reponse1">2</label>
+            </div>
+            <div class="configParamButton color2">
+              <input type="radio" id="reponse2" name="reponse" value="3" />
+              <label for="reponse2">3</label>
+            </div>
+            <div class="configParamButton color3">
+              <input type="radio" id="reponse3" name="reponse" value="4" />
+              <label for="reponse3">4</label>
+            </div>
+            <div class="configParamButton">
+              <input
+                type="number"
+                id="reponseCustom"
+                name="reponse"
+                placeholder="Personnalisé"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
