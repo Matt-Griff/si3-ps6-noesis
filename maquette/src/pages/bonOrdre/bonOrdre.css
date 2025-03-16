@@ -1,0 +1,116 @@
+.main-container-bon-ordre {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  width: 700px;
+  margin-top: 30px;
+}
+
+.quiz-container-bon-ordre {
+  text-align: center;
+}
+
+.question-bon-ordre {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #444;
+}
+
+.zone-global-bon-ordre {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.zone-mots-disponibles, .zone-classement {
+  flex: 1;
+  padding: 20px;
+  background-color: #ACEEFF;
+  border-radius: 8px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.zone-mots-disponibles h3, .zone-classement h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #555;
+}
+
+.mots-disponibles, .classement-slots {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-weight: bold;
+}
+
+
+.mots-disponibles{
+  gap: 30px;
+}
+
+.mot-card-bon-ordre, .slot {
+  padding: 10px 20px;
+  background-color: darkblue;
+  border: 1px solid #ACEEFF;
+  border-radius: 8px;
+  cursor: grab;
+  text-align: center;
+  transition: background-color 0.3s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mot-card-bon-ordre{
+  width: fit-content;
+  flex: 1 1 calc(33.33% - 10px);
+  display: inline-block;
+  color: white;
+}
+
+.mot-card:nth-child(1) { transform: rotate(-3deg) translate(5px, 10px); }
+        .mot-card-bon-ordre:nth-child(2) { transform: rotate(4deg) translate(-10px, 5px); }
+        .mot-card-bon-ordre:nth-child(3) { transform: rotate(-5deg) translate(8px, -5px); }
+        .mot-card-bon-ordre:nth-child(4) { transform: rotate(2deg) translate(-7px, 8px); }
+        .mot-card-bon-ordre:nth-child(5) { transform: rotate(-4deg) translate(10px, -3px); }
+        .mot-card-bon-ordre:nth-child(6) { transform: rotate(3deg) translate(-5px, 12px); }
+        .mot-card-bon-ordre:nth-child(7) { transform: rotate(-2deg) translate(7px, -8px); }
+
+.mot-card-bon-ordre:hover {
+  background-color: lightblue;
+}
+
+.slot {
+  min-height: 40px;
+  background-color: #A0D1FF;
+}
+
+.validate-btn-bon-ordre {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #28a745;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+  font-weight: bold;
+}
+
+.validate-btn-bon-ordre:hover {
+  background-color: #218838;
+}
+
+@media (max-width: 768px) {
+  .zone-global-bon-ordre {
+      flex-direction: column;
+  }
+
+  .zone-mots-disponibles, .zone-classement {
+      width: 100%;
+  }
+}
