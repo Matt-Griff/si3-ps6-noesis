@@ -1,0 +1,7 @@
+#chartContainer {
+    flex: 1;
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 5px;
+    background-color: #fff;
+  }

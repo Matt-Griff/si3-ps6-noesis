@@ -1,0 +1,74 @@
+#historyContainer {
+    flex: 1;
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 5px;
+    background-color: #fff;
+    overflow-y: auto;
+    max-height: 500px;
+  }
+
+  .history-list{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+
+  .game-entry {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    padding: 10px ;
+    background-color: rgb(199, 197, 197);
+    border-radius: 5px;
+    margin-bottom:10px ;
+  }
+  .game-entry:last-child {
+    border-bottom: none;
+  }
+
+  .quiz-info {
+    display: flex;
+    align-items: flex-start; 
+    flex-direction: column;
+    flex: 1;
+}
+
+
+  #loadMore {
+    display: block;
+    margin: 10px auto;
+    padding: 8px 16px;
+    cursor: pointer;
+  }
+      .quiz_img{
+        width: 65%;
+      }
+
+      .quiz-details{
+        display: flex;
+        flex-direction: column;
+      }
+
+      .quiz-details h3 {
+        margin: 0 0 4px 0;
+        font-size: 1rem;
+      }
+  
+      .quiz-details p {
+        margin: 2px 0;
+        font-size: 0.9rem;
+      }
+  
+      .quiz-stats {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        flex: 1;
+      }
+  
+      .quiz-stats p {
+        margin: 2px 0;
+        font-size: 0.9rem;
+      }
