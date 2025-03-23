@@ -5,7 +5,10 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { QuizListComponent } from './components/quiz/quizList/quizList.component';
 import { HttpClientModule } from '@angular/common/http'; 
-import { NavbarComponent } from './components/navbar/navbar.component';
+import { NavbarComponent } from './components/navbar-quiz-List/navbar-quiz-list.component';
+import { ongletIndice } from './components/ongletIndice/ongletIndice.component';
+import { quizPage } from './components/quiz-page/quiz-page.component';
+import { navbarQuizPage } from './components/navbar-quiz-page/navbar-quiz-page.component';
 
 
 @NgModule({
@@ -13,6 +16,10 @@ import { NavbarComponent } from './components/navbar/navbar.component';
     AppComponent,
     QuizListComponent,
     NavbarComponent,
+    ongletIndice,
+    quizPage,
+    navbarQuizPage
+  
   ],
   imports: [
     BrowserModule,
