@@ -1,7 +1,8 @@
 #profil_img {
     border-radius: 50%;
-    width: 10vh;
-    height: 10vh;
+    border: 4px solid #b8b8b8;
+    width: 12vh;
+    height: 12vh;
 }
 
 
@@ -11,14 +12,12 @@
     border-radius: 8px;
     background-color: #f9f9f9;
     flex: 0.5;
+    padding: 15px;
   }
 
 
   .profile-header {
     display: flex;
-    /* background-color: aqua;
-    padding: 10px;
-    border-radius: 15px; */
   }
 
   .profile-info {
@@ -29,9 +28,96 @@
 
   .profile-info p {
     margin: 0;
+    margin-bottom: 5px;
+    padding-left: 5px;
+    font-weight: bold;
   }
 
+  .profile-edit-btn {
+    margin-left: auto; 
+    /* border: 5px solid #4c9daf; */
+    background-color: #4c9daf;
+    border-radius: 4px;
+    color: white;
+    padding: 8px 12px;
+    font-size: 14px;
+    height: 5vh;
+    cursor: pointer;
+}
+
+.profile-edit-btn:hover {
+    background-color: #45a049;
+}
 
   .profile-details p {
     margin: 4px 0; 
+  }
+
+
+  .profile-details {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    padding: 16px;
+    margin-top: 16px; 
+  }
+
+  .profile-details h3 {
+    margin: 0 0 8px 0; 
+    font-size: 1.1rem;
+  }
+
+  .profile-details h4 {
+    margin: 12px 0 6px 0; 
+    font-size: 1rem;
+  }
+
+  .profile-details ul {
+    margin: 0;
+    padding-left: 20px; 
+  }
+  .profile-details li {
+    margin: 4px 0;
+  }
+
+
+  .global-stats {
+    margin-top: 16px;
+    border: 1px solid #ccc;
+    padding: 16px;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    width: 300px; 
+  }
+
+  .global-stats h3 {
+    margin: 0 0 8px 0;
+  }
+
+  .global-stats table {
+    width: 100%;
+    border-collapse: collapse; 
+     margin-top: 8px;
+  }
+
+  .global-stats th,
+  .global-stats td {
+    text-align: left;
+    padding: 8px;
+  }
+
+  .global-stats tr:not(:last-child) {
+    border-bottom: 1px solid #ddd;
+  }
+
+  .global-stats th {
+    width: 60%; 
+    font-weight: normal;
+    color: #333;
+  }
+
+  .global-stats td {
+    width: 40%;
+    font-weight: bold;
+    color: #555;
   }
