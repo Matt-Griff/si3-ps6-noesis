@@ -9,7 +9,30 @@
 
 #configContainer1 {
   grid-column: 1;
-  grid-row: 1 / 5;
+  grid-row: 1 / 3;
+}
+
+#configContainer13{
+  grid-column: 1;
+  grid-row: 3 / 5;
+}
+
+.configProfileSelect{
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#persone-select{
+  padding: 5px;
+  width: 100%;
+}
+
+.configSelect{
+  padding: 15px;
 }
 
 .configTitle {

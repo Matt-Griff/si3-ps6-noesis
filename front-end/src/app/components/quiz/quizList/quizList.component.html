@@ -1,0 +1,12 @@
+
+<div class="quiz-container">
+  <div *ngFor="let quiz of quizList">
+    <div class="game-component">
+      <img class="game-icon" src="./assets/g.jpg" alt="quiz.title" />
+      <h3 class="game-title">{{ quiz.name }}</h3>
+      <span class="game-description">{{ [quiz.theme] }}</span>
+    </div>
+  </div>
+</div>
+
+  
