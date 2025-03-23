@@ -1,0 +1,58 @@
+.indice-btn {
+    display: inline-block;
+    margin: 5px;
+    align-items: center;
+    gap: 10px;
+    background-color: #f0f0f0;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border: none; 
+    cursor: pointer;
+    justify-content: center;
+    transition: background-color 0.3s ease, transform 0.2s ease; 
+}
+
+.indice-btn:hover {
+    background-color: #e0e0e0;
+    transform: scale(1.05);
+}
+
+.indice-toggle {
+    justify-content: center;
+    display: none;
+}
+
+.indice-container {
+    display: none; 
+    position: absolute;
+    transform: translateX(50vh);
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    background-color: rgb(104, 255, 137);
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    text-align: center;
+}
+
+.indice-toggle:checked ~ .indice-container {
+    display: block;
+}
+
+.indice-content {
+    display: flex;
+    font-size: 24px;
+    color: #333;
+    line-height: 1.5;
+    font-weight: bold;
+}
+
+.indices-text {
+    color: green;
+    font-size: 20px;
+    font-weight: bold;
+}

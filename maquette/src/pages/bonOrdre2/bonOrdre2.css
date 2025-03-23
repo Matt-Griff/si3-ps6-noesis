@@ -1,0 +1,111 @@
+/* Main Container */
+  .main-container-bon-ordre {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    background: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 2rem;
+  }
+  
+  /* Quiz Container */
+  .quiz-container-bon-ordre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  /* Question */
+  .question-bon-ordre {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    text-align: center;
+    color: #2c3e50;
+  }
+  
+  /* Answer Buttons Container */
+  .answers-bon-ordre {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+  
+  /* Answer Button */
+  .answer-btn-bon-ordre {
+    background-color: #e8f0fe;
+    border: none;
+    border-radius: 1rem;
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+    min-width: 150px;
+    text-align: left;
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: all 0.2s ease;
+  }
+  
+  .answer-btn-bon-ordre:hover {
+    background-color: #d2e3fc;
+    transform: translateY(-2px);
+  }
+  
+  /* Number Circle */
+  .number-circle,
+  .circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+  }
+  
+  .number-circle {
+    background-color: #4caf50;
+    color: white;
+  }
+  
+  .circle {
+    border: 2px solid #ccc;
+    background-color: transparent;
+  }
+  
+  /* Validation Button */
+  .buttons-container-bon-ordre {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .validate-btn-bon-ordre {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 0.75rem;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    transition: background-color 0.3s ease;
+  }
+  
+  .validate-btn-bon-ordre:hover {
+    background-color: #43a047;
+  }
+  
+  /* Responsive */
+  @media screen and (max-width: 600px) {
+    .answer-btn-bon-ordre {
+      min-width: 100%;
+      justify-content: center;
+    }
+  }
+  
