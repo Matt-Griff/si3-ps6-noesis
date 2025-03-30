@@ -9,6 +9,11 @@ import { NavbarComponent } from './components/navbar-quiz-List/navbar-quiz-list.
 import { ongletIndice } from './components/ongletIndice/ongletIndice.component';
 import { quizPage } from './components/quiz-page/quiz-page.component';
 import { navbarQuizPage } from './components/navbar-quiz-page/navbar-quiz-page.component';
+import { UserStatsPageComponent } from './user-stats-page/user-stats-page.component';
+import { UserStatsLayoutContainerComponent } from './user-stats-layout-container/user-stats-layout-container.component';
+import { UserStatsProfileInfoComponent } from './user-stats-profile-info/user-stats-profile-info.component';
+import { UserStatsChartsComponent } from './user-stats-charts/user-stats-charts.component';
+import { UserStatsHistoryComponent } from './user-stats-history/user-stats-history.component';
 
 
 @NgModule({
@@ -18,7 +23,12 @@ import { navbarQuizPage } from './components/navbar-quiz-page/navbar-quiz-page.c
     NavbarComponent,
     ongletIndice,
     quizPage,
-    navbarQuizPage
+    navbarQuizPage,
+    UserStatsPageComponent,
+    UserStatsLayoutContainerComponent,
+    UserStatsProfileInfoComponent,
+    UserStatsChartsComponent,
+    UserStatsHistoryComponent
   
   ],
   imports: [
