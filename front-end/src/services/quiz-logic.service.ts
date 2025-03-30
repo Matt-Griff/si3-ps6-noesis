@@ -1,10 +1,9 @@
 import { Injectable } from '@angular/core';
 
 @Injectable({
-  providedIn: 'root' // Disponible dans toute l'application
+  providedIn: 'root'
 })
 export class QuizLogicService {
-  // Déplacez ici toutes les propriétés et méthodes communes
   question: string = "Quelle est la capitale de la France ?";
   selectedOptionIndex: number | null = null;
   message: string = '';
@@ -14,7 +13,7 @@ export class QuizLogicService {
 
   options: {
     text: string;
-    image?: string;  
+    image?: string;  //opt
     isCorrect: boolean;
     hidden: boolean;
   }[] = [
@@ -56,7 +55,6 @@ export class QuizLogicService {
 
   selectOption(index: number) {
     if (this.answerChecked) return;
-    
     this.selectedOptionIndex = index;
     this.showValidationButton = true;
     this.message = "Cliquez sur Valider pour confirmer votre réponse";
