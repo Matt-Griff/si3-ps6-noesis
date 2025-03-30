@@ -2,11 +2,13 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { QuizListComponent } from './components/quiz/quizList/quizList.component';
 import { quizPage } from './components/quiz-page/quiz-page.component';
+import { QuizPage2 } from './components/quiz-page-2/quiz-page-2.component';
 
 const routes: Routes = [
   {path: '', redirectTo: '/quizList', pathMatch: 'full' },
   {path: 'quizList', component: QuizListComponent},
-  {path: 'quizPage', component: quizPage}
+  {path: 'quizPage', component: quizPage},
+  {path: 'quizPage2', component: QuizPage2}
 ];
 
 @NgModule({

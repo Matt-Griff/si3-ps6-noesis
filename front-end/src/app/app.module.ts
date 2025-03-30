@@ -9,6 +9,7 @@ import { NavbarComponent } from './components/navbar-quiz-List/navbar-quiz-list.
 import { ongletIndice } from './components/ongletIndice/ongletIndice.component';
 import { quizPage } from './components/quiz-page/quiz-page.component';
 import { navbarQuizPage } from './components/navbar-quiz-page/navbar-quiz-page.component';
+import { QuizPage2 } from './components/quiz-page-2/quiz-page-2.component';
 
 
 @NgModule({
@@ -18,6 +19,7 @@ import { navbarQuizPage } from './components/navbar-quiz-page/navbar-quiz-page.c
     NavbarComponent,
     ongletIndice,
     quizPage,
+    QuizPage2,
     navbarQuizPage
   
   ],
