@@ -5,7 +5,7 @@ Chart.register(...registerables);
 @Component({
   selector: 'app-user-stats-charts',
   templateUrl: './user-stats-charts.component.html',
-  styleUrls: ['./user-stats-charts.component.css'],
+  styleUrls: ['./user-stats-charts.component.scss'],
 })
 export class UserStatsChartsComponent implements OnInit {
   public config: any = {
