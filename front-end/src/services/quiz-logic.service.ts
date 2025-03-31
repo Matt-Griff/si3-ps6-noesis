@@ -16,7 +16,7 @@ export class QuizLogicService {
       return;
     }
     let question = quiz.questions.find(x => x.id === questionId);
-    if (!question) {
+    if (!question || question === undefined) {
       console.error("Error: Question not found in QuizLogicService");
       return;
     }
@@ -35,10 +35,10 @@ export class QuizLogicService {
       const originalIndex = question.answers.findIndex(opt => opt.text === selectedOption.text);
       if (originalIndex !== -1) {
         setTimeout(() => {
-          question.answers[originalIndex].hidden = true;
-          question.answerChecked = false; 
-          question.selectedOptionIndex = undefined;
-          question.showValidationButton = false;
+          question!.answers[originalIndex].hidden = true;
+          question!.answerChecked = false; 
+          question!.selectedOptionIndex = undefined;
+          question!.showValidationButton = false;
         }, 1000);
       }
     }
