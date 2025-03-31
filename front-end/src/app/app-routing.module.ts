@@ -14,9 +14,8 @@ const routes: Routes = [
   {path: 'quizPage', component: quizPage},
 
   {path: 'quizPage2', component: QuizPage2},
-
-  {path: 'UserStatsPageComponent', component: UserStatsPageComponent}
-
+  {path: 'UserStatsPageComponent', component: UserStatsPageComponent},
+  {path: 'quizPage/:id', component: quizPage}
 ];
 
 @NgModule({

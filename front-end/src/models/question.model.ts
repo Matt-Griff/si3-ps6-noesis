@@ -1,11 +1,12 @@
 export interface Answer {
-    type?: string;
-    value: string;
+    intitule: string;
+    img: string;
     isCorrect: boolean;
 }
 
 export interface Question {
     id: string;
-    label: string;
+    intitule: string;
     answers: Answer[];
+    img?: string;
 }

@@ -13,7 +13,8 @@ import { QuizPage2 } from './components/quiz-page-2/quiz-page-2.component';
 import { UserStatsPageComponent } from './components/user-stats-page/user-stats-page.component';
 import { UserStatsLayoutContainerComponent } from './components/user-stats-layout-container/user-stats-layout-container.component';
 import { UserStatsProfileInfoComponent } from './components/user-stats-profile-info/user-stats-profile-info.component';
-import { UserStatsChartsComponent } from './components/user-stats-charts/user-stats-charts.component';
+import { UserStatsChartsComponent } from './user-stats-charts/user-stats-charts.component';
+import { QuizComponent } from './components/quiz/quiz/quiz.component';
 import { UserStatsHistoryComponent } from './components/user-stats-history/user-stats-history.component';
 
 
@@ -30,7 +31,8 @@ import { UserStatsHistoryComponent } from './components/user-stats-history/user-
     UserStatsLayoutContainerComponent,
     UserStatsProfileInfoComponent,
     UserStatsChartsComponent,
-    UserStatsHistoryComponent
+    UserStatsHistoryComponent,
+    QuizComponent
   ],
   imports: [
     BrowserModule,
