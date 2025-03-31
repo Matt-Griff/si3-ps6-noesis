@@ -9,6 +9,7 @@ import { NavbarComponent } from './components/navbar-quiz-List/navbar-quiz-list.
 import { ongletIndice } from './components/ongletIndice/ongletIndice.component';
 import { quizPage } from './components/quiz-page/quiz-page.component';
 import { navbarQuizPage } from './components/navbar-quiz-page/navbar-quiz-page.component';
+import { QuizPage2 } from './components/quiz-page-2/quiz-page-2.component';
 import { UserStatsPageComponent } from './user-stats-page/user-stats-page.component';
 import { UserStatsLayoutContainerComponent } from './user-stats-layout-container/user-stats-layout-container.component';
 import { UserStatsProfileInfoComponent } from './user-stats-profile-info/user-stats-profile-info.component';
@@ -23,6 +24,8 @@ import { UserStatsHistoryComponent } from './user-stats-history/user-stats-histo
     NavbarComponent,
     ongletIndice,
     quizPage,
+    QuizPage2,
+    navbarQuizPage
     navbarQuizPage,
     UserStatsPageComponent,
     UserStatsLayoutContainerComponent,
