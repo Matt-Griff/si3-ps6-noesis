@@ -12,7 +12,9 @@ const routes: Routes = [
   {path: '', redirectTo: '/quizList', pathMatch: 'full' },
   {path: 'quizList', component: QuizListComponent},
   {path: 'quizPage', component: quizPage},
+
   {path: 'quizPage2', component: QuizPage2},
+
   {path: 'UserStatsPageComponent', component: UserStatsPageComponent}
 
 ];
