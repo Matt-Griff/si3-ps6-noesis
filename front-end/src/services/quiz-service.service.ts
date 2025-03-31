@@ -29,7 +29,7 @@ export class QuizService {
     // Initialize the quizzes$ observable with the quizzes array from the mock.
     this.quizzes$.next(this.quizzes);
   }
-
+  
   addQuiz() {
   }
 

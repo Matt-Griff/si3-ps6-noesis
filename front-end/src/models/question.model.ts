@@ -7,7 +7,7 @@ export interface Answer {
 
 export interface Question {
     id: string;
-    label: string;
+    intitule: string;
     answers: Answer[];
     img?: string
     selectedOptionIndex?: number;

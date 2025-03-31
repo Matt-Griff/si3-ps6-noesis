@@ -1,4 +1,5 @@
 <app-navbar-quiz-page></app-navbar-quiz-page>
+<<<<<<< HEAD
 <div class="main-container">
     <div class="quiz-container">
         <div class="container-quiz">
@@ -11,6 +12,19 @@
             <div class="quiz-header">
                 <div class="hint">
                     <app-onglet-indice></app-onglet-indice>
+=======
+    <div class="main-container">
+        <div class="quiz-container">
+            <div class="container-quiz">
+                <div class="question-quiz">{{ quizLogic.question }}</div>
+                <div class="quiz-header">
+                    <div class="hint">
+                        <app-onglet-indice></app-onglet-indice>
+                    </div>
+                    <div class="next-button" *ngIf="quizLogic.showNextButton">
+                        <button class="next-btn">Suivant</button>
+                    </div>
+>>>>>>> 337646ec971ed9ce549980ba256748ea1787a09c
                 </div>
                 <div class="next-button" *ngIf="quiz.questions[0].showNextButton">
                     <button class="next-btn">Suivant</button>
@@ -51,4 +65,7 @@
             </div>
         </div>
     </div>
+<<<<<<< HEAD
 </div>
+=======
+>>>>>>> 337646ec971ed9ce549980ba256748ea1787a09c

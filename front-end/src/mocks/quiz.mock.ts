@@ -3,7 +3,7 @@ import { Question } from '../models/question.model';
 
 export const QUESTION_1: Question = {
   id: '1',
-  label: 'Quelle est la capitale de la France ?',
+  intitule: 'Quelle est la capitale de la France ?',
   answers: [
     { text: 'Rome', image: 'assets/rome.jpg', isCorrect: false, hidden: false },
     { text: 'Barcelone', image: 'assets/barcelone.jpg', isCorrect: false, hidden: false },
@@ -17,7 +17,7 @@ export const QUESTION_1: Question = {
 
 export const QUESTION_2: Question = {
   id: '2',
-  label: 'Quelle est la durée d’un match de football?',
+  intitule: 'Quelle est la durée d’un match de football?',
   answers: [
     { text: '60 minutes', isCorrect: false, hidden: false },
       { text: '30 minutes', isCorrect: false, hidden: false },

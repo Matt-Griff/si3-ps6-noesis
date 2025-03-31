@@ -4,7 +4,7 @@ import { Question } from '../models/question.model';
 import { QUIZ_LIST } from '../mocks/quiz.mock';
 
 @Injectable({
-  providedIn: 'root' // Disponible dans toute l'application
+  providedIn: 'root'
 })
 export class QuizLogicService {
   private quizzes: Quiz[] = QUIZ_LIST; 
