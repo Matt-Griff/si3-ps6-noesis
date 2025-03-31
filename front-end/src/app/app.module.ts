@@ -9,6 +9,10 @@ import { NavbarComponent } from './components/navbar-quiz-List/navbar-quiz-list.
 import { ongletIndice } from './components/ongletIndice/ongletIndice.component';
 import { quizPage } from './components/quiz-page/quiz-page.component';
 import { navbarQuizPage } from './components/navbar-quiz-page/navbar-quiz-page.component';
+import { QuizCreationPage } from './components/quiz/quizCreation/quizCreationPage.component';
+import { QuizCreationConfigurator } from './components/quiz/quizConfigurator/quizCreationConfigurator.component';
+import { QuestionsContainerComponent } from './components/quiz/questionsContainer/questionsContainer.component';
+import { QuestionComponent } from './components/quiz/question/question.component';
 
 
 @NgModule({
@@ -18,8 +22,11 @@ import { navbarQuizPage } from './components/navbar-quiz-page/navbar-quiz-page.c
     NavbarComponent,
     ongletIndice,
     quizPage,
-    navbarQuizPage
-  
+    navbarQuizPage,
+    QuizCreationPage,
+    QuizCreationConfigurator,
+    QuestionsContainerComponent,
+    QuestionComponent
   ],
   imports: [
     BrowserModule,
