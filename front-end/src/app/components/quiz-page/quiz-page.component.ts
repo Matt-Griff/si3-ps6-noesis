@@ -12,7 +12,7 @@ import { QuizService } from 'src/services/quiz-service.service';
 export class quizPage {
   quiz!: Quiz;
   quizList!: Quiz[];
-  questionNumber: string = '1';
+  questionNumber: string = '0';
 
   constructor(private route: ActivatedRoute, public quizService: QuizService, public quizLogic: QuizLogicService) { }
 
@@ -26,6 +26,16 @@ export class quizPage {
         console.error('Quiz introuvable !');
       }
     });
+  }
+  
+  nextQuestion(){
+    let number = parseInt(this.questionNumber);
+    number += 1;
+    this.questionNumber = number.toString();
+  }
+
+  questionNumberInt(){
+    return parseInt(this.questionNumber);
   }
 
 }
