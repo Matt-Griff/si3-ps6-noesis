@@ -37,11 +37,13 @@ export const QUIZ_LIST: Quiz[] = [
     name: 'Les capitales du monde',
     theme: 'Géographie',
     questions: [QUESTION_1,QUESTION_2],
+    withImage: true
   },
   {
     id: '2',
     name: 'Coupe du monde',
     theme: 'football',
-    questions: [],
+    questions: [QUESTION_2],
+    withImage: false
   },
 ];
