@@ -25,7 +25,6 @@ import { UserStatsHistoryComponent } from './user-stats-history/user-stats-histo
     ongletIndice,
     quizPage,
     QuizPage2,
-    navbarQuizPage
     navbarQuizPage,
     UserStatsPageComponent,
     UserStatsLayoutContainerComponent,
