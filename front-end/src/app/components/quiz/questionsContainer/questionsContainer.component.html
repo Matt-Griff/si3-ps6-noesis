@@ -1,0 +1,15 @@
+<div class="form-group">
+    <label for="questions">Questions :</label>
+    <div class="questions-container" id="questions-container">
+        <div class="question" *ngFor="let question of questions; let i = index">
+            <app-question [question]="question" [index]="i"></app-question>
+        </div>
+
+    <div class="form-group" id="add-question">
+        <button type="button" class="add-question-button" onclick="window.location.href='questionConfigPage.html'">➕ Ajouter une question</button>
+    </div>
+    
+    <div id="warning-message" class="warning-message">
+        <p>Il doit y avoir au minimum 2 questions.</p>
+    </div>
+</div>
