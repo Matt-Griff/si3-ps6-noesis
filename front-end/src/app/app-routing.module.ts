@@ -5,7 +5,7 @@ import { quizPage } from './components/quiz-page/quiz-page.component';
 
 import { QuizPage2 } from './components/quiz-page-2/quiz-page-2.component';
 
-import { UserStatsPageComponent } from './user-stats-page/user-stats-page.component';
+import { UserStatsPageComponent } from './components/user-stats-page/user-stats-page.component';
 
 
 const routes: Routes = [
