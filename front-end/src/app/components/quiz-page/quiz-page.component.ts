@@ -14,7 +14,7 @@ export class quizPage {
   quizList!: Quiz[];
   questionNumber: string = '1';
 
-  constructor(private route: ActivatedRoute, public quizService: QuizService) { }
+  constructor(private route: ActivatedRoute, public quizService: QuizService, public quizLogic: QuizLogicService) { }
 
   ngOnInit(): void {
     const quizId = this.route.snapshot.paramMap.get('id');
