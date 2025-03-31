@@ -1,74 +1,88 @@
 import { Injectable } from '@angular/core';
+import { Quiz } from '../models/quiz.model';
+import { Question } from '../models/question.model';
+import { QUIZ_LIST } from '../mocks/quiz.mock';
 
 @Injectable({
   providedIn: 'root' // Disponible dans toute l'application
 })
 export class QuizLogicService {
-  // Déplacez ici toutes les propriétés et méthodes communes
-  question: string = "Quelle est la capitale de la France ?";
-  selectedOptionIndex: number | null = null;
-  message: string = '';
-  answerChecked: boolean = false;
-  showValidationButton: boolean = false;
-  showNextButton: boolean = false;
+  private quizzes: Quiz[] = QUIZ_LIST; 
 
-  options: {
-    text: string;
-    image?: string;  
-    isCorrect: boolean;
-    hidden: boolean;
-  }[] = [
-    { text: 'Rome', image: 'assets/rome.jpg', isCorrect: false, hidden: false },
-    { text: 'Barcelone', image: 'assets/barcelone.jpg', isCorrect: false, hidden: false },
-    { text: 'Paris', image: 'assets/paris.jpg', isCorrect: true, hidden: false }
-  ];
+  validateAnswer(quizId: string, questionId: string) {
+    let quiz = this.quizzes.find(x => x.id === quizId);
+    if (!quiz) {
+      console.error("Error: Quiz not found in QuizLogicService");
+      return;
+    }
+    let question = quiz.questions.find(x => x.id === questionId);
+    if (!question) {
+      console.error("Error: Question not found in QuizLogicService");
+      return;
+    }
+    if (question.selectedOptionIndex === null || question.selectedOptionIndex === undefined) return;
 
-  validateAnswer() {
-    if (this.selectedOptionIndex === null) return;
-    
-    const visibleOptions = this.getVisibleOptions();
-    const selectedOption = visibleOptions[this.selectedOptionIndex];
-    this.answerChecked = true;
+    const visibleOptions = this.getVisibleOptions(quiz, question);
+    const selectedOption = visibleOptions[question.selectedOptionIndex];
+    question.answerChecked = true;
 
-    if (selectedOption.isCorrect) {
-      this.message = "✅ Bravo, bonne réponse !";
-      this.showValidationButton = false;
-      this.showNextButton = true;
+    if (selectedOption?.isCorrect) {
+      question.message = "✅ Bravo, bonne réponse !";
+      question.showValidationButton = false;
+      question.showNextButton = true;
     } else {
-      this.message = "Vous y êtes presque! Essayez encore.";
-      const originalIndex = this.options.findIndex(opt => opt.text === selectedOption.text);
+      question.message = "Vous y êtes presque! Essayez encore.";
+      const originalIndex = question.answers.findIndex(opt => opt.text === selectedOption.text);
       if (originalIndex !== -1) {
         setTimeout(() => {
-          this.options[originalIndex].hidden = true;
-          this.answerChecked = false; 
-          this.selectedOptionIndex = null;
-          this.showValidationButton = false;
+          question.answers[originalIndex].hidden = true;
+          question.answerChecked = false; 
+          question.selectedOptionIndex = undefined;
+          question.showValidationButton = false;
         }, 1000);
       }
     }
   }
 
-  isSelectedOptionCorrect(): boolean {
-    if (this.selectedOptionIndex === null) return false;
-    const options = this.getVisibleOptions();
-    return options[this.selectedOptionIndex]?.isCorrect ?? false;
+  isSelectedOptionCorrect(quizId: string, questionId: string): boolean {
+    let quiz = this.quizzes.find(x => x.id === quizId);
+    if (!quiz) {
+      console.error("Error: Quiz not found in QuizLogicService");
+      return false;
+    }
+    let question = quiz.questions.find(x => x.id === questionId);
+    if (!question) {
+      console.error("Error: Question not found in QuizLogicService");
+      return false;
+    }
+    if (question.selectedOptionIndex === null || question.selectedOptionIndex === undefined ) return false;
+    const options = this.getVisibleOptions(quiz, question);
+    return options[question.selectedOptionIndex]?.isCorrect ?? false;
   }
 
-  selectOption(index: number) {
-    if (this.answerChecked) return;
-    
-    this.selectedOptionIndex = index;
-    this.showValidationButton = true;
-    this.message = "Cliquez sur Valider pour confirmer votre réponse";
+  selectOption(quizId: string, questionId: string, index: number) {
+    let quiz = this.quizzes.find(x => x.id === quizId);
+    if (!quiz) return;
+    let question = quiz.questions.find(x => x.id === questionId);
+    if (!question || question.answerChecked) return;
+
+    question.selectedOptionIndex = index;
+    question.showValidationButton = true;
+    question.message = "Cliquez sur Valider pour confirmer votre réponse";
   }
 
-  resetSelection() {
-    this.selectedOptionIndex = null;
-    this.showValidationButton = false;
-    this.message = '';
+  resetSelection(quizId: string, questionId: string) {
+    let quiz = this.quizzes.find(x => x.id === quizId);
+    if (!quiz) return;
+    let question = quiz.questions.find(x => x.id === questionId);
+    if (!question) return;
+
+    question.selectedOptionIndex = undefined;
+    question.showValidationButton = false;
+    question.message = '';
   }
 
-  getVisibleOptions() {
-    return this.options.filter(option => !option.hidden);
+  getVisibleOptions(quiz: Quiz, question: Question) {
+    return question.answers.filter(answer => !answer.hidden);
   }
 }

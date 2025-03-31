@@ -1,43 +1,54 @@
 <app-navbar-quiz-page></app-navbar-quiz-page>
-<body>
-    <div class="main-container">
-        <div class="quiz-container">
-            <div class="container-quiz">
-                <div class="question-quiz">{{ quizLogic.question }}</div>
-                <div class="quiz-header">
-                    <div class="hint">
-                        <app-onglet-indice></app-onglet-indice>
-                    </div>
-                    <div class="next-button" *ngIf="quizLogic.showNextButton">
-                        <button class="next-btn">Suivant</button>
-                    </div>
+<div class="main-container">
+    <div class="quiz-container">
+        <div class="container-quiz">
+            <!-- Utilisation de question.intitule au lieu de question.label -->
+            <div class="question-quiz">{{ quiz.questions[0].intitule }}</div>
+            
+            <!-- Affichage de l'image de la question si elle existe -->
+            <img *ngIf="quiz.questions[0].img" [src]="quiz.questions[0].img" alt="Image de la question" class="question-image">
+            
+            <div class="quiz-header">
+                <div class="hint">
+                    <app-onglet-indice></app-onglet-indice>
                 </div>
-                <div *ngIf="quizLogic.showValidationButton" class="validation-buttons">
-                    <button class="validate-btn" (click)="quizLogic.validateAnswer()">Valider mon choix</button>
-                    <button class="cancel-btn" (click)="quizLogic.resetSelection()">Annuler mon choix</button>
+                <div class="next-button" *ngIf="quiz.questions[0].showNextButton">
+                    <button class="next-btn">Suivant</button>
                 </div>
+            </div>
+            
+            <div *ngIf="quiz.questions[0].showValidationButton" class="validation-buttons">
+                <button class="validate-btn" (click)="quizLogic.validateAnswer(quiz.id, quiz.questions[0].id)">
+                    Valider mon choix
+                </button>
+                <button class="cancel-btn" (click)="quizLogic.resetSelection(quiz.id, quiz.questions[0].id)">
+                    Annuler mon choix
+                </button>
+            </div>
 
-                <div *ngIf="quizLogic.message" class="feedback-message" 
-                    [class.correct]="quizLogic.answerChecked && quizLogic.selectedOptionIndex !== null && quizLogic.getVisibleOptions()[quizLogic.selectedOptionIndex].isCorrect"
-                    [class.wrong]="quizLogic.answerChecked && quizLogic.selectedOptionIndex !== null && !quizLogic.getVisibleOptions()[quizLogic.selectedOptionIndex].isCorrect">
-                    {{ quizLogic.message }}
-                </div>
-                
-                <div class="answers-quiz">
-                    <button *ngFor="let option of quizLogic.getVisibleOptions(); let i = index"
-                            class="answer-btn-quiz"
-                            [ngClass]="{
-                                'selected': quizLogic.selectedOptionIndex === i,
-                                'correct': quizLogic.answerChecked && option.isCorrect,
-                                'wrong-answer': quizLogic.answerChecked && quizLogic.selectedOptionIndex === i && !option.isCorrect
-                            }"
-                            (click)="quizLogic.selectOption(i)"
-                            [disabled]="quizLogic.answerChecked && option.isCorrect">
-                        <img [src]="option.image" [alt]="option.text">
-                        <div class="caption">{{ option.text }}</div>
-                    </button>
-                </div>
+            <div *ngIf="quiz.questions[0].message" class="feedback-message" 
+                [class.correct]="quiz.questions[0].answerChecked && quizLogic.isSelectedOptionCorrect(quiz.id, quiz.questions[0].id)"
+                [class.wrong]="quiz.questions[0].answerChecked && !quizLogic.isSelectedOptionCorrect(quiz.id, quiz.questions[0].id)">
+                {{ quiz.questions[0].message }}
+            </div>
+            
+            <div class="answers-quiz">
+                <button *ngFor="let answer of quizLogic.getVisibleOptions(quiz, quiz.questions[0]); let i = index"
+                        class="answer-btn-quiz"
+                        [ngClass]="{
+                            'selected': quiz.questions[0].selectedOptionIndex === i,
+                            'correct': quiz.questions[0].answerChecked && answer.isCorrect,
+                            'wrong-answer': quiz.questions[0].answerChecked && 
+                                            quiz.questions[0].selectedOptionIndex === i && 
+                                            !answer.isCorrect
+                        }"
+                        (click)="quizLogic.selectOption(quiz.id, quiz.questions[0].id, i)"
+                        [disabled]="quiz.questions[0].answerChecked && answer.isCorrect">
+                    <!-- Affichage conditionnel de l'image de la réponse -->
+                    <img *ngIf="answer.image" [src]="answer.image" [alt]="answer.text">
+                    <div class="caption">{{ answer.text }}</div>
+                </button>
             </div>
         </div>
     </div>
-</body>
+</div>
