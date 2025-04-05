@@ -5,10 +5,19 @@ import { quizPage } from './components/quiz-page/quiz-page.component';
 import { QuizCreationPage } from './components/quiz/quizCreation/quizCreationPage.component';
 import { QuestionConfiguratorComponent } from './components/quiz/questionConfigurator/questionConfigurator.component';
 
+import { QuizPage2 } from './components/quiz-page-2/quiz-page-2.component';
+
+import { UserStatsPageComponent } from './components/user-stats-page/user-stats-page.component';
+
+
 const routes: Routes = [
   {path: '', redirectTo: '/homepage', pathMatch: 'full' },
   {path: 'homepage', component: QuizListComponent},
   {path: 'quizPage', component: quizPage},
+  {path: 'quizPage2', component: QuizPage2},
+  {path: 'quizList', component: QuizListComponent},
+  {path: 'UserStatsPageComponent', component: UserStatsPageComponent},
+  {path: 'quizPage/:id', component: quizPage},
   {path: 'quizCreation', component: QuizCreationPage},
   {path: 'question-config', component: QuestionConfiguratorComponent}
 ];

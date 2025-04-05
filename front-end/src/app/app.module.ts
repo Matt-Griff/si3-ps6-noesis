@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { QuizListComponent } from './components/quiz/quizList/quizList.component';
@@ -13,6 +12,13 @@ import { QuizCreationPage } from './components/quiz/quizCreation/quizCreationPag
 import { QuizCreationConfigurator } from './components/quiz/quizConfigurator/quizCreationConfigurator.component';
 import { QuestionsContainerComponent } from './components/quiz/questionsContainer/questionsContainer.component';
 import { QuestionComponent } from './components/quiz/question/question.component';
+import { QuizPage2 } from './components/quiz-page-2/quiz-page-2.component';
+import { UserStatsPageComponent } from './components/user-stats-page/user-stats-page.component';
+import { UserStatsLayoutContainerComponent } from './components/user-stats-layout-container/user-stats-layout-container.component';
+import { UserStatsProfileInfoComponent } from './components/user-stats-profile-info/user-stats-profile-info.component';
+import { UserStatsChartsComponent } from './components/user-stats-charts/user-stats-charts.component';
+import { QuizComponent } from './components/quiz/quiz/quiz.component';
+import { UserStatsHistoryComponent } from './components/user-stats-history/user-stats-history.component';
 
 
 @NgModule({
@@ -26,7 +32,15 @@ import { QuestionComponent } from './components/quiz/question/question.component
     QuizCreationPage,
     QuizCreationConfigurator,
     QuestionsContainerComponent,
-    QuestionComponent
+    QuestionComponent,
+    QuizPage2,
+    navbarQuizPage,
+    UserStatsPageComponent,
+    UserStatsLayoutContainerComponent,
+    UserStatsProfileInfoComponent,
+    UserStatsChartsComponent,
+    UserStatsHistoryComponent,
+    QuizComponent
   ],
   imports: [
     BrowserModule,

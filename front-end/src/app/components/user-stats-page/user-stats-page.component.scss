@@ -1,0 +1,15 @@
+main {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+#info {
+  flex: 0.5;
+}
+#charts {
+  flex: 1;
+}
+#history {
+  flex: 1;
+}
