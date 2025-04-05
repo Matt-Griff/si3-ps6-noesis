@@ -38,4 +38,17 @@ export class quizPage {
     return parseInt(this.questionNumber);
   }
 
+  getIdofCurrentQuestion(){
+    return this.quiz.questions[this.questionNumberInt()].id;
+  }
+
+  getNumberOfAnswers(){
+    return this.quizLogic.getNumberOfAnswers(this.quiz,this.getIdofCurrentQuestion());
+  }
+
+  getGridTemplateColumns(): string {
+    const total = this.getNumberOfAnswers();
+    const maxColumns = Math.min(total, 4);
+    return `repeat(${maxColumns}, 1fr)`;
+  }
 }

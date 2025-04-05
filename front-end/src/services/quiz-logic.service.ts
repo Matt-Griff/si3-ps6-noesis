@@ -85,4 +85,18 @@ export class QuizLogicService {
   getVisibleOptions(quiz: Quiz, question: Question) {
     return question.answers.filter(answer => !answer.hidden);
   }
+
+  getNumberOfAnswers(quiz: Quiz, questionId : string): number {
+    let count = 0;
+    quiz.questions.forEach(question => {
+      if (question.id !== questionId) return;
+      question.answers.forEach(answer => {
+        if (!answer.hidden) {
+          count++;
+        }
+      });
+    });
+    console.log("Nombre de réponses visibles : " + count);
+    return count;
+  }
 }

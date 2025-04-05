@@ -7,7 +7,12 @@ export const QUESTION_1: Question = {
   answers: [
     { text: 'Rome', image: 'assets/rome.jpg', isCorrect: false, hidden: false },
     { text: 'Barcelone', image: 'assets/barcelone.jpg', isCorrect: false, hidden: false },
-    { text: 'Paris', image: 'assets/paris.jpg', isCorrect: true, hidden: false }
+    { text: 'Paris', image: 'assets/paris.jpg', isCorrect: true, hidden: false },
+    { text: 'Berlin', image: 'assets/berlin.jpg', isCorrect: false, hidden: false },
+    { text: 'Londres', image: 'assets/londres.jpg', isCorrect: false, hidden: false },
+    { text: 'Lisbonne', image: 'assets/lisbonne.jpg', isCorrect: false, hidden: false },
+    { text: 'Madrid', image: 'assets/madrid.jpg', isCorrect: false, hidden: false },
+    { text: 'Amsterdam', image: 'assets/amsterdam.jpg', isCorrect: false, hidden: false }
   ],
   message:'',
   answerChecked: false,
