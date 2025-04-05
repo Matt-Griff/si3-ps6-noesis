@@ -1,4 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { Quiz } from 'src/models/quiz.model';
+import { QuizCreationService } from 'src/services/quiz-creation.service';
 
 
 @Component({
@@ -8,12 +11,26 @@ import { Component, OnInit } from '@angular/core';
 })
 export class NavbarComponent implements OnInit {
 
-  constructor(){
-
+  public quizCreationService: QuizCreationService;
+  private router: Router;
+  
+  constructor(quizCreationService: QuizCreationService, router: Router){
+    this.quizCreationService = quizCreationService;
+    this.router = router;
   }
 
   ngOnInit(): void {
-    throw new Error('Method not implemented.');
+    
+  }
+
+  public startQuizCreation() {
+    let quiz: Quiz = this.quizCreationService.createNewQuiz();
+    const navigationExtras = {
+      state: {
+        data: quiz
+      }
+    }
+    this.router.navigate(['/quizCreation'], navigationExtras);
   }
 
 }
