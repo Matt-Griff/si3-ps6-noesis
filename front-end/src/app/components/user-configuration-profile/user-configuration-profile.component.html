@@ -1,0 +1,136 @@
+<form [formGroup]="formGroup" (submit)="submit($event)">
+  <!--Temps avant affichage de l'indice -->
+  <div>
+    <label for="hintAfterXSeconds">
+      Temps avant affichage des indices (secondes) :</label
+    >
+    <input
+      id="hintAfterXSeconds"
+      type="range"
+      formControlName="hintAfterXSeconds"
+      min="0"
+      max="120"
+      step="10"
+    />
+    <span>{{ formGroup.get("hintAfterXSeconds")?.value }} secondes</span>
+  </div>
+
+  <!--rappel interaction -->
+  <div>
+    <label for="interactionReminderAfterXSeconds"
+      >Rappel d'interaction (secondes) :</label
+    >
+    <input
+      id="interactionReminderAfterXSeconds"
+      type="range"
+      formControlName="interactionReminderAfterXSeconds"
+      min="0"
+      max="60"
+      step="5"
+    />
+    <span
+      >{{
+        formGroup.get("interactionReminderAfterXSeconds")?.value
+      }}
+      secondes</span
+    >
+  </div>
+
+  <!-- Suppression de réponse après X échecs -->
+  <div>
+    <label for="RemoveAnswerAfterXFails"
+      >Suppression de réponse après X échecs :</label
+    >
+    <input
+      id="RemoveAnswerAfterXFails"
+      type="range"
+      formControlName="RemoveAnswerAfterXFails"
+      min="0"
+      max="5"
+      step="1"
+    />
+    <span>{{ formGroup.get("RemoveAnswerAfterXFails")?.value }} échecs</span>
+  </div>
+
+  <!--Passer à la question suivante après X echecs -->
+  <div>
+    <label for="skipToNextQuestionAfterXFails"
+      >Passer à la question suivante après X échecs :</label
+    >
+    <input
+      id="skipToNextQuestionAfterXFails"
+      type="range"
+      formControlName="skipToNextQuestionAfterXFails"
+      min="0"
+      max="5"
+      step="1"
+    />
+    <span
+      >{{ formGroup.get("skipToNextQuestionAfterXFails")?.value }} échecs</span
+    >
+  </div>
+
+  <!-- modale de confirmation avant validation -->
+  <div>
+    <label>Confirmation avant validation :</label>
+    <div>
+      <input
+        type="radio"
+        id="confirmationYes"
+        formControlName="confirmationBeforeValidation"
+        [value]="true"
+      />
+      <label for="confirmationYes">Oui</label>
+    </div>
+    <div>
+      <input
+        type="radio"
+        id="confirmationNo"
+        formControlName="confirmationBeforeValidation"
+        [value]="false"
+      />
+      <label for="confirmationNo">Non</label>
+    </div>
+  </div>
+
+  <!-- Taille police -->
+  <div>
+    <label for="fontSize">Taille de la police :</label>
+    <select id="fontSize" formControlName="fontSize">
+      @for (fontSize of fontSizes; track fontSize) {
+      <option value="{{ fontSize }}">{{ fontSize }}</option>
+      }
+    </select>
+  </div>
+
+  <!-- Taille images -->
+  <div>
+    <label for="imageSize">Taille des images :</label>
+    <select id="imageSize" formControlName="imageSize">
+      @for (imgSize of imageSizes; track imgSize) {
+      <option value="{{ imgSize }}">{{ imgSize }}</option>
+      }
+    </select>
+  </div>
+
+  <!-- Nombre maximum de réponses par question(entre 2 et 4) -->
+  <div>
+    <label for="maximumOfAnswersPerQuestion"
+      >Nombre maximum de réponses par question :</label
+    >
+    <input
+      id="maximumOfAnswersPerQuestion"
+      type="range"
+      formControlName="maximumOfAnswersPerQuestion"
+      min="2"
+      max="4"
+      step="1"
+    />
+    <span
+      >{{ formGroup.get("maximumOfAnswersPerQuestion")?.value }} réponses</span
+    >
+  </div>
+
+  <button type="submit" [disabled]="!isFormModified()">Submit</button>
+  <button type="button" (click)="clear()">Reset</button>
+</form>
