@@ -13,7 +13,7 @@ const routes: Routes = [
   {path: 'quizPage2', component: QuizPage2},
   {path: 'UserStatsPageComponent', component: UserStatsPageComponent},
   {path: 'quizPage/:id', component: quizPage},
-  {path: 'quizPage2/:id', component: QuizPage2}
+  {path: 'quizPage2/:id', component: QuizPage2},
   {path: 'ConfigurationProfilePageComponent', component: ConfigurationProfilePageComponent},
 ];
 
