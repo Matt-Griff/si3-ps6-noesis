@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { ReactiveFormsModule } from '@angular/forms';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { QuizListComponent } from './components/quiz/quizList/quizList.component';
@@ -19,6 +20,8 @@ import { UserStatsProfileInfoComponent } from './components/user-stats-profile-i
 import { UserStatsChartsComponent } from './components/user-stats-charts/user-stats-charts.component';
 import { QuizComponent } from './components/quiz/quiz/quiz.component';
 import { UserStatsHistoryComponent } from './components/user-stats-history/user-stats-history.component';
+import { UserConfigurationProfileComponent } from './components/user-configuration-profile/user-configuration-profile.component';
+import { ConfigurationProfilePageComponent } from './components/configuration-profile-page/configuration-profile-page.component';
 
 
 @NgModule({
@@ -40,12 +43,16 @@ import { UserStatsHistoryComponent } from './components/user-stats-history/user-
     UserStatsProfileInfoComponent,
     UserStatsChartsComponent,
     UserStatsHistoryComponent,
-    QuizComponent
+    UserConfigurationProfileComponent,
+    QuizComponent,
+    ConfigurationProfilePageComponent,
+    
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    HttpClientModule
+    HttpClientModule,
+    ReactiveFormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]
