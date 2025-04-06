@@ -22,6 +22,8 @@ import { QuizComponent } from './components/quiz/quiz/quiz.component';
 import { UserStatsHistoryComponent } from './components/user-stats-history/user-stats-history.component';
 import { UserConfigurationProfileComponent } from './components/user-configuration-profile/user-configuration-profile.component';
 import { ConfigurationProfilePageComponent } from './components/configuration-profile-page/configuration-profile-page.component';
+import { UserProfileSelectionPageComponent } from './components/user-profile-selection-page/user-profile-selection-page.component';
+import { UserProfileCardComponent } from './components/user-profile-card/user-profil-card.component';
 
 
 @NgModule({
@@ -46,7 +48,8 @@ import { ConfigurationProfilePageComponent } from './components/configuration-pr
     UserConfigurationProfileComponent,
     QuizComponent,
     ConfigurationProfilePageComponent,
-    
+    UserProfileSelectionPageComponent,
+    UserProfileCardComponent
   ],
   imports: [
     BrowserModule,

@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 
 
 @Component({
-  selector: 'app-navbar-quiz-list',
+  selector: 'app-configuration-profile-page',
   templateUrl: './configuration-profile-page.component.html',
   styleUrls: ['./configuration-profile-page.component.scss']
 })
