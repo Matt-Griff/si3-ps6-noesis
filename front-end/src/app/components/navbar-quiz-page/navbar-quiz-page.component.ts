@@ -1,4 +1,5 @@
 import { Component, NgModule, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-navbar-quiz-page',
@@ -7,7 +8,11 @@ import { Component, NgModule, OnInit } from '@angular/core';
     })
 
 export class navbarQuizPage implements OnInit{
-    constructor() {}
+    constructor(private router: Router) {}
     ngOnInit(): void {}
+
+    handleClickHome() {
+        this.router.navigate(['/']);
+    }
 }
 
