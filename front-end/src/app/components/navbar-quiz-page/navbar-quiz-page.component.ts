@@ -1,4 +1,4 @@
-import { Component, NgModule, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
@@ -7,12 +7,41 @@ import { Router } from '@angular/router';
     styleUrls: ['./navbar-quiz-page.component.scss']
     })
 
-export class navbarQuizPage implements OnInit{
-    constructor(private router: Router) {}
-    ngOnInit(): void {}
+export class NavbarQuizPage implements OnInit{
 
-    handleClickHome() {
-        this.router.navigate(['/']);
+    public isAdmin: boolean = false;
+    private isLoggedIn: boolean = false;
+    private navbarRouter: Router;
+
+    constructor(private router: Router) {
+        this.navbarRouter = router;
+    }
+
+    ngOnInit(): void {
+        this.isAdmin = localStorage.getItem('isAdmin') === 'true';
+    }
+
+    logout() {
+        console.log(this.isAdmin);
+        if(this.isAdmin) {
+            localStorage.setItem('isAdmin', 'false');
+        } else {
+            localStorage.setItem('isAdmin', 'true');
+        }
+        localStorage.setItem('isLoggedIn', 'false');
+        localStorage.removeItem('userId');
+        
+        this.navbarRouter.navigate(['/homepage']).then(() => {
+            window.location.reload();
+        });
+    }
+
+    goToProfileSelection() {
+        this.navbarRouter.navigate(['/profile-selection']);
+    }
+
+    goToHome() {
+        this.navbarRouter.navigate(['/homepage']);
     }
 }
 

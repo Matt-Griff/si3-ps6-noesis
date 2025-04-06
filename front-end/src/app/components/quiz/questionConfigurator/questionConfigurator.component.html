@@ -1,0 +1,35 @@
+<div id="question-configurator">
+    <h1 class="centered_h1">Configuration de la question</h1>
+    <button class="back-button" (click) = "navigateToForm()">Retour</button>
+    <div id="question-config-form">
+        <div class="form-group">
+            <label for="quiz-name">Titre de la question:</label>
+            <input type="text" class="answer-input" placeholder="Entrez le titre de la question" required>
+        </div>
+
+        <div class="answers">
+            <label for="answers">Réponses :</label>
+            <div class="answer" id="answer-1">
+                <input type="text" class="answer-input" placeholder="Entrez la réponse 1" required>
+                <div class="answer-options">
+                    <input type="checkbox" class="correct-answer" id="correct-answer-1">
+                    <label for="correct-answer-1">Bonne réponse</label>
+                </div>
+            </div>
+            <div class="answer" id="answer-2">
+                <input type="text" class="answer-input" placeholder="Entrez la réponse 2" required>
+                <div class="answer-options">
+                    <input type="checkbox" class="correct-answer" id="correct-answer-1">
+                    <label for="correct-answer-1">Bonne réponse</label>
+                </div>
+            </div>
+            <div class="add-answer">
+                <button type="button" class="add-answer-button">➕ Ajouter une réponse</button>
+            </div>
+        </div>
+        <div class="warning-message">
+            <p>Il faut au moins 1 bonne réponse</p>
+        </div>
+    </div>
+    
+</div>

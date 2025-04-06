@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { MRLIA } from "src/mocks/user.mock";
+import { MRLIA, USERS } from "src/mocks/user.mock";
 import { ConfigurationProfile } from "src/models/configuration-profile.model";
 import { User } from "src/models/user.model";
 
@@ -8,12 +8,17 @@ import { User } from "src/models/user.model";
 })
 export class UserService {
     private readonly STORAGE_KEY = 'userConfiguration';
-    users: User[] = [];//plus tard
+    private users: User[] = USERS;
     defaultUser: User = MRLIA;
 
     constructor() {
         this.loadConfigurationFromStorage();
     }
+
+    getUsers(): User[] {
+        return this.users;
+    }
+
 
     getDefaultUser(): User {
         return this.defaultUser;

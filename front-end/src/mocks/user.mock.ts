@@ -11,3 +11,7 @@ export const MRLIA: User = {
     profilePicture: './assets/image.png',
     configurationProfile: CONFIG_MRLIA
 }
+
+export const USERS: User[] = [
+    MRLIA, // More to come
+]

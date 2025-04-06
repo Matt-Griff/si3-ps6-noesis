@@ -1,14 +1,17 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { ReactiveFormsModule } from '@angular/forms';
-
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { QuizListComponent } from './components/quiz/quizList/quizList.component';
 import { HttpClientModule } from '@angular/common/http'; 
 import { ongletIndice } from './components/ongletIndice/ongletIndice.component';
 import { quizPage } from './components/quiz/quiz-page/quiz-page.component';
-import { navbarQuizPage } from './components/navbar-quiz-page/navbar-quiz-page.component';
+import { NavbarQuizPage } from './components/navbar-quiz-page/navbar-quiz-page.component';
+import { QuizCreationPage } from './components/quiz/quizCreation/quizCreationPage.component';
+import { QuizCreationConfigurator } from './components/quiz/quizConfigurator/quizCreationConfigurator.component';
+import { QuestionsContainerComponent } from './components/quiz/questionsContainer/questionsContainer.component';
+import { QuestionComponent } from './components/quiz/question/question.component';
 import { QuizPage2 } from './components/quiz/quiz-page-2/quiz-page-2.component';
 import { UserStatsPageComponent } from './components/user/user-stats-page/user-stats-page.component';
 import { UserStatsLayoutContainerComponent } from './components/user/user-stats-layout-container/user-stats-layout-container.component';
@@ -18,6 +21,9 @@ import { QuizComponent } from './components/quiz/quiz/quiz.component';
 import { UserStatsHistoryComponent } from './components/user/user-stats-history/user-stats-history.component';
 import { UserConfigurationProfileComponent } from './components/user/user-configuration-profile/user-configuration-profile.component';
 import { ConfigurationProfilePageComponent } from './components/configuration-profile-page/configuration-profile-page.component';
+import { UserProfileSelectionPageComponent } from './components/user/user-profile-selection-page/user-profile-selection-page.component';
+import { UserProfileCardComponent } from './components/user/user-profile-card/user-profil-card.component';
+import { DatePipe } from '@angular/common';
 
 
 @NgModule({
@@ -27,8 +33,12 @@ import { ConfigurationProfilePageComponent } from './components/configuration-pr
 
     ongletIndice,
     quizPage,
+    NavbarQuizPage,
+    QuizCreationPage,
+    QuizCreationConfigurator,
+    QuestionsContainerComponent,
+    QuestionComponent,
     QuizPage2,
-    navbarQuizPage,
     UserStatsPageComponent,
     UserStatsLayoutContainerComponent,
     UserStatsProfileInfoComponent,
@@ -37,7 +47,8 @@ import { ConfigurationProfilePageComponent } from './components/configuration-pr
     UserConfigurationProfileComponent,
     QuizComponent,
     ConfigurationProfilePageComponent,
-    
+    UserProfileSelectionPageComponent,
+    UserProfileCardComponent
   ],
   imports: [
     BrowserModule,
@@ -45,7 +56,7 @@ import { ConfigurationProfilePageComponent } from './components/configuration-pr
     HttpClientModule,
     ReactiveFormsModule
   ],
-  providers: [],
+  providers: [DatePipe],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

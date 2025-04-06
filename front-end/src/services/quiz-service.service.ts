@@ -30,7 +30,11 @@ export class QuizService {
     this.quizzes$.next(this.quizzes);
   }
   
-  addQuiz() {
+  addQuiz(quiz: Quiz): void {
+    // Add the quiz to the list of quizzes.
+    this.quizzes.push(quiz);
+    // Update the quizzes$ observable with the new list of quizzes.
+    this.quizzes$.next(this.quizzes);
   }
 
   deleteQuiz() {

@@ -5,7 +5,7 @@
             <img class="nav-icon" src="./assets/palette.svg" alt="theme">
             <span>Thèmes</span>
         </div>
-        <div class="nav-element" (click)="handleClickHome()">
+        <div class="nav-element" (click)="goToHome()">
             <img class="nav-icon" src="./assets/home.svg" alt="Home">
             <span>Accueil</span>
         </div>
@@ -13,6 +13,17 @@
             <img class="nav-icon" src="./assets/loupe.svg" alt="Loupe">
             <span>Recherche</span>
         </div>
+
+        <div *ngIf="isAdmin" class="nav-element" (click)="goToProfileSelection()">
+            <img class="nav-icon" src="./assets/plus.svg" alt="Plus">
+            <span>Selectionner un profil</span>
+        </div>
+
+        <div class="nav-element" (click)="logout()">
+            <img class="nav-icon" src="./assets/logout.svg" alt="Logout">
+            <span>Déconnexion</span>
+        </div>
+        
     </div>
     <img id="gear" class="nav-icon" src="./assets/gear.svg" alt="gear">
 </div>

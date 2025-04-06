@@ -15,7 +15,7 @@ export class QuizComponent implements OnInit{
   selected: EventEmitter<Quiz> = new EventEmitter<Quiz>();
   
   constructor(){
-    console.log(this.quiz)
+
   }
 
   ngOnInit(): void {
