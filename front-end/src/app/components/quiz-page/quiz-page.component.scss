@@ -411,3 +411,16 @@ li:hover {
   justify-content: space-between;
   margin-top: 20px;
 }
+
+.feedback-answer{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #155724;
+  background-color: #d4edda;
+  padding: 10px;
+  border-radius: 8px;
+}

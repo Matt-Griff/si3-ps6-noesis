@@ -15,4 +15,5 @@ export interface Question {
     answerChecked: boolean;
     showValidationButton: boolean ;
     showNextButton: boolean;
+    numberOfErrors: number;
 }

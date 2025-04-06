@@ -31,6 +31,7 @@ export class QuizLogicService {
       question.showValidationButton = false;
       question.showNextButton = true;
     } else {
+      question.numberOfErrors++;
       question.message = "Vous y êtes presque! Essayez encore.";
       const originalIndex = question.answers.findIndex(opt => opt.text === selectedOption.text);
       if (originalIndex !== -1) {
@@ -96,7 +97,20 @@ export class QuizLogicService {
         }
       });
     });
-    console.log("Nombre de réponses visibles : " + count);
     return count;
   }
+
+  getCorrectAnswers(quiz: Quiz, questionId: string): string {
+    let correctAnswer = "";
+    quiz.questions.forEach(question => {
+      if (question.id === questionId) {
+        const correct = question.answers.find(answer => answer.isCorrect);
+        if (correct) {
+          correctAnswer = correct.text;
+        }
+      }
+    });
+    return correctAnswer;
+  }
+  
 }

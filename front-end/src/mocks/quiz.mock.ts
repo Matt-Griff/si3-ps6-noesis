@@ -17,7 +17,8 @@ export const QUESTION_1: Question = {
   message:'',
   answerChecked: false,
   showValidationButton: false ,
-  showNextButton: false
+  showNextButton: false,
+  numberOfErrors: 0
 };
 
 export const QUESTION_2: Question = {
@@ -32,7 +33,8 @@ export const QUESTION_2: Question = {
   message:'',
   answerChecked: false,
   showValidationButton: false ,
-  showNextButton: false
+  showNextButton: false,
+  numberOfErrors: 0
 };
 
 
