@@ -6,7 +6,7 @@ import { Component, NgModule, OnInit } from '@angular/core';
     styleUrls: ['./navbar-quiz-page.component.scss']
     })
 
-export class navbarQuizPage implements OnInit{
+export class NavbarQuizPage implements OnInit{
     constructor() {}
     ngOnInit(): void {}
 }

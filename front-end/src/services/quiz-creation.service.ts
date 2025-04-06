@@ -27,6 +27,7 @@ export class QuizCreationService {
             name: "default name",
             theme: "default theme",
             description: "default description",
+            withImage: false,
             questions: []
         }
         return newQuiz;
@@ -44,6 +45,11 @@ export class QuizCreationService {
             id: this.getNewQuestionId(quiz),
             intitule: "default question",
             answers: [],
+            message: "",
+            answerChecked: false,
+            showValidationButton: false,
+            showNextButton: false,
+            numberOfErrors: 0,
         };
     }
     

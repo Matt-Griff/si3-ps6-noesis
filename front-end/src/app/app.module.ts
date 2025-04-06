@@ -7,7 +7,7 @@ import { QuizListComponent } from './components/quiz/quizList/quizList.component
 import { HttpClientModule } from '@angular/common/http'; 
 import { ongletIndice } from './components/ongletIndice/ongletIndice.component';
 import { quizPage } from './components/quiz/quiz-page/quiz-page.component';
-import { navbarQuizPage } from './components/navbar-quiz-page/navbar-quiz-page.component';
+import { NavbarQuizPage } from './components/navbar-quiz-page/navbar-quiz-page.component';
 import { QuizCreationPage } from './components/quiz/quizCreation/quizCreationPage.component';
 import { QuizCreationConfigurator } from './components/quiz/quizConfigurator/quizCreationConfigurator.component';
 import { QuestionsContainerComponent } from './components/quiz/questionsContainer/questionsContainer.component';
@@ -32,13 +32,12 @@ import { UserProfileCardComponent } from './components/user-profile-card/user-pr
 
     ongletIndice,
     quizPage,
-    navbarQuizPage,
+    NavbarQuizPage,
     QuizCreationPage,
     QuizCreationConfigurator,
     QuestionsContainerComponent,
     QuestionComponent,
     QuizPage2,
-    navbarQuizPage,
     UserStatsPageComponent,
     UserStatsLayoutContainerComponent,
     UserStatsProfileInfoComponent,
