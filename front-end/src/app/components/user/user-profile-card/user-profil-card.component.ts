@@ -9,9 +9,23 @@ import { User } from "src/models/user.model";
 
 export class UserProfileCardComponent {
 
-    @Input() user?: User;
+    @Input() user!: User;
 
     constructor() {
+    }
+
+    ngOnInit(): void {
+
+    }
+    onConnect() {
+
+    }
+
+    onEdit() {
+
+    }
+
+    onStats() {
         
     }
 

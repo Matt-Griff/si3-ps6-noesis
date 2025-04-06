@@ -21,8 +21,9 @@ import { QuizComponent } from './components/quiz/quiz/quiz.component';
 import { UserStatsHistoryComponent } from './components/user/user-stats-history/user-stats-history.component';
 import { UserConfigurationProfileComponent } from './components/user/user-configuration-profile/user-configuration-profile.component';
 import { ConfigurationProfilePageComponent } from './components/configuration-profile-page/configuration-profile-page.component';
-import { UserProfileSelectionPageComponent } from './components/user-profile-selection-page/user-profile-selection-page.component';
-import { UserProfileCardComponent } from './components/user-profile-card/user-profil-card.component';
+import { UserProfileSelectionPageComponent } from './components/user/user-profile-selection-page/user-profile-selection-page.component';
+import { UserProfileCardComponent } from './components/user/user-profile-card/user-profil-card.component';
+import { DatePipe } from '@angular/common';
 
 
 @NgModule({
@@ -55,7 +56,7 @@ import { UserProfileCardComponent } from './components/user-profile-card/user-pr
     HttpClientModule,
     ReactiveFormsModule
   ],
-  providers: [],
+  providers: [DatePipe],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

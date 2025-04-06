@@ -10,14 +10,13 @@ import { UserService } from 'src/services/user-service.service';
 export class UserProfileSelectionPageComponent implements OnInit {
 
   public userList: User[];
-  private userService: UserService;
-  constructor(userService: UserService) {
+
+  constructor(private userService: UserService) {
     this.userService = userService;
     this.userList = userService.getUsers();
   }
 
   ngOnInit(): void {
-  
   }
 
 

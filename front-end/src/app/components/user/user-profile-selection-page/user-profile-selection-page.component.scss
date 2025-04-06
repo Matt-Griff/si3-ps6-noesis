@@ -1,0 +1,19 @@
+.text-center {
+    text-align: center;
+    margin: 0 auto;
+    padding: 20px;
+    max-width: 600px;
+}
+
+.container .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.col-md-4 {
+    flex: 1 1 calc(25% - 1rem);
+    max-width: calc(25% - 1rem);
+    box-sizing: border-box;
+}

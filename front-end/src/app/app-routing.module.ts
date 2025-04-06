@@ -7,7 +7,7 @@ import { QuestionConfiguratorComponent } from './components/quiz/questionConfigu
 import { QuizPage2 } from './components/quiz/quiz-page-2/quiz-page-2.component';
 import { UserStatsPageComponent } from './components/user/user-stats-page/user-stats-page.component';
 import { ConfigurationProfilePageComponent } from './components/configuration-profile-page/configuration-profile-page.component';
-import { UserProfileSelectionPageComponent } from './components/user-profile-selection-page/user-profile-selection-page.component';
+import { UserProfileSelectionPageComponent } from './components/user/user-profile-selection-page/user-profile-selection-page.component';
 
 const routes: Routes = [
   {path: '', redirectTo: '/homepage', pathMatch: 'full' },
