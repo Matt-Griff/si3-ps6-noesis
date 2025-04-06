@@ -1,136 +1,290 @@
-<form [formGroup]="formGroup" (submit)="submit($event)">
-  <!--Temps avant affichage de l'indice -->
-  <div>
-    <label for="hintAfterXSeconds">
-      Temps avant affichage des indices (secondes) :</label
-    >
-    <input
-      id="hintAfterXSeconds"
-      type="range"
-      formControlName="hintAfterXSeconds"
-      min="0"
-      max="120"
-      step="10"
-    />
-    <span>{{ formGroup.get("hintAfterXSeconds")?.value }} secondes</span>
-  </div>
-
-  <!--rappel interaction -->
-  <div>
-    <label for="interactionReminderAfterXSeconds"
-      >Rappel d'interaction (secondes) :</label
-    >
-    <input
-      id="interactionReminderAfterXSeconds"
-      type="range"
-      formControlName="interactionReminderAfterXSeconds"
-      min="0"
-      max="60"
-      step="5"
-    />
-    <span
-      >{{
-        formGroup.get("interactionReminderAfterXSeconds")?.value
-      }}
-      secondes</span
-    >
-  </div>
-
-  <!-- Suppression de réponse après X échecs -->
-  <div>
-    <label for="RemoveAnswerAfterXFails"
-      >Suppression de réponse après X échecs :</label
-    >
-    <input
-      id="RemoveAnswerAfterXFails"
-      type="range"
-      formControlName="RemoveAnswerAfterXFails"
-      min="0"
-      max="5"
-      step="1"
-    />
-    <span>{{ formGroup.get("RemoveAnswerAfterXFails")?.value }} échecs</span>
-  </div>
-
-  <!--Passer à la question suivante après X echecs -->
-  <div>
-    <label for="skipToNextQuestionAfterXFails"
-      >Passer à la question suivante après X échecs :</label
-    >
-    <input
-      id="skipToNextQuestionAfterXFails"
-      type="range"
-      formControlName="skipToNextQuestionAfterXFails"
-      min="0"
-      max="5"
-      step="1"
-    />
-    <span
-      >{{ formGroup.get("skipToNextQuestionAfterXFails")?.value }} échecs</span
-    >
-  </div>
-
-  <!-- modale de confirmation avant validation -->
-  <div>
-    <label>Confirmation avant validation :</label>
-    <div>
-      <input
-        type="radio"
-        id="confirmationYes"
-        formControlName="confirmationBeforeValidation"
-        [value]="true"
-      />
-      <label for="confirmationYes">Oui</label>
-    </div>
-    <div>
-      <input
-        type="radio"
-        id="confirmationNo"
-        formControlName="confirmationBeforeValidation"
-        [value]="false"
-      />
-      <label for="confirmationNo">Non</label>
+<div class="quizNumberConfig">
+  <div id="configContainer1">
+    <div class="configTitle">
+      <div class="configContainerTitle">Configuration Profil</div>
     </div>
   </div>
 
-  <!-- Taille police -->
-  <div>
-    <label for="fontSize">Taille de la police :</label>
-    <select id="fontSize" formControlName="fontSize">
-      @for (fontSize of fontSizes; track fontSize) {
-      <option value="{{ fontSize }}">{{ fontSize }}</option>
-      }
-    </select>
-  </div>
+  <form [formGroup]="formGroup" (submit)="submit($event)">
+    <!-- Temps avant affichage de l'indice -->
+    <div id="configContainer2">
+      <div class="configSettings">
+        <div class="configSettingsTitle">
+          <div class="configContainerTitle">
+            Temps avant affichage des indices (secondes)
+          </div>
+        </div>
+        <div class="configContainerParam">
+          <label for="hintAfterXSeconds">
+            Temps avant affichage des indices :</label
+          >
+          <input
+            id="hintAfterXSeconds"
+            type="range"
+            class="large-slider"
+            formControlName="hintAfterXSeconds"
+            min="0"
+            max="120"
+            step="10"
+            list="ticks-hintAfterXSeconds"
+          />
+          <!-- graduations -->
+          <datalist id="ticks-hintAfterXSeconds">
+            <option value="0"></option>
+            <option value="10"></option>
+            <option value="20"></option>
+            <option value="30"></option>
+            <option value="40"></option>
+            <option value="50"></option>
+            <option value="60"></option>
+            <option value="70"></option>
+            <option value="80"></option>
+            <option value="90"></option>
+            <option value="100"></option>
+            <option value="110"></option>
+            <option value="120"></option>
+          </datalist>
+          <span>{{ formGroup.get("hintAfterXSeconds")?.value }} secondes</span>
+        </div>
+      </div>
+    </div>
 
-  <!-- Taille images -->
-  <div>
-    <label for="imageSize">Taille des images :</label>
-    <select id="imageSize" formControlName="imageSize">
-      @for (imgSize of imageSizes; track imgSize) {
-      <option value="{{ imgSize }}">{{ imgSize }}</option>
-      }
-    </select>
-  </div>
+    <!--rappel d'interaction -->
+    <div id="configContainer3">
+      <div class="configSettings">
+        <div class="configSettingsTitle">
+          <div class="configContainerTitle">
+            Rappel d'interaction (secondes)
+          </div>
+        </div>
+        <div class="configContainerParam">
+          <label for="interactionReminderAfterXSeconds">
+            Rappel d'interaction :</label
+          >
+          <input
+            id="interactionReminderAfterXSeconds"
+            type="range"
+            class="large-slider"
+            formControlName="interactionReminderAfterXSeconds"
+            min="0"
+            max="60"
+            step="5"
+            list="ticks-interactionReminderAfterXSeconds"
+          />
+          <datalist id="ticks-interactionReminderAfterXSeconds">
+            <option value="0"></option>
+            <option value="5"></option>
+            <option value="10"></option>
+            <option value="15"></option>
+            <option value="20"></option>
+            <option value="25"></option>
+            <option value="30"></option>
+            <option value="35"></option>
+            <option value="40"></option>
+            <option value="45"></option>
+            <option value="50"></option>
+            <option value="55"></option>
+            <option value="60"></option>
+          </datalist>
+          <span>
+            {{
+              formGroup.get("interactionReminderAfterXSeconds")?.value
+            }}
+            secondes
+          </span>
+        </div>
+      </div>
+    </div>
 
-  <!-- Nombre maximum de réponses par question(entre 2 et 4) -->
-  <div>
-    <label for="maximumOfAnswersPerQuestion"
-      >Nombre maximum de réponses par question :</label
-    >
-    <input
-      id="maximumOfAnswersPerQuestion"
-      type="range"
-      formControlName="maximumOfAnswersPerQuestion"
-      min="2"
-      max="4"
-      step="1"
-    />
-    <span
-      >{{ formGroup.get("maximumOfAnswersPerQuestion")?.value }} réponses</span
-    >
-  </div>
+    <!-- Suppression de réponse après X échecs -->
+    <div id="configContainer4">
+      <div class="configSettings">
+        <div class="configSettingsTitle">
+          <div class="configContainerTitle">
+            Suppression de réponse après X échecs
+          </div>
+        </div>
+        <div class="configContainerParam">
+          <label for="RemoveAnswerAfterXFails">
+            Suppression de réponse après X échecs :</label
+          >
+          <input
+            id="RemoveAnswerAfterXFails"
+            type="range"
+            class="large-slider"
+            formControlName="RemoveAnswerAfterXFails"
+            min="0"
+            max="5"
+            step="1"
+            list="ticks-RemoveAnswerAfterXFails"
+          />
+          <datalist id="ticks-RemoveAnswerAfterXFails">
+            <option value="0"></option>
+            <option value="1"></option>
+            <option value="2"></option>
+            <option value="3"></option>
+            <option value="4"></option>
+            <option value="5"></option>
+          </datalist>
+          <span
+            >{{ formGroup.get("RemoveAnswerAfterXFails")?.value }} échecs</span
+          >
+        </div>
+      </div>
+    </div>
 
-  <button type="submit" [disabled]="!isFormModified()">Submit</button>
-  <button type="button" (click)="clear()">Reset</button>
-</form>
+    <!--Passer à la question suivante après X échecs -->
+    <div id="configContainer5">
+      <div class="configSettings">
+        <div class="configSettingsTitle">
+          <div class="configContainerTitle">
+            Passer à la question suivante après X échecs
+          </div>
+        </div>
+        <div class="configContainerParam">
+          <label for="skipToNextQuestionAfterXFails">
+            Passer à la question suivante après X échecs :</label
+          >
+          <input
+            id="skipToNextQuestionAfterXFails"
+            type="range"
+            class="large-slider"
+            formControlName="skipToNextQuestionAfterXFails"
+            min="0"
+            max="5"
+            step="1"
+            list="ticks-skipToNextQuestionAfterXFails"
+          />
+          <datalist id="ticks-skipToNextQuestionAfterXFails">
+            <option value="0"></option>
+            <option value="1"></option>
+            <option value="2"></option>
+            <option value="3"></option>
+            <option value="4"></option>
+            <option value="5"></option>
+          </datalist>
+          <span>
+            {{ formGroup.get("skipToNextQuestionAfterXFails")?.value }} échecs
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- modale de confirmation avant validation -->
+
+    <div id="configContainer6">
+      <div class="configSettings">
+        <div class="configSettingsTitle">
+          <div class="configContainerTitle">Confirmation avant validation</div>
+        </div>
+        <div class="configContainerParam">
+          <label>Confirmation avant validation :</label>
+          <div>
+            <input
+              type="radio"
+              id="confirmationYes"
+              formControlName="confirmationBeforeValidation"
+              [value]="true"
+            />
+            <label for="confirmationYes">Oui</label>
+          </div>
+          <div>
+            <input
+              type="radio"
+              id="confirmationNo"
+              formControlName="confirmationBeforeValidation"
+              [value]="false"
+            />
+            <label for="confirmationNo">Non</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Taille police -->
+    <div id="configContainer7">
+      <div class="configSettings">
+        <div class="configSettingsTitle">
+          <div class="configContainerTitle">Taille de la police</div>
+        </div>
+        <div class="configContainerParam">
+          <label for="fontSize">Taille de la police :</label>
+          <select id="fontSize" class="large-select" formControlName="fontSize">
+            <option *ngFor="let fontSize of fontSizes" [value]="fontSize">
+              {{ fontSize }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Taille images -->
+    <div id="configContainer8">
+      <div class="configSettings">
+        <div class="configSettingsTitle">
+          <div class="configContainerTitle">Taille des images</div>
+        </div>
+        <div class="configContainerParam">
+          <label for="imageSize">Taille des images :</label>
+          <select
+            id="imageSize"
+            class="large-select"
+            formControlName="imageSize"
+          >
+            <option *ngFor="let imgSize of imageSizes" [value]="imgSize">
+              {{ imgSize }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nombre maximum de réponses par question -->
+    <div id="configContainer9">
+      <div class="configSettings">
+        <div class="configSettingsTitle">
+          <div class="configContainerTitle">
+            Nombre maximum de réponses par question :
+          </div>
+        </div>
+        <div class="configContainerParam">
+          <label for="maximumOfAnswersPerQuestion">
+            Nombre maximum de réponses par question :</label
+          >
+          <input
+            id="maximumOfAnswersPerQuestion"
+            type="range"
+            class="large-slider"
+            formControlName="maximumOfAnswersPerQuestion"
+            min="2"
+            max="4"
+            step="1"
+            list="ticks-maximumOfAnswersPerQuestion"
+          />
+          <datalist id="ticks-maximumOfAnswersPerQuestion">
+            <option value="2"></option>
+            <option value="3"></option>
+            <option value="4"></option>
+          </datalist>
+          <span
+            >{{
+              formGroup.get("maximumOfAnswersPerQuestion")?.value
+            }}
+            réponses</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <div id="configContainer12">
+      <div class="buttonContainer">
+        <button id="saveButton" type="submit" [disabled]="!isFormModified()">
+          Sauvegarder
+        </button>
+        <button id="backButton" type="button" (click)="clear()">
+          Rénitialiser
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
