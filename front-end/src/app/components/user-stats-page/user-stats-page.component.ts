@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { NgModule } from '@angular/core';
 import { OnInit } from '@angular/core';
+import { UserService } from 'src/services/user-service.service';
 
 @Component({
   selector: 'app-user-stats-page',
@@ -8,6 +9,9 @@ import { OnInit } from '@angular/core';
   styleUrls: ['./user-stats-page.component.scss'],
 })
 export class UserStatsPageComponent {
+  private userService = inject(UserService);
   constructor() {}
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    console.log(this.userService.getDefaultUserConfiguration());
+  }
 }
