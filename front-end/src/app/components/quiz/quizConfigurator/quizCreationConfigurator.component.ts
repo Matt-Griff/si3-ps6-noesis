@@ -18,5 +18,6 @@ export class QuizCreationConfigurator implements OnInit {
     }
 
     ngOnInit(): void {
+            
     }
 }

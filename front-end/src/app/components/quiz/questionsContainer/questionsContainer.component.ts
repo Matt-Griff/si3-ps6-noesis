@@ -22,18 +22,25 @@ export class QuestionsContainerComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        this.questions = this.quiz.questions;
+        const state = history.state
+        if(state.data) {
+            this.quiz = state.data.quiz as Quiz;
+        }
+        this.questions = this.quiz.questions
     }
 
     public addQuestion(): void {
         this.questions.push(this.quizCreationService.createNewQuestion(this.quiz));
-        this.navigateToQuestionConfig(this.questions[this.questions.length - 1]);
+        this.navigateToQuestionConfig(this.quiz, this.questions[this.questions.length - 1]);
     }
 
-    private navigateToQuestionConfig(question: Question): void {
+    private navigateToQuestionConfig(quiz: Quiz, question: Question): void {
         const navigateExtras = {
             state: {
-                data: question
+                data: {
+                    quiz: quiz,
+                    question: question
+                }
             }
         };
         this.router.navigate(['/question-config'], navigateExtras);

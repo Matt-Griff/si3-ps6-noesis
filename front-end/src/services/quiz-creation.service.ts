@@ -1,8 +1,10 @@
+import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { BehaviorSubject } from "rxjs";
 import { QUIZ_LIST } from "src/mocks/quiz.mock";
 import { Question } from "src/models/question.model";
 import { Quiz } from "src/models/quiz.model";
+import { QuizService } from "./quiz-service.service";
 
 @Injectable({
     providedIn: 'root'
@@ -10,10 +12,13 @@ import { Quiz } from "src/models/quiz.model";
 
 export class QuizCreationService {
 
-    public quizList$$: BehaviorSubject<Quiz[]>;
+    private quizList: Quiz[] = QUIZ_LIST;
+    public quizList$$: BehaviorSubject<Quiz[]> = new BehaviorSubject<Quiz[]>([]);
+    private quizService: QuizService;
 
-    constructor() {
-        this.quizList$$ = new BehaviorSubject<Quiz[]>(QUIZ_LIST);
+    constructor(private http: HttpClient, quizService: QuizService) {
+        this.quizList$$.next(this.quizList);
+        this.quizService = quizService;
     }
 
     public createNewQuiz(): Quiz {
@@ -28,13 +33,16 @@ export class QuizCreationService {
     }
 
     public addQuiz(quiz: Quiz): void {
-        this.quizList$$.next([...this.quizList$$.getValue(), quiz]);
+        this.quizService.addQuiz(quiz);
+        const updatedQuizList = this.quizList$$.getValue().concat(quiz);
+        this.quizList$$.next(updatedQuizList);
+        this.quizList = updatedQuizList;
     }
 
     public createNewQuestion(quiz: Quiz): Question {
         return {
             id: this.getNewQuestionId(quiz),
-            label: "default question",
+            intitule: "default question",
             answers: [],
         };
     }
@@ -43,6 +51,8 @@ export class QuizCreationService {
         const updatedQuiz = { ...quiz, questions: [...quiz.questions, question] };
         const updatedQuizList = this.quizList$$.getValue().map(q => q.id === quiz.id ? updatedQuiz : q);
         this.quizList$$.next(updatedQuizList);
+        this.quizList = updatedQuizList;
+        this.quizService.addQuiz(updatedQuiz);
     }
 
     private getNewQuizId(): string {

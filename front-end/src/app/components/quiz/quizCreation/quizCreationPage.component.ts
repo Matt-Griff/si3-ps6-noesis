@@ -23,7 +23,7 @@ export class QuizCreationPage implements OnInit{
     ngOnInit(): void {
         const state = history.state
         if(state.data) {
-            this.quiz = state.data as Quiz;
+            this.quiz = state.data.quiz as Quiz;
         }
         this.questions = this.quiz.questions;
     }

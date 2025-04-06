@@ -27,10 +27,13 @@ export class NavbarComponent implements OnInit {
     let quiz: Quiz = this.quizCreationService.createNewQuiz();
     const navigationExtras = {
       state: {
-        data: quiz
+        data: {
+          quiz: quiz,
+          questions: [],
+        }
       }
     }
-    this.router.navigate(['/quizCreation'], navigationExtras);
+    this.router.navigate(['/quiz-creation'], navigationExtras);
   }
 
 }

@@ -18,7 +18,7 @@ const routes: Routes = [
   {path: 'quizList', component: QuizListComponent},
   {path: 'UserStatsPageComponent', component: UserStatsPageComponent},
   {path: 'quizPage/:id', component: quizPage},
-  {path: 'quizCreation', component: QuizCreationPage},
+  {path: 'quiz-creation', component: QuizCreationPage},
   {path: 'question-config', component: QuestionConfiguratorComponent}
 ];
 

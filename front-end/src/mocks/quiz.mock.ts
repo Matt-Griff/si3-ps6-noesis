@@ -3,7 +3,7 @@ import { Question } from '../models/question.model';
 
 export const QUESTION_CAPITALE: Question = {
   id: '1',
-  intitule: 'Quelle est la capitFFFale de la France ?',
+  intitule: 'Quelle est la capitale de la France ?',
   answers: [
     {
       intitule: 'Rome',
