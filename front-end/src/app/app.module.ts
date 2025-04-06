@@ -5,22 +5,21 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { QuizListComponent } from './components/quiz/quizList/quizList.component';
 import { HttpClientModule } from '@angular/common/http'; 
-import { NavbarComponent } from './components/navbar-quiz-List/navbar-quiz-list.component';
 import { ongletIndice } from './components/ongletIndice/ongletIndice.component';
-import { quizPage } from './components/quiz-page/quiz-page.component';
+import { quizPage } from './components/quiz/quiz-page/quiz-page.component';
 import { navbarQuizPage } from './components/navbar-quiz-page/navbar-quiz-page.component';
 import { QuizCreationPage } from './components/quiz/quizCreation/quizCreationPage.component';
 import { QuizCreationConfigurator } from './components/quiz/quizConfigurator/quizCreationConfigurator.component';
 import { QuestionsContainerComponent } from './components/quiz/questionsContainer/questionsContainer.component';
 import { QuestionComponent } from './components/quiz/question/question.component';
-import { QuizPage2 } from './components/quiz-page-2/quiz-page-2.component';
-import { UserStatsPageComponent } from './components/user-stats-page/user-stats-page.component';
-import { UserStatsLayoutContainerComponent } from './components/user-stats-layout-container/user-stats-layout-container.component';
-import { UserStatsProfileInfoComponent } from './components/user-stats-profile-info/user-stats-profile-info.component';
-import { UserStatsChartsComponent } from './components/user-stats-charts/user-stats-charts.component';
+import { QuizPage2 } from './components/quiz/quiz-page-2/quiz-page-2.component';
+import { UserStatsPageComponent } from './components/user/user-stats-page/user-stats-page.component';
+import { UserStatsLayoutContainerComponent } from './components/user/user-stats-layout-container/user-stats-layout-container.component';
+import { UserStatsProfileInfoComponent } from './components/user/user-stats-profile-info/user-stats-profile-info.component';
+import { UserStatsChartsComponent } from './components/user/user-stats-charts/user-stats-charts.component';
 import { QuizComponent } from './components/quiz/quiz/quiz.component';
-import { UserStatsHistoryComponent } from './components/user-stats-history/user-stats-history.component';
-import { UserConfigurationProfileComponent } from './components/user-configuration-profile/user-configuration-profile.component';
+import { UserStatsHistoryComponent } from './components/user/user-stats-history/user-stats-history.component';
+import { UserConfigurationProfileComponent } from './components/user/user-configuration-profile/user-configuration-profile.component';
 import { ConfigurationProfilePageComponent } from './components/configuration-profile-page/configuration-profile-page.component';
 import { UserProfileSelectionPageComponent } from './components/user-profile-selection-page/user-profile-selection-page.component';
 import { UserProfileCardComponent } from './components/user-profile-card/user-profil-card.component';
@@ -30,7 +29,7 @@ import { UserProfileCardComponent } from './components/user-profile-card/user-pr
   declarations: [
     AppComponent,
     QuizListComponent,
-    NavbarComponent,
+
     ongletIndice,
     quizPage,
     navbarQuizPage,

@@ -25,7 +25,10 @@ export class QuizListComponent implements OnInit {
 
   selected(quiz: Quiz):void{
     console.log("Quiz clicked :", quiz, quiz.id);
-    this.router.navigate(["/quizPage", quiz.id]);
+    if (quiz.withImage === true){
+      this.router.navigate(["/quizPage", quiz.id]);
+    } else{
+      this.router.navigate(["/quizPage2", quiz.id]);
+    }
   }
-
 }

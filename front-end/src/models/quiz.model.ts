@@ -6,4 +6,5 @@ export interface Quiz {
   theme?: string;
   description?: string;
   questions: Question[];
+  withImage: boolean;
 }
