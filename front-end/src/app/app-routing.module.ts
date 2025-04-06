@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { QuizListComponent } from './components/quiz/quizList/quizList.component';
-import { quizPage } from './components/quiz-page/quiz-page.component';
+import { quizPage } from './components/quiz/quiz-page/quiz-page.component';
 import { QuizCreationPage } from './components/quiz/quizCreation/quizCreationPage.component';
 import { QuestionConfiguratorComponent } from './components/quiz/questionConfigurator/questionConfigurator.component';
-import { QuizPage2 } from './components/quiz-page-2/quiz-page-2.component';
-import { UserStatsPageComponent } from './components/user-stats-page/user-stats-page.component';
+import { QuizPage2 } from './components/quiz/quiz-page-2/quiz-page-2.component';
+import { UserStatsPageComponent } from './components/user/user-stats-page/user-stats-page.component';
 import { ConfigurationProfilePageComponent } from './components/configuration-profile-page/configuration-profile-page.component';
 
 const routes: Routes = [
@@ -16,6 +16,7 @@ const routes: Routes = [
   {path: 'quizList', component: QuizListComponent},
   {path: 'UserStatsPageComponent', component: UserStatsPageComponent},
   {path: 'quizPage/:id', component: quizPage},
+  {path: 'quizPage2/:id', component: QuizPage2},
   {path: 'quiz-creation', component: QuizCreationPage},
   {path: 'question-config', component: QuestionConfiguratorComponent},
   {path: 'ConfigurationProfilePageComponent', component: ConfigurationProfilePageComponent},

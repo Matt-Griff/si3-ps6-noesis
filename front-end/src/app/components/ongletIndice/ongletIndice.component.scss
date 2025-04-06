@@ -32,11 +32,10 @@
     background-color: rgb(104, 255, 137);
     border: 1px solid #ccc;
     border-radius: 10px;
-    padding: 30px;
+    padding: 20px;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
     z-index: 10;
     text-align: center;
-    margin-top: 20px;
 }
 
 .indice-toggle:checked ~ .indice-container {
@@ -61,4 +60,8 @@
     color: green;
     font-size: 2vw;
     font-weight: bold;
+}
+
+.indice-container-all{
+    display: flex;
 }
