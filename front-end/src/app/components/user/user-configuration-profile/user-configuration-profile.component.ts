@@ -8,7 +8,7 @@ import { FontSize, ImageSize, ConfigurationProfile } from 'src/models/configurat
   templateUrl: './user-configuration-profile.component.html',
   styleUrls: ['./user-configuration-profile.component.scss']
 })
-export class UserConfigurationProfileComponent implements OnInit, OnDestroy {
+export class UserConfigurationProfileComponent implements OnInit {
   private formBuilder = inject(FormBuilder);
   private userService = inject(UserService);
 
@@ -36,10 +36,6 @@ export class UserConfigurationProfileComponent implements OnInit, OnDestroy {
     event.preventDefault();
     this.userService.updateDefaultUserConfiguration(this.formGroup.value);
     console.log('log config mise à jour:', this.userService.getDefaultUserConfiguration());
-  }
-
-  ngOnDestroy(): void {
-    throw new Error('Method not implemented.');
   }
 
   clear():void{

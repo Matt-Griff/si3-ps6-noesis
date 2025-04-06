@@ -15,12 +15,12 @@ const routes: Routes = [
   {path: 'quizPage', component: quizPage},
   {path: 'quizPage2', component: QuizPage2},
   {path: 'quizList', component: QuizListComponent},
-  {path: 'UserStatsPageComponent', component: UserStatsPageComponent},
+  {path: 'user-stats', component: UserStatsPageComponent},
   {path: 'quizPage/:id', component: quizPage},
   {path: 'quizPage2/:id', component: QuizPage2},
   {path: 'quiz-creation', component: QuizCreationPage},
   {path: 'question-config', component: QuestionConfiguratorComponent},
-  {path: 'ConfigurationProfilePageComponent', component: ConfigurationProfilePageComponent},
+  {path: 'profile-configuration', component: ConfigurationProfilePageComponent},
   {path: 'profile-selection', component: UserProfileSelectionPageComponent}
 ];
 
