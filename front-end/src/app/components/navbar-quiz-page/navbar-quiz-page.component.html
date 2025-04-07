@@ -15,15 +15,15 @@
         </div>
 
         <div *ngIf="isAdmin" class="nav-element" (click)="goToProfileSelection()">
-            <img class="nav-icon" src="./assets/plus.svg" alt="Plus">
+            <img class="nav-icon" src="./assets/utilisateur.png" alt="Plus">
             <span>Selectionner un profil</span>
         </div>
 
         <div class="nav-element" (click)="logout()">
-            <img class="nav-icon" src="./assets/logout.svg" alt="Logout">
+            <img class="nav-icon" src="./assets/logout.png" alt="Logout">
             <span>Déconnexion</span>
         </div>
         
     </div>
-    <img id="gear" class="nav-icon" src="./assets/gear.svg" alt="gear">
+    <img *ngIf="isLoggedIn" id="gear" class="nav-icon" [src]="profilePicture" alt="gear">
 </div>

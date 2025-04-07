@@ -10,7 +10,8 @@ import { Router } from '@angular/router';
 export class NavbarQuizPage implements OnInit{
 
     public isAdmin: boolean = false;
-    private isLoggedIn: boolean = false;
+    public isLoggedIn: boolean = false;
+    public profilePicture: string = localStorage.getItem('profilePicture') || 'utilisateur.png';
     private navbarRouter: Router;
 
     constructor(private router: Router) {
@@ -19,10 +20,11 @@ export class NavbarQuizPage implements OnInit{
 
     ngOnInit(): void {
         this.isAdmin = localStorage.getItem('isAdmin') === 'true';
+        this.isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        this.profilePicture = localStorage.getItem('profilePicture') || 'utilisateur.png';
     }
 
     logout() {
-        console.log(this.isAdmin);
         if(this.isAdmin) {
             localStorage.setItem('isAdmin', 'false');
         } else {
@@ -30,6 +32,7 @@ export class NavbarQuizPage implements OnInit{
         }
         localStorage.setItem('isLoggedIn', 'false');
         localStorage.removeItem('userId');
+        localStorage.removeItem('profilePicture');
         
         this.navbarRouter.navigate(['/homepage']).then(() => {
             window.location.reload();
