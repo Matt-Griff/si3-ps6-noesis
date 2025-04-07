@@ -16,4 +16,5 @@ export interface Question {
     showValidationButton: boolean ;
     showNextButton: boolean;
     numberOfErrors: number;
+    hint?: string;
 }
