@@ -24,7 +24,7 @@ export class UserProfileCardComponent {
         localStorage.setItem("isAdmin", "false");
         localStorage.setItem("isLoggedIn", "true");
         localStorage.setItem("userId", this.user.id.toString());
-
+        localStorage.setItem("profilePicture", this.user.profilePicture);
         this.userProfileCardRouter.navigate(["/homepage"]);
     }
 
