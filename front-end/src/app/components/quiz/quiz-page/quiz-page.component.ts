@@ -130,4 +130,9 @@ export class quizPage {
     this.selectAnswer(answerId);
     this.validateQuestion();
   }
+
+  getLetterForQuestion(number: number): string {
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    return alphabet[number % alphabet.length];
+  }
 }

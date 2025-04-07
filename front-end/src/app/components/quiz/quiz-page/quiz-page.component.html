@@ -59,7 +59,7 @@
                 <img *ngIf="answer.image" [src]="answer.image" [alt]="answer.text" class="answer-img">
 
                 <div class="caption-wrapper">
-                    <div class="caption">{{ answer.text }}</div>
+                    <div class="caption">{{getLetterForQuestion(i)}}. {{ answer.text  }}</div>
                 </div>
             </button>
 
