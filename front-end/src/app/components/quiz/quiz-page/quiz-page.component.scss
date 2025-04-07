@@ -239,6 +239,7 @@ li:hover {
 }
 
 .answer-btn-quiz.wrong-answer {
+  animation: shakeAndFade 1s forwards;
   border: 2px solid #dc3545;
   background-color: #f84756;
 }
