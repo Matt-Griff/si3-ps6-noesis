@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { ConfigurationProfile } from 'src/models/configuration-profile.model';
 import { Quiz } from 'src/models/quiz.model';
 import { QuizLogicService } from 'src/services/quiz-logic.service';
 import { QuizService } from 'src/services/quiz-service.service';
+import { UserService } from 'src/services/user-service.service';
 
 @Component({
   selector: 'app-quiz-page',
@@ -19,8 +21,9 @@ export class quizPage {
   numberOfErrors: number = 0;
   displayAnswer: boolean = false;
   answerTimer : number = 5000;
+  config!: ConfigurationProfile; 
 
-  constructor(private route: ActivatedRoute, private router: Router, public quizService: QuizService, public quizLogic: QuizLogicService) { }
+  constructor(private route: ActivatedRoute, private router: Router, public quizService: QuizService, public quizLogic: QuizLogicService, public userService: UserService) { }
 
   ngOnInit(): void {
     const quizId = this.route.snapshot.paramMap.get('id');
@@ -33,7 +36,15 @@ export class quizPage {
       }
     });
 
+    this.configQuiz();
+
     this.activateHint();
+  }
+
+  configQuiz() {
+    this.config = this.userService.getDefaultUserConfiguration();
+    this.hintTimer = this.config.hintAfterXSeconds * 1000; 
+    this.numberOfErrorsThreshold = this.config.maximumOfAnswersPerQuestion;
   }
 
   activateHint() {
@@ -91,5 +102,14 @@ export class quizPage {
         this.nextQuestion();   
       }, this.answerTimer);  
     }
+  }
+
+  selectAnswer(answerId : number){
+      this.quizLogic.selectOption(this.quiz.id, this.quiz.questions[this.questionNumberInt()].id, answerId)
+  }
+
+  confirmAnswer(answerId: number){
+    this.selectAnswer(answerId);
+    this.validateQuestion();
   }
 }
