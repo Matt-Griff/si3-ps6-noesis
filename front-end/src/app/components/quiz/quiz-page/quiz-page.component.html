@@ -10,12 +10,17 @@
             
             <div class="quiz-header">
                 <div class="hint" *ngIf="hintDisplay">
-                    <app-onglet-indice></app-onglet-indice>
+                    <app-onglet-indice [question]="quiz.questions[questionNumberInt()]"></app-onglet-indice>
                 </div>
                 <div class="next-button" *ngIf="quiz.questions[questionNumberInt()].showNextButton">
                     <button class="next-btn" (click)="nextQuestion()">Suivant</button>
                 </div>
+
+                <div class="quiz-interaction-container" *ngIf="!quiz.questions[questionNumberInt()].showNextButton && displayInteractionReminder">
+                    <app-interaction-reminder></app-interaction-reminder>
+                </div>
             </div>
+
             
             <div *ngIf="quiz.questions[questionNumberInt()].showValidationButton && config.confirmationBeforeValidation" class="validation-buttons">
                 <button class="validate-btn" (click)="validateQuestion()">

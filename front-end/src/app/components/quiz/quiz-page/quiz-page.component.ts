@@ -22,6 +22,7 @@ export class quizPage {
   displayAnswer: boolean = false;
   answerTimer : number = 5000;
   config!: ConfigurationProfile; 
+  displayInteractionReminder: boolean = false; 
 
   constructor(private route: ActivatedRoute, private router: Router, public quizService: QuizService, public quizLogic: QuizLogicService, public userService: UserService) { }
 
@@ -37,14 +38,25 @@ export class quizPage {
     });
 
     this.configQuiz();
-
-    this.activateHint();
   }
 
   configQuiz() {
     this.config = this.userService.getDefaultUserConfiguration();
-    this.hintTimer = this.config.hintAfterXSeconds * 1000; 
+    if(this.config.hintAfterXSeconds > 0){
+      this.hintTimer = this.config.hintAfterXSeconds * 1000; 
+      this.activateHint();
+    }
+    if(this.config.interactionReminderAfterXSeconds > 0){
+      this.activateReminder();
+    }
     this.numberOfErrorsThreshold = this.config.maximumOfAnswersPerQuestion;
+  }
+
+  activateReminder() {
+    this.displayInteractionReminder = false;
+    setTimeout(() => {
+      this.displayInteractionReminder = true;
+    }, this.config.interactionReminderAfterXSeconds * 1000);
   }
 
   activateHint() {
@@ -60,10 +72,16 @@ export class quizPage {
       return;
     }  
     this.displayAnswer = false; 
-    this.activateHint();
+    this.resetQuestionConfiguration();
+
     let number = parseInt(this.questionNumber);
     number += 1;
     this.questionNumber = number.toString();
+  }
+
+  resetQuestionConfiguration(){
+    this.activateHint();
+    this.activateReminder();
   }
 
   quizCompleted(){

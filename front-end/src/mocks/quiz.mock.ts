@@ -15,6 +15,7 @@ export const QUESTION_1: Question = {
     { text: 'Amsterdam', image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1b/43/2c/43/les-maison-typiques-a.jpg', isCorrect: false, hidden: false }
   ],
   message:'',
+  hint:'Le nom commence par un P',
   answerChecked: false,
   showValidationButton: false ,
   showNextButton: false,
@@ -31,6 +32,7 @@ export const QUESTION_6: Question = {
     { text: 'Venise', image: 'https://www.trace-ta-route.com/wp-content/uploads/2023/05/Venise-Grand-Canal-Ponte-Accademia-1-Trace-Ta-Route-blog-voyage.jpg', isCorrect: false, hidden: false }
   ],
   message: '',
+  hint: 'Un autre pays est présent dans la ville',
   answerChecked: false,
   showValidationButton: false,
   showNextButton: false,
@@ -47,6 +49,7 @@ export const QUESTION_4: Question = {
     { text: 'Australie', image: 'https://www.cherifaistesvalises.com/wp-content/uploads/2024/04/Australie-villes.jpg.webp', isCorrect: false, hidden: false }
   ],
   message: '',
+  hint: 'Le pays est en Afrique',
   answerChecked: false,
   showValidationButton: false,
   showNextButton: false,
@@ -63,6 +66,7 @@ export const QUESTION_5: Question = {
     { text: 'Rome', image: 'https://shorturl.at/m7CIA', isCorrect: false, hidden: false }
   ],
   message: '',
+  hint: 'La ville a un i dans son nom',
   answerChecked: false,
   showValidationButton: false,
   showNextButton: false,
@@ -80,6 +84,7 @@ export const QUESTION_3: Question = {
     { text: 'Nil', image: 'https://i0.wp.com/lenouveaucenacle.fr/wp-content/uploads/2013/07/nil.jpg?fit=685%2C457', isCorrect: true, hidden: false },
   ],
   message: '',
+  hint: 'Le fleuve est en Afrique',
   answerChecked: false,
   showValidationButton: false,
   showNextButton: false,
@@ -97,6 +102,7 @@ export const QUESTION_2: Question = {
       { text: '75 minutes', isCorrect: false, hidden: false }
   ],
   message:'',
+  hint:'Une mi-temps dure 45 minutes',
   answerChecked: false,
   showValidationButton: false ,
   showNextButton: false,

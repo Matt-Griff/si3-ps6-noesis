@@ -7,7 +7,6 @@
   border-radius: 10px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   animation: fadeIn 1s ease-in-out;
-  margin-top: 1%;
   position: relative;
 }
 
@@ -110,9 +109,7 @@ li:hover {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 100%;
-  margin-bottom: 20px;
-  margin-top: 20px;
+  margin: 20px;
 }
 
 .next-button {
@@ -235,13 +232,13 @@ li:hover {
 
 .answer-btn-quiz.correct {
   border: 2px solid #28a745;
-  background-color: green;
+  background-color: green !important;
 }
 
 .answer-btn-quiz.wrong-answer {
-  animation: shakeAndFade 1s forwards;
   border: 2px solid #dc3545;
   background-color: #f84756;
+  animation: shakeAndFade 1s forwards;
 }
 
 .answer-img {
@@ -353,7 +350,6 @@ li:hover {
     background-color: #d4edda;
     color: #155724;
     border: 1px solid #c3e6cb;
-    margin-bottom: 3rem !important;
   }
 
   &.wrong {
@@ -413,4 +409,11 @@ li:hover {
   background-color: #d4edda;
   padding: 10px;
   border-radius: 8px;
+}
+
+.quiz-interaction-container {
+  position: relative;
+  max-width: calc(20vw);
+  max-height: calc(20vh);
+  overflow: hidden; 
 }
