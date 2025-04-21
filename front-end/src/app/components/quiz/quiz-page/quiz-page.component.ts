@@ -49,7 +49,7 @@ export class quizPage {
     if(this.config.interactionReminderAfterXSeconds > 0){
       this.activateReminder();
     }
-    this.numberOfErrorsThreshold = this.config.maximumOfAnswersPerQuestion;
+    this.numberOfErrorsThreshold = this.config.skipToNextQuestionAfterXFails;
   }
 
   activateReminder() {
