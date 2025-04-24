@@ -33,7 +33,7 @@ export class UserProfileCardComponent {
     }
 
     onStats() {
-        this.userProfileCardRouter.navigate(["/user-stats"]);
+        this.userProfileCardRouter.navigate(["/statistiques/accueilli/"+this.user.id]);
     }
 
 }

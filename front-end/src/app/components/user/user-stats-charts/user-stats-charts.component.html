@@ -1,6 +1,23 @@
 <app-user-stats-layout-container>
     <div id="chartContainer"class="chart-container">
-        <h2>Performance</h2>
+        <div class="filters">
+            <div>
+              <label for="metric-select">Statistique :</label>
+              <select id="metric-select" (change)="onMetricChange($event)">
+                <option value="avgScore">Score moyen</option><!--pour tester à faire une boucle sur chaque stats-->
+                
+              </select>
+            </div>
+          
+            <div>
+              <label for="months-select">Période :</label>
+              <select id="months-select" (change)="onDateChange($event)">
+                <option value="1">Dernier mois</option>
+                <option value="3" selected>3 derniers mois</option>
+                <option value="6">6 derniers mois</option>
+              </select>
+            </div>
+          </div>
         <canvas id="performanceChart"></canvas>
     </div>
 </app-user-stats-layout-container>
