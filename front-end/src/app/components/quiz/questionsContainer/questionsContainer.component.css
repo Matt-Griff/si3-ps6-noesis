@@ -4,3 +4,37 @@
     margin-top: 5px;
     text-align: center;
 }
+
+#buttons-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+}
+
+.container-button {
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+}
+
+.save-button {
+    background-color: #4CAF50; 
+}
+
+.cancel-button {
+    background-color: #f44336; 
+}
+
+.add-question-button {
+    background-color: #007bff;
+}

@@ -14,11 +14,21 @@ export class QuizCreationService {
 
     private quizList: Quiz[] = QUIZ_LIST;
     public quizList$$: BehaviorSubject<Quiz[]> = new BehaviorSubject<Quiz[]>([]);
+    public temporaryQuizzes: Quiz[] = [];
+    public temporaryQuizList$$: BehaviorSubject<Quiz[]> = new BehaviorSubject<Quiz[]>([]);
     private quizService: QuizService;
 
     constructor(private http: HttpClient, quizService: QuizService) {
         this.quizList$$.next(this.quizList);
+        this.quizList$$.subscribe((quizList) => {
+            this.quizList = quizList;
+        });
         this.quizService = quizService;
+
+        this.temporaryQuizList$$.next(this.temporaryQuizzes);
+        this.temporaryQuizList$$.subscribe((temporaryQuizList) => {
+            this.temporaryQuizzes = temporaryQuizList;
+        });
     }
 
     public createNewQuiz(): Quiz {
@@ -33,17 +43,33 @@ export class QuizCreationService {
         return newQuiz;
     }
 
+    public addTemporaryQuiz(quiz: Quiz): void {
+        const updatedLIst = [...this.temporaryQuizList$$.getValue(), quiz];
+        this.temporaryQuizList$$.next(updatedLIst);
+    }
+
+    public removeTemporaryQuiz(quizId: string): void {
+        const updatedList = this.temporaryQuizList$$.getValue().filter(quiz => quiz.id !== quizId);
+        this.temporaryQuizList$$.next(updatedList);
+    }
+
+    public isTemporaryQuiz(quizId: string): boolean {
+        return this.temporaryQuizzes.some(quiz => quiz.id === quizId);
+    }
+
     public addQuiz(quiz: Quiz): void {
         this.quizService.addQuiz(quiz);
-        const updatedQuizList = this.quizList$$.getValue().concat(quiz);
-        this.quizList$$.next(updatedQuizList);
-        this.quizList = updatedQuizList;
+    }
+
+    public deleteQuiz(quizId: string): void {
+        this.quizService.deleteQuiz(quizId);
     }
 
     public createNewQuestion(quiz: Quiz): Question {
+        const id = this.getNewQuestionId(quiz);
         return {
-            id: this.getNewQuestionId(quiz),
-            intitule: "default question",
+            id: id,
+            intitule: "Question n°" + id + " : ",
             answers: [],
             message: "",
             answerChecked: false,
@@ -57,8 +83,6 @@ export class QuizCreationService {
         const updatedQuiz = { ...quiz, questions: [...quiz.questions, question] };
         const updatedQuizList = this.quizList$$.getValue().map(q => q.id === quiz.id ? updatedQuiz : q);
         this.quizList$$.next(updatedQuizList);
-        this.quizList = updatedQuizList;
-        this.quizService.addQuiz(updatedQuiz);
     }
 
     private getNewQuizId(): string {
@@ -69,5 +93,19 @@ export class QuizCreationService {
     private getNewQuestionId(quiz: Quiz): string {
         const newQuestionId = quiz.questions.length > 0 ? Math.max(...quiz.questions.map(q => parseInt(q.id))) + 1 : null;
         return newQuestionId ? newQuestionId.toString() : "1";
+    }
+
+    public updateQuizQuestions(quizId: string, questions: Question[]): void {
+        const quiz = this.quizList.find(q => q.id === quizId);
+        if (quiz) {
+            quiz.questions = questions;
+        }
+        this.quizList$$.next(this.quizList);
+        localStorage.setItem("questions", JSON.stringify(questions));
+    }
+
+    public getQuizById(quizId: string): Quiz | undefined {
+        console.log(this.temporaryQuizzes);
+        return this.quizList.find(q => q.id === quizId) || this.temporaryQuizzes.find(q => q.id === quizId);
     }
 }

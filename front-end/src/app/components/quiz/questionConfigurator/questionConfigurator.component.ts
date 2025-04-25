@@ -2,6 +2,7 @@ import { Component, OnInit } from "@angular/core";
 import { Router } from "@angular/router";
 import { Question } from "src/models/question.model";
 import { Quiz } from "src/models/quiz.model";
+import { QuizCreationService } from "src/services/quiz-creation.service";
 
 @Component({
     selector: 'app-question-configurator',
@@ -13,30 +14,23 @@ export class QuestionConfiguratorComponent implements OnInit {
     
     private quiz: Quiz = {} as Quiz;
     private question: Question = {} as Question;
-    private router: Router;
+    private quizCreationService: QuizCreationService;
 
-    constructor(router: Router) {
-        this.router = router;
+    constructor(private router: Router, quizCreationService: QuizCreationService) {
+        this.quizCreationService = quizCreationService;
     }
 
     ngOnInit(): void {
         const state = history.state;
-        if(state.data) {
-            this.quiz = state.data.quiz as Quiz;
-            this.question = state.data.question as Question;
+        const quizIndex = state.quizIndex;
+        const questionIndex = state.questionIndex;
+        if (quizIndex && questionIndex) {
+            this.quiz = this.quizCreationService.getQuizById(quizIndex) as Quiz;
+            this.question = this.quiz.questions.find((question) => question.id === questionIndex) as Question;
         }
     }
 
     public navigateToForm() : void {
-        const navigateExtras = {
-            state: {
-                data: {
-                    quiz: this.quiz,
-                    question: this.question
-                }
-            }
-        };
-        window.history.back();
-        this.router.navigate(['/quiz-creation'], navigateExtras);
+        this.router.navigate(['/quiz-creation'], { state: { quizIndex: this.quiz.id } });
     }
 }
