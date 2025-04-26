@@ -23,6 +23,7 @@ import { UserConfigurationProfileComponent } from './components/user/user-config
 import { ConfigurationProfilePageComponent } from './components/configuration-profile-page/configuration-profile-page.component';
 import { UserProfileSelectionPageComponent } from './components/user/user-profile-selection-page/user-profile-selection-page.component';
 import { UserProfileCardComponent } from './components/user/user-profile-card/user-profil-card.component';
+import { InteractionReminderComponent } from './components/quiz/interaction-reminder/interaction-reminder.component';
 import { DatePipe } from '@angular/common';
 
 
@@ -30,7 +31,7 @@ import { DatePipe } from '@angular/common';
   declarations: [
     AppComponent,
     QuizListComponent,
-
+    InteractionReminderComponent,
     ongletIndice,
     quizPage,
     NavbarQuizPage,
