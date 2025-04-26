@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ConfigurationProfile } from 'src/models/configuration-profile.model';
+import { Answer } from 'src/models/question.model';
 import { Quiz } from 'src/models/quiz.model';
 import { QuizLogicService } from 'src/services/quiz-logic.service';
 import { QuizService } from 'src/services/quiz-service.service';
@@ -23,6 +24,8 @@ export class quizPage {
   answerTimer : number = 5000;
   config!: ConfigurationProfile; 
   displayInteractionReminder: boolean = false; 
+  answerDisabled: boolean = false; 
+  listAnswers: Answer[] = [];
 
   constructor(private route: ActivatedRoute, private router: Router, public quizService: QuizService, public quizLogic: QuizLogicService, public userService: UserService) { }
 
@@ -50,6 +53,7 @@ export class quizPage {
       this.activateReminder();
     }
     this.numberOfErrorsThreshold = this.config.skipToNextQuestionAfterXFails;
+    this.listAnswers = this.quizLogic.getVisibleOptions(this.quiz.questions[this.questionNumberInt()], this.config.maximumOfAnswersPerQuestion);
   }
 
   activateReminder() {
@@ -67,6 +71,7 @@ export class quizPage {
   }
   
   nextQuestion(){
+    this.answerDisabled = false;
     if(this.quizCompleted()){
       this.router.navigate(['/']);
       return;
@@ -77,6 +82,7 @@ export class quizPage {
     let number = parseInt(this.questionNumber);
     number += 1;
     this.questionNumber = number.toString();
+    this.listAnswers = this.quizLogic.getVisibleOptions(this.quiz.questions[this.questionNumberInt()], this.config.maximumOfAnswersPerQuestion);
   }
 
   resetQuestionConfiguration(){
@@ -101,7 +107,7 @@ export class quizPage {
   }
 
   getNumberOfAnswers(){
-    return this.quizLogic.getNumberOfAnswers(this.quiz,this.getIdofCurrentQuestion());
+    return this.listAnswers.length - this.quiz.questions[this.questionNumberInt()].answers.filter(answer => answer.hidden).length;
   }
 
   getGridTemplateColumns(): string {
@@ -116,17 +122,18 @@ export class quizPage {
     // Check if the number of errors is below the threshold
     if(this.quiz.questions[this.questionNumberInt()].numberOfErrors >= this.numberOfErrorsThreshold){
       this.displayAnswer = true;
+      this.answerDisabled = true;
       setTimeout(() => {
         this.nextQuestion();   
       }, this.answerTimer);  
     }
   }
 
-  selectAnswer(answerId : number){
+  selectAnswer(answerId : string){
       this.quizLogic.selectOption(this.quiz.id, this.quiz.questions[this.questionNumberInt()].id, answerId)
   }
 
-  confirmAnswer(answerId: number){
+  confirmAnswer(answerId: string){
     this.selectAnswer(answerId);
     this.validateQuestion();
   }
@@ -134,5 +141,39 @@ export class quizPage {
   getLetterForQuestion(number: number): string {
     const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     return alphabet[number % alphabet.length];
+  }
+
+  clickAnswer(questionId: string, answerId: string) {
+    if(!this.answerDisabled){
+      this.config.confirmationBeforeValidation ? this.selectAnswer(answerId) : this.confirmAnswer(answerId)
+    }
+  }
+
+  // Return the font size based on the configuration
+  getFontSize(): string {
+    switch (this.config.fontSize) {
+      case 'Small':
+        return '1em';
+      case 'Medium':
+        return '2em';
+      case 'Large':
+        return '3em';
+      default:
+        return '1em';
+    }
+  }
+
+  // Return the image size based on the configuration
+  getImageSize(): string {
+    switch (this.config.imageSize) {
+      case 'Small':
+        return '70%';
+      case 'Medium':
+        return '90%';
+      case 'Large':
+        return '100%';
+      default:
+        return '90%';
+    }
   }
 }

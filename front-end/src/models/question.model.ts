@@ -1,4 +1,5 @@
 export interface Answer {
+    id: string;
     text: string;
     image?: string;  //opt
     isCorrect: boolean;
@@ -10,7 +11,7 @@ export interface Question {
     intitule: string;
     answers: Answer[];
     img?: string
-    selectedOptionIndex?: number;
+    selectedOptionId?: string;
     message: string ;
     answerChecked: boolean;
     showValidationButton: boolean ;

@@ -10,8 +10,8 @@
 }
 
 .nav-icon{
-    width: 80px;
-    height: 80px;
+    width: 60px;
+    height: 60px;
 }
 
 #buttons>.nav-element:hover{
@@ -23,8 +23,8 @@
 .nav-element{
     display: flex;
     align-items: center;
-    padding-right: 10px;
     gap: 5px;
+    flex-direction: column;
 }
 
 #logo{
