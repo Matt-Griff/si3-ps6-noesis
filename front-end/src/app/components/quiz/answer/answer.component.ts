@@ -14,14 +14,11 @@ export class AnswerComponent implements OnInit {
     public formGroup!: FormGroup;
 
     @Input()
-    public index!: number;
-
-    @Input()
     public answer!: Answer;
     
 
     ngOnInit(): void {
-        const controlName: string = 'answer_' + this.index;
+        const controlName: string = 'answer_' + this.answer.id;
 
         this.formGroup.addControl(controlName, new FormControl(this.answer.text));
         this.formGroup.get(controlName)?.valueChanges.subscribe((value) => {

@@ -10,7 +10,7 @@
         <div class="answers">
             <label for="answers">Réponses :</label>
             <div class="answer" *ngFor="let answer of answers; let i = index">
-                <app-answer class="answer-component" [formGroup]="formGroup" [index]="i" [answer]="answer"></app-answer>
+                <app-answer class="answer-component" [formGroup]="formGroup" [answer]="answer"></app-answer>
                 <button type="button" class="remove-answer-button" (click)="removeAnswer(i)">❌</button>
             </div>
     

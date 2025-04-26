@@ -95,6 +95,11 @@ export class QuizCreationService {
         return newQuestionId ? newQuestionId.toString() : "1";
     }
 
+    private getNewAnswerId(question: Question): string {
+        const newAnswerId = question.answers.length > 0 ? Math.max(...question.answers.map(q => parseInt(q.id))) + 1 : null;
+        return newAnswerId ? newAnswerId.toString() : "1";
+    }
+
     public updateQuizQuestions(quizId: string, questions: Question[]): void {
         const quiz = this.quizList.find(q => q.id === quizId);
         if (quiz) {
@@ -108,8 +113,9 @@ export class QuizCreationService {
         return this.quizList.find(q => q.id === quizId) || this.temporaryQuizzes.find(q => q.id === quizId);
     }
 
-    public createNewAnswer(): Answer {
+    public createNewAnswer(question: Question): Answer {
         return {
+            id: this.getNewAnswerId(question),
             text: "",
             isCorrect: false,
             hidden: false,

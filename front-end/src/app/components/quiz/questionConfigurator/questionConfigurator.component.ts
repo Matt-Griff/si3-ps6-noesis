@@ -48,7 +48,7 @@ export class QuestionConfiguratorComponent implements OnInit {
     }
 
     public addAnswer() : void {
-        const newAnswer = this.quizCreationService.createNewAnswer();
+        const newAnswer = this.quizCreationService.createNewAnswer(this.question);
         this.answers.push(newAnswer);
         this.question.answers = this.answers;
     }
