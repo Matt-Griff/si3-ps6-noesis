@@ -1,6 +1,7 @@
 import { Component, OnInit } from "@angular/core";
+import { FormBuilder, FormGroup } from "@angular/forms";
 import { Router } from "@angular/router";
-import { Question } from "src/models/question.model";
+import { Answer, Question } from "src/models/question.model";
 import { Quiz } from "src/models/quiz.model";
 import { QuizCreationService } from "src/services/quiz-creation.service";
 
@@ -14,9 +15,12 @@ export class QuestionConfiguratorComponent implements OnInit {
     
     private quiz: Quiz = {} as Quiz;
     private question: Question = {} as Question;
+    public answers: Answer[] = [] as Answer[];
     private quizCreationService: QuizCreationService;
 
-    constructor(private router: Router, quizCreationService: QuizCreationService) {
+    public formGroup!: FormGroup;
+
+    constructor(private router: Router, quizCreationService: QuizCreationService, private formBuilder: FormBuilder) {
         this.quizCreationService = quizCreationService;
     }
 
@@ -27,10 +31,30 @@ export class QuestionConfiguratorComponent implements OnInit {
         if (quizIndex && questionIndex) {
             this.quiz = this.quizCreationService.getQuizById(quizIndex) as Quiz;
             this.question = this.quiz.questions.find((question) => question.id === questionIndex) as Question;
+            this.answers = this.question.answers;
         }
+
+        this.formGroup = this.formBuilder.group({
+            intitule: [(this.question.intitule.startsWith("default")) ? "" : this.question.intitule],
+        })
+
+        this.formGroup.valueChanges.subscribe((value) => {
+            this.question.intitule = value.intitule;
+        });
     }
 
     public navigateToForm() : void {
         this.router.navigate(['/quiz-creation'], { state: { quizIndex: this.quiz.id } });
+    }
+
+    public addAnswer() : void {
+        const newAnswer = this.quizCreationService.createNewAnswer();
+        this.answers.push(newAnswer);
+        this.question.answers = this.answers;
+    }
+
+    public removeAnswer(index: number) : void {
+        this.answers.splice(index, 1);
+        this.question.answers = this.answers;
     }
 }

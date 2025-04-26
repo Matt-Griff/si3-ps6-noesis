@@ -2,7 +2,7 @@ import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { BehaviorSubject } from "rxjs";
 import { QUIZ_LIST } from "src/mocks/quiz.mock";
-import { Question } from "src/models/question.model";
+import { Answer, Question } from "src/models/question.model";
 import { Quiz } from "src/models/quiz.model";
 import { QuizService } from "./quiz-service.service";
 
@@ -69,7 +69,7 @@ export class QuizCreationService {
         const id = this.getNewQuestionId(quiz);
         return {
             id: id,
-            intitule: "Question n°" + id + " : ",
+            intitule: "default question",
             answers: [],
             message: "",
             answerChecked: false,
@@ -107,5 +107,14 @@ export class QuizCreationService {
     public getQuizById(quizId: string): Quiz | undefined {
         console.log(this.temporaryQuizzes);
         return this.quizList.find(q => q.id === quizId) || this.temporaryQuizzes.find(q => q.id === quizId);
+    }
+
+    public createNewAnswer(): Answer {
+        return {
+            text: "",
+            isCorrect: false,
+            hidden: false,
+            image: "",
+        }
     }
 }

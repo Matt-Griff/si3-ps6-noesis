@@ -23,11 +23,6 @@
     margin-bottom: 5px;
 }
 
-.answer {
-    display: flex;
-    align-items: center;
-}
-
 .answer-input {
     width: 80%;
     padding: 10px;
@@ -74,4 +69,37 @@
     font-size: 24px;
     margin-bottom: 20px;
     color: #333;
+}
+
+.add-answer-button {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 16px;
+    color: #fff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.remove-answer-button {
+    display: inline-block;
+    width: 5%;
+    font-size: 16px;
+    color: #fff;
+    background-color: #dc3545;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.answer {
+    display: flex;
+    width: 100%;
+}
+
+.answer-component {
+    width: 100%;
 }

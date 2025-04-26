@@ -46,7 +46,12 @@ export class QuestionsContainerComponent implements OnInit {
 
 
     public modifyQuestion(id: string): void {
-
+        const question = this.questions.find((question) => question.id === id);
+        if (question) {
+            this.router.navigate(['/question-config'], {
+                state: {quizIndex: this.quiz.id, questionIndex: id}
+            });
+        }
     }
 
     public deleteQuestion(id: string): void {

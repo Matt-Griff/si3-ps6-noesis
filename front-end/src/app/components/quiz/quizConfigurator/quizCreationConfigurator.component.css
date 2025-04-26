@@ -65,3 +65,7 @@
     margin-bottom: 20px;
     color: #333;
 }
+
+app-questions-container {
+    width: 50%;
+}

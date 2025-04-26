@@ -25,6 +25,8 @@ import { UserProfileSelectionPageComponent } from './components/user/user-profil
 import { UserProfileCardComponent } from './components/user/user-profile-card/user-profil-card.component';
 import { InteractionReminderComponent } from './components/quiz/interaction-reminder/interaction-reminder.component';
 import { DatePipe } from '@angular/common';
+import { QuestionConfiguratorComponent } from './components/quiz/questionConfigurator/questionConfigurator.component';
+import { AnswerComponent } from './components/quiz/answer/answer.component';
 
 
 @NgModule({
@@ -39,6 +41,8 @@ import { DatePipe } from '@angular/common';
     QuizCreationConfigurator,
     QuestionsContainerComponent,
     QuestionComponent,
+    QuestionConfiguratorComponent,
+    AnswerComponent,
     QuizPage2,
     UserStatsPageComponent,
     UserStatsLayoutContainerComponent,
