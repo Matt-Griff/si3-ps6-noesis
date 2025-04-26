@@ -48,6 +48,10 @@ export class UserService {
         }
     }
 
+    getCurrentUserId(): string {
+    return this.defaultUser.id; 
+  }
+
 
     
 }

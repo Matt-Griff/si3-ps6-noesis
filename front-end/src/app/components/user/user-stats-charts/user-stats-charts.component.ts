@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { Chart, registerables } from 'chart.js';
 
 Chart.register(...registerables); 
@@ -8,6 +8,8 @@ Chart.register(...registerables);
   styleUrls: ['./user-stats-charts.component.scss'],
 })
 export class UserStatsChartsComponent implements OnInit {
+  @Input() quizStats: any[] = [];
+  @Input() globalStats: any = {};
   public config: any = {
     type: 'line',
     data: {

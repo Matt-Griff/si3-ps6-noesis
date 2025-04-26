@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { startWith } from 'rxjs';
 import { ConfigurationProfile } from 'src/models/configuration-profile.model';
 import { Answer } from 'src/models/question.model';
 import { Quiz } from 'src/models/quiz.model';
 import { QuizLogicService } from 'src/services/quiz-logic.service';
 import { QuizService } from 'src/services/quiz-service.service';
 import { UserService } from 'src/services/user-service.service';
+import { StatsService } from 'src/services/user-stats.service';
 
 @Component({
   selector: 'app-quiz-page',
@@ -27,7 +29,14 @@ export class quizPage {
   answerDisabled: boolean = false; 
   listAnswers: Answer[] = [];
 
-  constructor(private route: ActivatedRoute, private router: Router, public quizService: QuizService, public quizLogic: QuizLogicService, public userService: UserService) { }
+  constructor(
+    private route: ActivatedRoute, 
+    private router: Router, 
+    public quizService: QuizService, 
+    public quizLogic: QuizLogicService, 
+    public userService: UserService,
+    private statsService: StatsService
+  ) { }
 
   ngOnInit(): void {
     const quizId = this.route.snapshot.paramMap.get('id');
@@ -35,7 +44,9 @@ export class quizPage {
     this.quizService.quizzes$.subscribe((quizzes: Quiz[]) => {
       this.quiz = quizzes.find((q) => q.id === quizId)!;
 
-      if (!this.quiz) {
+      if (this.quiz) {
+        this.startQuestionTimer();
+      } else {
         console.error('Quiz introuvable !');
       }
     });
@@ -83,6 +94,7 @@ export class quizPage {
     number += 1;
     this.questionNumber = number.toString();
     this.listAnswers = this.quizLogic.getVisibleOptions(this.quiz.questions[this.questionNumberInt()], this.config.maximumOfAnswersPerQuestion);
+    this.startQuestionTimer();
   }
 
   resetQuestionConfiguration(){
@@ -116,9 +128,20 @@ export class quizPage {
     return `repeat(${maxColumns}, 1fr)`;
   }
 
-  validateQuestion(){
-    this.quizLogic.validateAnswer(this.quiz.id, this.quiz.questions[this.questionNumberInt()].id);
+  private questionStartTime: number = Date.now();
 
+  private startQuestionTimer(){
+    this.questionStartTime = Date.now();
+  }
+  validateQuestion(){
+    const isCorrect = this.quizLogic.validateAnswer(this.quiz.id, this.quiz.questions[this.questionNumberInt()].id);
+    const responseTime = (Date.now() - this.questionStartTime) / 1000 //en sec;
+    this.statsService.recordAnswer(
+      this.quiz.id,
+      this.quiz.questions[this.questionNumberInt()].id,
+      isCorrect,
+      responseTime
+    )
     // Check if the number of errors is below the threshold
     if(this.quiz.questions[this.questionNumberInt()].numberOfErrors >= this.numberOfErrorsThreshold){
       this.displayAnswer = true;
