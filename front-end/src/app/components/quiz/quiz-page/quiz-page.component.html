@@ -2,10 +2,8 @@
 <div class="main-container">
     <div class="quiz-container">
         <div class="container-quiz">
-            <!-- Utilisation de question.intitule au lieu de question.label -->
             <div class="question-quiz">{{ quiz.questions[questionNumberInt()].intitule }}</div>
             
-            <!-- Affichage de l'image de la question si elle existe -->
             <img *ngIf="quiz.questions[questionNumberInt()].img" [src]="quiz.questions[questionNumberInt()].img" alt="Image de la question" class="question-image">
             
             <div class="quiz-header">

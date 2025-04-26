@@ -8,6 +8,8 @@ export interface User {
     gender: Gender;
     profilePicture: string;
     configurationProfile: ConfigurationProfile;
+    diseaseStage: string;
+    disorders: string[];
 }
 
 export enum Gender{

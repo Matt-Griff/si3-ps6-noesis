@@ -133,16 +133,26 @@ export class quizPage {
   private startQuestionTimer(){
     this.questionStartTime = Date.now();
   }
-  validateQuestion(){
+  validateQuestion() {
     const isCorrect = this.quizLogic.validateAnswer(this.quiz.id, this.quiz.questions[this.questionNumberInt()].id);
-    const responseTime = (Date.now() - this.questionStartTime) / 1000 //en sec;
+    console.log('Enregistrement réponse :', {
+      quizId: this.quiz.id,
+      questionId: this.getIdofCurrentQuestion(), 
+      isCorrect,
+      userId: this.userService.getCurrentUserId() 
+    });
+  
+    const responseTime = (Date.now() - this.questionStartTime) / 1000;
+    
     this.statsService.recordAnswer(
       this.quiz.id,
-      this.quiz.questions[this.questionNumberInt()].id,
+      this.getIdofCurrentQuestion(),
       isCorrect,
       responseTime
-    )
-    // Check if the number of errors is below the threshold
+    );
+  
+    this.statsService.statsUpdated.next(); 
+  
     if(this.quiz.questions[this.questionNumberInt()].numberOfErrors >= this.numberOfErrorsThreshold){
       this.displayAnswer = true;
       this.answerDisabled = true;
@@ -172,7 +182,6 @@ export class quizPage {
     }
   }
 
-  // Return the font size based on the configuration
   getFontSize(): string {
     switch (this.config.fontSize) {
       case 'Small':
@@ -186,7 +195,6 @@ export class quizPage {
     }
   }
 
-  // Return the image size based on the configuration
   getImageSize(): string {
     switch (this.config.imageSize) {
       case 'Small':

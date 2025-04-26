@@ -9,7 +9,9 @@ export const MRLIA: User = {
     dateOfBirth: new Date(65,1,23),//année - mois -jour
     gender: Gender.Male,
     profilePicture: './assets/image.png',
-    configurationProfile: CONFIG_MRLIA
+    configurationProfile: CONFIG_MRLIA,
+    diseaseStage: 'Léger',
+    disorders: ['Trouble mémoire', 'Difficulté d\'orientation']
 }
 
 export const USERS: User[] = [

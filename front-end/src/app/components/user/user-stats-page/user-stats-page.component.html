@@ -2,7 +2,7 @@
 <app-navbar-quiz-page></app-navbar-quiz-page>
 <app-user-stats-profile-info 
     [user]="currentUser"
-    [stats]="userStats">
+    [userStats]="userStats">
 </app-user-stats-profile-info>
 <app-user-stats-charts 
     [quizStats]="quizStats"
@@ -11,3 +11,6 @@
 <app-user-stats-history
     [quizHistory]="quizStats">
 </app-user-stats-history>
+<button (click)="resetStats()" class="reset-btn">
+    Réinitialiser les statistiques
+  </button>
