@@ -61,6 +61,8 @@ export class QuestionsContainerComponent implements OnInit {
     }
 
     public saveQuiz(): void {
+        this.quizCreationService.addQuiz(this.quiz);
+        this.router.navigate(['/homepage']);
     }
 
     public cancelQuiz(): void {

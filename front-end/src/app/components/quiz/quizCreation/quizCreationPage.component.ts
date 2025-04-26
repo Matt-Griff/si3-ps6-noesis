@@ -1,4 +1,4 @@
-import { Component, HostListener, Input, OnDestroy, OnInit } from "@angular/core";
+import { Component, Input, OnDestroy, OnInit } from "@angular/core";
 import { Router } from "@angular/router";
 import { BehaviorSubject } from "rxjs";
 import { Question } from "src/models/question.model";
@@ -33,6 +33,7 @@ export class QuizCreationPage implements OnInit, OnDestroy{
             // Etant donné que le default quiz créé est détruit par un F5 ou un refresh de la page,
             // on va le recréer et relink les questions précédemment créées
             ////////////////////////
+
             if (!this.quiz) {
                 this.quiz = this.quizCreationService.createNewQuiz();
                 this.quizCreationService.addTemporaryQuiz(this.quiz);

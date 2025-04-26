@@ -22,10 +22,10 @@ export class QuizCreationConfigurator implements OnInit {
 
     ngOnInit(): void {
         this.formGroup = this.formBuilder.group({
-            name: [""],
-            theme: [""],
-            description: [""],
-            withImage: [],
+            name: [this.quiz.name.startsWith("default") ? "" : this.quiz.name],
+            theme: [this.quiz.theme?.startsWith("default") ? "" : this.quiz.theme],
+            description: [this.quiz.description?.startsWith("default") ? "" : this.quiz.description],
+            withImage: []
         });
 
         this.formGroup.valueChanges.subscribe((value) => {

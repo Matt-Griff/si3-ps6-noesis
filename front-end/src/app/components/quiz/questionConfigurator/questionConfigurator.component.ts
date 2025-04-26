@@ -36,10 +36,18 @@ export class QuestionConfiguratorComponent implements OnInit {
 
         this.formGroup = this.formBuilder.group({
             intitule: [(this.question.intitule.startsWith("default")) ? "" : this.question.intitule],
+            correctAnswer: [this.question.answers.findIndex((answer) => answer.isCorrect)],
         })
 
         this.formGroup.valueChanges.subscribe((value) => {
             this.question.intitule = value.intitule;
+            
+            this.answers.forEach((answer, index) => {
+                answer.isCorrect = index === value.correctAnswer;
+            });
+
+            this.question.answers = this.answers;
+
         });
     }
 
