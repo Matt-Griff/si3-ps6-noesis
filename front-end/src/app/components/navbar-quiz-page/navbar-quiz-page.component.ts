@@ -26,7 +26,6 @@ export class NavbarQuizPage implements OnInit{
         this.isAdmin = localStorage.getItem('isAdmin') === 'true';
         this.isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
         this.profilePicture = localStorage.getItem('profilePicture') ?? './assets/utilisateur.png';
-        console.log(this.creationService.temporaryQuizzes);
     }
 
     logout() {

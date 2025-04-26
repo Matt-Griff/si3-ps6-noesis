@@ -105,7 +105,6 @@ export class QuizCreationService {
     }
 
     public getQuizById(quizId: string): Quiz | undefined {
-        console.log(this.temporaryQuizzes);
         return this.quizList.find(q => q.id === quizId) || this.temporaryQuizzes.find(q => q.id === quizId);
     }
 

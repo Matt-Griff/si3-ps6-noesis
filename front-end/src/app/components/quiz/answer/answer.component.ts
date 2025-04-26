@@ -21,7 +21,6 @@ export class AnswerComponent implements OnInit {
     
 
     ngOnInit(): void {
-        console.log(this.answer);
         const controlName: string = 'answer_' + this.index;
 
         this.formGroup.addControl(controlName, new FormControl(this.answer.text));
