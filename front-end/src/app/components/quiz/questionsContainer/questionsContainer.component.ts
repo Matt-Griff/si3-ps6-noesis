@@ -5,6 +5,7 @@ import { Router } from "@angular/router";
 import { Quiz } from "src/models/quiz.model";
 import { QuizCreationService } from "src/services/quiz-creation.service";
 import { BehaviorSubject } from "rxjs";
+import { isQuizVerificationValid } from "src/utils/quiz-verfication";
 @Component({
     selector: 'app-questions-container',
     templateUrl: './questionsContainer.component.html',
@@ -18,6 +19,8 @@ export class QuestionsContainerComponent implements OnInit {
     public questions$: BehaviorSubject<Question[]> = new BehaviorSubject<Question[]>([]);
     public questions: Question[] = [];
     private quizCreationService: QuizCreationService;
+
+    public warningMessage : string = "";
 
     constructor(public router: Router, quizCreationService: QuizCreationService) {
         this.quizCreationService = quizCreationService;  
@@ -61,14 +64,17 @@ export class QuestionsContainerComponent implements OnInit {
     }
 
     public saveQuiz(): void {
+        const validation = isQuizVerificationValid(this.quiz);
+        if (!validation.isPassed) {     
+            this.warningMessage = validation.message;
+            return;       
+        }
         this.quizCreationService.addQuiz(this.quiz);
         this.router.navigate(['/homepage']);
     }
 
     public cancelQuiz(): void {
-        // Destroy the quiz and navigate to the homepage
         this.quizCreationService.deleteQuiz(this.quiz.id);
         this.router.navigate(['/homepage']);
     }
-
 }

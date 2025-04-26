@@ -65,4 +65,8 @@ export class QuestionConfiguratorComponent implements OnInit {
         this.answers.splice(index, 1);
         this.question.answers = this.answers;
     }
+
+    public isCorrectAnswerMissing() : boolean {
+        return this.answers.filter((answer) => answer.isCorrect).length === 0;
+    }
 }

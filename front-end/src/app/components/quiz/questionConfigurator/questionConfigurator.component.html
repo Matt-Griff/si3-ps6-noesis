@@ -20,7 +20,7 @@
                 <button type="button" class="add-answer-button" (click)="addAnswer()">➕ Ajouter une réponse</button>
             </div>
         </div>
-        <div class="warning-message" *ngIf="this.answers.length < 2">
+        <div class="warning-message" *ngIf="this.answers.length < 2 || isCorrectAnswerMissing()">
             <p>Il faut au moins 2 réponses dont 1 bonne</p>
         </div>
     </form>

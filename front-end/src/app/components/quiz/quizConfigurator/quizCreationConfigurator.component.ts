@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup } from "@angular/forms";
 import { Question } from "src/models/question.model";
 import { Quiz } from "src/models/quiz.model";
+import { isQuizVerificationValid } from "src/utils/quiz-verfication";
 
 @Component({
     selector: 'app-quiz-creation-configurator',
@@ -33,6 +34,7 @@ export class QuizCreationConfigurator implements OnInit {
             this.quiz.theme = value.theme;
             this.quiz.description = value.description;
             this.quiz.withImage = value.withImage;
+
         });
     }
 
