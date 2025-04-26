@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Quiz } from '../models/quiz.model';
-import { Question } from '../models/question.model';
+import { Answer, Question } from '../models/question.model';
 import { QUIZ_LIST } from '../mocks/quiz.mock';
 
 @Injectable({
@@ -9,90 +9,140 @@ import { QUIZ_LIST } from '../mocks/quiz.mock';
 export class QuizLogicService {
   private quizzes: Quiz[] = QUIZ_LIST; 
 
-  validateAnswer(quizId: string, questionId: string) {
-    let quiz = this.quizzes.find(x => x.id === quizId);
+  // Validate the answer for a specific question in a quiz
+  validateAnswer(quizId: string, questionId: string): void {
+    const quiz = this.quizzes.find(x => x.id === quizId);
     if (!quiz) {
       console.error("Error: Quiz not found in QuizLogicService");
       return;
     }
-    let question = quiz.questions.find(x => x.id === questionId);
-    if (!question || question === undefined) {
+  
+    const question = quiz.questions.find(x => x.id === questionId);
+    if (!question) {
       console.error("Error: Question not found in QuizLogicService");
       return;
     }
-    if (question.selectedOptionIndex === null || question.selectedOptionIndex === undefined) return;
-
-    const visibleOptions = this.getVisibleOptions(quiz, question);
-    const selectedOption = visibleOptions[question.selectedOptionIndex];
+  
+    const selectedOptionId = question.selectedOptionId;
+    if (selectedOptionId == null) return;
+  
+    const visibleOptions = question.answers;
+    const selectedOption = visibleOptions.find(opt => opt.id === selectedOptionId);
+    if (!selectedOption) {
+      console.error("Error: Selected option not found in QuizLogicService");
+      return;
+    }
+  
     question.answerChecked = true;
-
-    if (selectedOption?.isCorrect) {
+  
+    if (selectedOption.isCorrect) {
       question.message = "✅ Bravo, bonne réponse !";
       question.showValidationButton = false;
       question.showNextButton = true;
     } else {
       question.numberOfErrors++;
       question.message = "Vous y êtes presque! Essayez encore.";
+      
       const originalIndex = question.answers.findIndex(opt => opt.text === selectedOption.text);
       if (originalIndex !== -1) {
         setTimeout(() => {
-          question!.answers[originalIndex].hidden = true;
-          question!.answerChecked = false; 
-          question!.selectedOptionIndex = undefined;
-          question!.showValidationButton = false;
+          question.answers[originalIndex].hidden = true;
+          question.answerChecked = false;
+          question.selectedOptionId = undefined;
+          question.showValidationButton = false;
         }, 1000);
       }
     }
   }
-
+  
+  // Check if the selected option is correct for a specific question
   isSelectedOptionCorrect(quizId: string, questionId: string): boolean {
-    let quiz = this.quizzes.find(x => x.id === quizId);
+    const quiz = this.quizzes.find(x => x.id === quizId);
     if (!quiz) {
       console.error("Error: Quiz not found in QuizLogicService");
       return false;
     }
-    let question = quiz.questions.find(x => x.id === questionId);
+  
+    const question = quiz.questions.find(x => x.id === questionId);
     if (!question) {
       console.error("Error: Question not found in QuizLogicService");
       return false;
     }
-    if (question.selectedOptionIndex === null || question.selectedOptionIndex === undefined ) return false;
-    const options = this.getVisibleOptions(quiz, question);
-    return options[question.selectedOptionIndex]?.isCorrect ?? false;
-  }
+  
+    const selectedOptionId = question.selectedOptionId;
+    if (selectedOptionId == null) return false;
+  
+    const options = question.answers;
+    const selectedOption = options.find(opt => opt.id === selectedOptionId);
+  
+    return !!selectedOption?.isCorrect;
+  }  
 
-  selectOption(quizId: string, questionId: string, index: number) {
+  // Select an option for a specific question
+  selectOption(quizId: string, questionId: string, index: string): void {
     let quiz = this.quizzes.find(x => x.id === quizId);
     if (!quiz) return;
     let question = quiz.questions.find(x => x.id === questionId);
     if (!question || question.answerChecked) return;
 
-    question.selectedOptionIndex = index;
+    question.selectedOptionId = index;
     question.showValidationButton = true;
     question.message = "Cliquez sur Valider pour confirmer votre réponse";
   }
 
+  // Reset the selected option and validation button for a specific question
   resetSelection(quizId: string, questionId: string) {
     let quiz = this.quizzes.find(x => x.id === quizId);
     if (!quiz) return;
     let question = quiz.questions.find(x => x.id === questionId);
     if (!question) return;
 
-    question.selectedOptionIndex = undefined;
+    question.selectedOptionId = undefined;
     question.showValidationButton = false;
     question.message = '';
   }
 
-  getVisibleOptions(quiz: Quiz, question: Question) {
-    return question.answers.filter(answer => !answer.hidden);
+  // Return the answers of a question with a maximum amount of answers
+  getVisibleOptions(question: Question, numberMaxOfAnswers: number = 10): Answer[] {
+    let visibleOptions = question.answers.filter(answer => !answer.hidden);
+  
+    if (visibleOptions.length <= numberMaxOfAnswers) {
+      return this.shuffleArray(visibleOptions);
+    }
+  
+    let correctAnswers = visibleOptions.filter(answer => answer.isCorrect);
+    let incorrectAnswers = visibleOptions.filter(answer => !answer.isCorrect);
+  
+    let options: Answer[] = [];
+    if (correctAnswers.length > 0) {
+      const randomCorrect = correctAnswers[Math.floor(Math.random() * correctAnswers.length)];
+      options.push(randomCorrect);
+    }
+  
+    while (options.length < numberMaxOfAnswers && incorrectAnswers.length > 0) {
+      const randomIndex = Math.floor(Math.random() * incorrectAnswers.length);
+      options.push(incorrectAnswers.splice(randomIndex, 1)[0]);
+    }
+  
+    return this.shuffleArray(options);
+  }
+  
+  // Shuffle an array
+  shuffleArray(array: any[]) {
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
   }
 
+  // Get the number of visible answers for a specific question
   getNumberOfAnswers(quiz: Quiz, questionId : string): number {
     let count = 0;
     quiz.questions.forEach(question => {
       if (question.id !== questionId) return;
       question.answers.forEach(answer => {
-        if (!answer.hidden) {
+        if (!answer.hidden ) {
           count++;
         }
       });
@@ -100,6 +150,7 @@ export class QuizLogicService {
     return count;
   }
 
+  // Get the correct answer for a specific question
   getCorrectAnswers(quiz: Quiz, questionId: string): string {
     let correctAnswer = "";
     quiz.questions.forEach(question => {
