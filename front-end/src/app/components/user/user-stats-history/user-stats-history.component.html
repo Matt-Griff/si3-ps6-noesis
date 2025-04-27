@@ -1,24 +1,29 @@
 <app-user-stats-layout-container>
   <div id="historyContainer" class="history">
     <h2>Historique des parties</h2>
-    <button id="loadMore">Voir plus</button>
 
     <div class="history-list">
-      <div class="game-entry">
+      <div *ngFor="let game of quizHistory" class="game-entry">
         <div class="quiz-info">
-          <img class="quiz_img" src="./assets/drapeaux.webp" alt="Quiz Image" />
           <div class="quiz-details">
-            <h3>Titre du Quiz</h3>
-            <p>Nombre de questions : 10</p>
-            <p>...</p>
+            <h3>{{ game.quizTitle }}</h3>
+            <p>Nombre de questions : {{ game.totalQuestions }}</p>
+            <p>Date : {{ formatDate(game.date) }}</p>
           </div>
         </div>
 
         <div class="quiz-stats">
-          <p>Score : 85%</p>
-          <p>Temps : 5 min</p>
-          <p>Détails : ...</p>
+          <p>Score : {{ calculateScore(game) | number:'1.0-0' }}%</p>
+          <p>Temps : {{ calculateTotalTime(game) }} secondes</p>
+          <p>Détails : 
+            <a [routerLink]="['/history/details', game.quizId]">Voir Détails</a>
+          </p>
+          <button (click)="showDetails(game.quizId)">Voir détails ici</button>
         </div>
+
+        <div *ngIf="selectedQuizId === game.quizId">
+          <app-stats-details class="fade-in" [quizId]="selectedQuizId!"></app-stats-details>
+        </div>        
       </div>
     </div>
   </div>

@@ -6,4 +6,5 @@ export interface QuizResult {
     date: Date;
     timestamp: number;
     userId: string;
+    attempts: number;
   }

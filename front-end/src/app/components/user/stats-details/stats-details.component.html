@@ -1,0 +1,10 @@
+<div class="details-container">
+  <h3>Détails du quiz</h3>
+  <div *ngFor="let question of quizDetails" class="question-entry">
+    <p>Question ID : {{ question.questionId }}</p>
+    <p>Correct : {{ question.isCorrect ? 'Oui' : 'Non' }}</p>
+    <p>Nombre d'essais : {{ question.attempts }}</p>
+    <p>Temps de réponse : {{ question.responseTime }} secondes</p>
+    <hr>
+  </div>
+</div>

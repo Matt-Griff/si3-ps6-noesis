@@ -1,7 +1,9 @@
 import { Injectable } from '@angular/core';
 import { QuizResult } from 'src/models/quiz-result.model';
 import { UserService } from './user-service.service';
-import { Subject } from 'rxjs';
+import { forkJoin, Subject } from 'rxjs';
+import { Observable, of } from 'rxjs';
+
 
 @Injectable({
   providedIn: 'root'
@@ -9,29 +11,45 @@ import { Subject } from 'rxjs';
 export class StatsService {
   private results: QuizResult[] = [];
   statsUpdated = new Subject<void>();
+  private quizzes: any[] = [];
 
   constructor(private userService: UserService) {
     this.loadSavedResults();
   }
 
+  getCurrentUserId(): string {
+    return this.userService.getCurrentUserId();
+  }
+  
   recordAnswer(quizId: string, questionId: string, isCorrect: boolean, responseTime: number): void {
     const userId = this.userService.getCurrentUserId();
-    const result: QuizResult = {
-      quizId,
-      questionId,
-      isCorrect,
-      responseTime,
-      date: new Date(),
-      timestamp: Date.now(), 
-      userId
-    };
     
-    this.results.push(result);
+    let result = this.results.find(r => r.userId === userId && r.quizId === quizId && r.questionId === questionId);
+    
+    if (result) {
+      result.attempts += 1; 
+    } else {
+      result = {
+        quizId,
+        questionId,
+        isCorrect,
+        responseTime,
+        date: new Date(),
+        timestamp: Date.now(),
+        userId,
+        attempts: 1 // Premier essai
+      };
+      this.results.push(result);
+    }
+  
+    result.isCorrect = isCorrect;
+  
     this.saveResults();
     this.statsUpdated.next();
     
     console.log('Réponse enregistrée:', result); // Debug
   }
+  
 
   getUserStats(userId: string) {
     const userResults = this.getUserResults(userId);
@@ -47,6 +65,18 @@ export class StatsService {
     this.setGamesPlayed(userId, gamesPlayed + 1);
     this.statsUpdated.next();
   }
+
+  private loadQuizzes(): void {
+    const savedQuizzes = localStorage.getItem('quizzes');
+    if (savedQuizzes) {
+      this.quizzes = JSON.parse(savedQuizzes);
+    }
+  }
+
+  getQuizById(id: string): Observable<any> {
+    const quiz = this.quizzes.find(q => q.id === id);
+    return of(quiz);
+  }
   
 
 
@@ -59,14 +89,15 @@ export class StatsService {
     this.results = this.results.filter(r => r.userId !== userId);
     this.saveResults();
     this.statsUpdated.next();
+    this.setGamesPlayed(userId, 0);
     console.log('Stats réinitialisées pour:', userId); // Debug
   }
 
-  private getUserResults(userId: string): QuizResult[] {
+  getUserResults(userId: string): QuizResult[] {
     return this.results.filter(r => r.userId === userId);
   }
 
-  private calculateOverallStats(results: QuizResult[], userId?: string) {
+  calculateOverallStats(results: QuizResult[], userId?: string) {
     const total = results.length;
     const correct = results.filter(r => r.isCorrect).length;
     
@@ -80,7 +111,7 @@ export class StatsService {
     };
   }
 
-  private calculateQuizStats(results: QuizResult[]) {
+  calculateQuizStats(results: QuizResult[]) {
     const quizIds = [...new Set(results.map(r => r.quizId))];
     return quizIds.map(quizId => {
       const quizResults = results.filter(r => r.quizId === quizId);
@@ -115,7 +146,7 @@ export class StatsService {
   }
 
 
-  private getGamesPlayed(userId: string): number {
+  getGamesPlayed(userId: string): number {
     const key = `gamesPlayed${userId}`;
     const value = localStorage.getItem(key);
     return value ? parseInt(value, 10) : 0;
@@ -125,5 +156,33 @@ export class StatsService {
     const key = `gamesPlayed${userId}`;
     localStorage.setItem(key, count.toString());
   }
+
+
+getQuizDetails(userId: string, quizId: string): Observable<any[]> {
+  const userResults = this.results.filter(r => r.userId === userId && r.quizId === quizId);
+  
+  const details = userResults.map(result => {
+    return {
+      questionId: result.questionId,
+      attempts: result.attempts,
+      isCorrect: result.isCorrect,
+      responseTime: result.responseTime,
+      timestamp: result.timestamp
+    };
+  });
+  
+  return of(details);
+}
+
+getDetailedQuizStats(userId: string, quizId: string): Observable<any> {
+  const userResults = this.getUserResults(userId);
+  
+  return forkJoin({
+    details: this.getQuizDetails(userId, quizId),
+    quizStats: of(this.calculateQuizStats(userResults).find(q => q.quizId === quizId)),
+    overallStats: of(this.calculateOverallStats(userResults, userId))
+  });
+}
+  
   
 }

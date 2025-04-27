@@ -8,6 +8,7 @@ import { QuizPage2 } from './components/quiz/quiz-page-2/quiz-page-2.component';
 import { UserStatsPageComponent } from './components/user/user-stats-page/user-stats-page.component';
 import { ConfigurationProfilePageComponent } from './components/configuration-profile-page/configuration-profile-page.component';
 import { UserProfileSelectionPageComponent } from './components/user/user-profile-selection-page/user-profile-selection-page.component';
+//import { QuizHistoryDetailsComponent } from './components/user/quiz-history-details/quiz-history-component';
 
 const routes: Routes = [
   {path: '', redirectTo: '/homepage', pathMatch: 'full' },
@@ -21,7 +22,7 @@ const routes: Routes = [
   {path: 'quiz-creation', component: QuizCreationPage},
   {path: 'question-config', component: QuestionConfiguratorComponent},
   {path: 'profile-configuration', component: ConfigurationProfilePageComponent},
-  {path: 'profile-selection', component: UserProfileSelectionPageComponent}
+  {path: 'profile-selection', component: UserProfileSelectionPageComponent},
 ];
 
 @NgModule({
