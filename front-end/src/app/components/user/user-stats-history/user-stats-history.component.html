@@ -17,12 +17,11 @@
           <p>Temps : {{ calculateTotalTime(game) }} secondes</p>
           <p>Détails : 
             <a [routerLink]="['/history/details', game.quizId]">Voir Détails</a>
-          </p>
-          <button (click)="showDetails(game.quizId)">Voir détails ici</button>
+          </p>          
         </div>
 
         <div *ngIf="selectedQuizId === game.quizId">
-          <app-stats-details class="fade-in" [quizId]="selectedQuizId!"></app-stats-details>
+          <app-stats-details class="fade-in"></app-stats-details>
         </div>        
       </div>
     </div>

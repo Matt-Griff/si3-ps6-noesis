@@ -23,11 +23,14 @@ export class StatsService {
   
   recordAnswer(quizId: string, questionId: string, isCorrect: boolean, responseTime: number): void {
     const userId = this.userService.getCurrentUserId();
-    
-    let result = this.results.find(r => r.userId === userId && r.quizId === quizId && r.questionId === questionId);
+    const roundId = this.getGamesPlayed(userId); 
+
+    let result = this.results.find(r => 
+      r.userId === userId && r.quizId === quizId && r.questionId === questionId && r.roundId === roundId
+    );
     
     if (result) {
-      result.attempts += 1; 
+      result.attempts += 1;
     } else {
       result = {
         quizId,
@@ -37,18 +40,18 @@ export class StatsService {
         date: new Date(),
         timestamp: Date.now(),
         userId,
-        attempts: 1 // Premier essai
+        attempts: 1,
+        roundId 
       };
       this.results.push(result);
     }
-  
+
     result.isCorrect = isCorrect;
-  
+
     this.saveResults();
     this.statsUpdated.next();
-    
-    console.log('Réponse enregistrée:', result); // Debug
-  }
+}
+
   
 
   getUserStats(userId: string) {
@@ -157,23 +160,42 @@ export class StatsService {
     localStorage.setItem(key, count.toString());
   }
 
-
-getQuizDetails(userId: string, quizId: string): Observable<any[]> {
-  const userResults = this.results.filter(r => r.userId === userId && r.quizId === quizId);
+  getQuizDetailsByRound(userId: string, quizId: string): Observable<any> {
+    const userResults = this.results.filter(r => r.userId === userId && r.quizId === quizId);
+    
+    const groupedByRound: { [roundId: number]: QuizResult[] } = userResults.reduce((acc, result) => {
+      if (!acc[result.roundId]) {
+        acc[result.roundId] = [];
+      }
+      acc[result.roundId].push(result);
+      return acc;
+    }, {} as { [roundId: number]: QuizResult[] });
   
-  const details = userResults.map(result => {
-    return {
-      questionId: result.questionId,
-      attempts: result.attempts,
-      isCorrect: result.isCorrect,
-      responseTime: result.responseTime,
-      timestamp: result.timestamp
-    };
-  });
+    console.log('Résultats groupés par round:', groupedByRound);
+    return of(groupedByRound);
+  }
   
-  return of(details);
-}
+  
 
+
+  getQuizDetails(userId: string, quizId: string): Observable<any[]> {
+    const userResults = this.results.filter(r => r.userId === userId && r.quizId === quizId);
+    
+    const details = userResults.map(result => {
+      return {
+        questionId: result.questionId,
+        attempts: result.attempts,
+        isCorrect: result.isCorrect,
+        responseTime: result.responseTime,
+        timestamp: result.timestamp
+      };
+    });
+  
+    console.log("Détails du quiz", details); 
+    return of(details);
+  }
+  
+  
 getDetailedQuizStats(userId: string, quizId: string): Observable<any> {
   const userResults = this.getUserResults(userId);
   
@@ -183,6 +205,7 @@ getDetailedQuizStats(userId: string, quizId: string): Observable<any> {
     overallStats: of(this.calculateOverallStats(userResults, userId))
   });
 }
+
   
   
 }

@@ -8,7 +8,8 @@ import { QuizPage2 } from './components/quiz/quiz-page-2/quiz-page-2.component';
 import { UserStatsPageComponent } from './components/user/user-stats-page/user-stats-page.component';
 import { ConfigurationProfilePageComponent } from './components/configuration-profile-page/configuration-profile-page.component';
 import { UserProfileSelectionPageComponent } from './components/user/user-profile-selection-page/user-profile-selection-page.component';
-//import { QuizHistoryDetailsComponent } from './components/user/quiz-history-details/quiz-history-component';
+import { UserStatsHistoryComponent } from './components/user/user-stats-history/user-stats-history.component';
+import { StatsDetailsComponent } from './components/user/stats-details/stats-details.component';
 
 const routes: Routes = [
   {path: '', redirectTo: '/homepage', pathMatch: 'full' },
@@ -23,7 +24,9 @@ const routes: Routes = [
   {path: 'question-config', component: QuestionConfiguratorComponent},
   {path: 'profile-configuration', component: ConfigurationProfilePageComponent},
   {path: 'profile-selection', component: UserProfileSelectionPageComponent},
-];
+  { path: 'history', component: UserStatsHistoryComponent },
+  { path: 'history/details/:quizId', component: StatsDetailsComponent },
+  { path: 'stats/:d', component: StatsDetailsComponent },];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

@@ -11,6 +11,7 @@ import { StatsService } from 'src/services/user-stats.service';
 })
 export class UserStatsHistoryComponent {
   @Input() quizHistory: any[] = [];
+  quizStats: any[] = [];
   constructor(
     private statsService: StatsService,
     private userService: UserService,
