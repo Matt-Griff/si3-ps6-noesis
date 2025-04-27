@@ -1,0 +1,27 @@
+.answer {
+    display: flex;
+    align-items: center;
+    width: 80%
+}
+
+.answer-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #beb8b8;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+    background-color: #fff;
+    resize: none;
+    flex: 1;
+}
+
+.answer-input:not(:first-child) {
+    width: 100%;
+}
+
+.answer-input:focus {
+    border-color: #9cccff;
+    box-shadow: 0 0 5px rgba(153, 204, 255, 0.5);
+    outline: none;
+}
