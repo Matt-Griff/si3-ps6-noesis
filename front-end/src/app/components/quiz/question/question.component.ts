@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from "@angular/core";
+import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { Question } from "src/models/question.model";
 
 @Component({
@@ -14,11 +14,26 @@ export class QuestionComponent implements OnInit {
 
     @Input()
     public index?: number
+
+    @Output()
+    public modifyButtonClick: EventEmitter<string> = new EventEmitter<string>();
+
+    @Output()
+    public deleteButtonClick: EventEmitter<string> = new EventEmitter<string>();
+
     constructor() {
         
     }
 
     ngOnInit(): void {
-        
+
+    }
+
+    public modifyQuestion(): void {
+        this.modifyButtonClick.emit(this.question?.id);
+    }
+
+    public deleteQuestion(): void {
+        this.deleteButtonClick.emit(this.question?.id);
     }
 }

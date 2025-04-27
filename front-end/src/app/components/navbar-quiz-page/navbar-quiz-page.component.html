@@ -11,7 +11,12 @@
             <span>Gérer les profils</span>
         </div>
 
-        <div class="nav-element" (click)="logout()" *ngIf="isLoggedIn">
+        <div *ngIf="isAdmin" class="nav-element" (click)="goToQuizCreation()">
+            <img class="nav-icon" src="./assets/plus.png" alt="Plus">
+            <span>Créer un quiz</span>
+        </div>
+
+        <div class="nav-element" (click)="logout()">
             <img class="nav-icon" src="./assets/logout.png" alt="Logout">
             <span>Déconnexion</span>
         </div>
