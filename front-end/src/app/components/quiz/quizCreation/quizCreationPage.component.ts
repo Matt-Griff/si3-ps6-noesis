@@ -60,6 +60,7 @@ export class QuizCreationPage implements OnInit, OnDestroy{
 
         if (!targetUrl?.includes('/question-config')) {
             this.quizCreationService.removeTemporaryQuiz(this.quiz.id)
+            localStorage.removeItem("questions");
         }
 
     }
