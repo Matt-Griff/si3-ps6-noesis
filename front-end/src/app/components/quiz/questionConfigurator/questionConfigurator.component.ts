@@ -13,7 +13,7 @@ import { QuizCreationService } from "src/services/quiz-creation.service";
 
 export class QuestionConfiguratorComponent implements OnInit {
     
-    private quiz: Quiz = {} as Quiz;
+    public quiz: Quiz = {} as Quiz;
     private question: Question = {} as Question;
     public answers: Answer[] = [] as Answer[];
     private quizCreationService: QuizCreationService;

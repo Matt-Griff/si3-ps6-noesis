@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from "@angular/core";
-import { FormBuilder, FormGroup } from "@angular/forms";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { Question } from "src/models/question.model";
 import { Quiz } from "src/models/quiz.model";
 import { isQuizVerificationValid } from "src/utils/quiz-verfication";
@@ -26,7 +26,7 @@ export class QuizCreationConfigurator implements OnInit {
             name: [this.quiz.name.startsWith("default") ? "" : this.quiz.name],
             theme: [this.quiz.theme?.startsWith("default") ? "" : this.quiz.theme],
             description: [this.quiz.description?.startsWith("default") ? "" : this.quiz.description],
-            withImage: []
+            withImage: [true, Validators.required],
         });
 
         this.formGroup.valueChanges.subscribe((value) => {
