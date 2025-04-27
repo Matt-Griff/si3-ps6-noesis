@@ -88,21 +88,23 @@
     height: 100%;
     font-size: 16px;
     color: #fff;
-    background-color: #dc3545;
     border: none;
     border-radius: 4px;
     cursor: pointer;
     text-align: center;
     padding: 1%;
+    border: solid 1px #beb8b8;
 }
 
 .answer {
     display: flex;
-    width: 100%;
+    width: 98%;
     gap: 20px;
     margin-bottom: 10px;
     align-items: center;
     padding: 10px;
+    background: #c3d1dd;
+    border-radius: 5px;
 }
 
 .answer-component {
