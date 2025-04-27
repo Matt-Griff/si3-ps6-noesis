@@ -30,6 +30,7 @@ export class quizPage {
   currentStreak: number = 0; // Streak of correct or incorrect answers can be negative
   difficultyThreshold: number = 1; // Number of correct answers to increase or decrease difficulty
   quizFinished: boolean = false;
+  answerClickedThreshold: number = 3; // Number of times the answer has been clicked before it is hidden
 
   constructor(private route: ActivatedRoute, private router: Router, public quizService: QuizService, public quizLogic: QuizLogicService, public userService: UserService) { }
 
@@ -57,6 +58,7 @@ export class quizPage {
       this.activateReminder();
     }
     this.numberOfErrorsThreshold = this.config.skipToNextQuestionAfterXFails;
+    this.answerClickedThreshold = this.config.RemoveAnswerAfterXFails;
     this.listAnswers = this.quizLogic.getVisibleOptions(this.quiz.questions[this.questionNumberInt()], this.config.maximumOfAnswersPerQuestion);
   }
 
@@ -119,7 +121,7 @@ export class quizPage {
   }
 
   validateQuestion(){
-    if(this.quizLogic.validateAnswer(this.quiz.id, this.quiz.questions[this.questionNumberInt()].id)){
+    if(this.quizLogic.validateAnswer(this.quiz.id, this.quiz.questions[this.questionNumberInt()].id, this.answerClickedThreshold)){
       this.currentStreak++; // Increase the streak
     }
 

@@ -8,7 +8,7 @@ export const CONFIG_MRLIA: ConfigurationProfile = {
     hintAfterXSeconds: 10,
     interactionReminderAfterXSeconds: 15,
     RemoveAnswerAfterXFails: 2,
-    skipToNextQuestionAfterXFails: 1,
+    skipToNextQuestionAfterXFails: 3,
     confirmationBeforeValidation: false,
     maximumOfAnswersPerQuestion: 4,
 }

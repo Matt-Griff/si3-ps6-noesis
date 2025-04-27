@@ -10,7 +10,7 @@ export class QuizLogicService {
   private quizzes: Quiz[] = QUIZ_LIST; 
 
   // Validate the answer for a specific question in a quiz
-  validateAnswer(quizId: string, questionId: string): Boolean {
+  validateAnswer(quizId: string, questionId: string, triedThreshold: number): Boolean {
     const quiz = this.quizzes.find(x => x.id === quizId);
     if (!quiz) {
       console.error("Error: Quiz not found in QuizLogicService");
@@ -34,6 +34,7 @@ export class QuizLogicService {
     }
   
     question.answerChecked = true;
+    selectedOption.nbClicked++;
   
     if (selectedOption.isCorrect) {
       question.message = "✅ Bravo, bonne réponse !";
@@ -47,7 +48,9 @@ export class QuizLogicService {
       const originalIndex = question.answers.findIndex(opt => opt.text === selectedOption.text);
       if (originalIndex !== -1) {
         setTimeout(() => {
-          question.answers[originalIndex].hidden = true;
+          if(question.numberOfErrors >= triedThreshold) {
+            question.answers[originalIndex].hidden = true;
+          }
           question.answerChecked = false;
           question.selectedOptionId = undefined;
           question.showValidationButton = false;

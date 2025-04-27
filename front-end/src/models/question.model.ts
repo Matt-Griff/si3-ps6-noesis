@@ -4,6 +4,7 @@ export interface Answer {
     image?: string;  //opt
     isCorrect: boolean;
     hidden: boolean;
+    nbClicked: number; // Number of times the answer has been tried
 }
 
 export interface Question {
