@@ -25,3 +25,10 @@
     box-shadow: 0 0 5px rgba(153, 204, 255, 0.5);
     outline: none;
 }
+
+.image-preview img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    margin-top: 10px;
+}

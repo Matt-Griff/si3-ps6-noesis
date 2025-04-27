@@ -20,6 +20,11 @@
         placeholder="{{ answer.image }}"
         required
         formControlName="image_{{ answer.id }}"
+        (blur)="onImageChange(answer.id)"
       />
+
+      <div class="image-preview" *ngIf="imagePreview">
+        <img [src]="imagePreview" alt="Reponse" />
+      </div>
     </ng-container>
   </div>  
