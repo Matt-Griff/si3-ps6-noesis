@@ -25,6 +25,7 @@ import { UserProfileSelectionPageComponent } from './components/user/user-profil
 import { UserProfileCardComponent } from './components/user/user-profile-card/user-profil-card.component';
 import { InteractionReminderComponent } from './components/quiz/interaction-reminder/interaction-reminder.component';
 import { DatePipe } from '@angular/common';
+import { QuizPageEndComponent } from "./components/quiz/quiz-page-end/quiz-page-end.component";
 
 
 @NgModule({
@@ -55,8 +56,9 @@ import { DatePipe } from '@angular/common';
     BrowserModule,
     AppRoutingModule,
     HttpClientModule,
-    ReactiveFormsModule
-  ],
+    ReactiveFormsModule,
+    QuizPageEndComponent
+],
   providers: [DatePipe],
   bootstrap: [AppComponent]
 })

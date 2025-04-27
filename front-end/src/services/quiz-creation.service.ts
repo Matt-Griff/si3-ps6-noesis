@@ -2,7 +2,7 @@ import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { BehaviorSubject } from "rxjs";
 import { QUIZ_LIST } from "src/mocks/quiz.mock";
-import { Question } from "src/models/question.model";
+import { Difficulty, Question } from "src/models/question.model";
 import { Quiz } from "src/models/quiz.model";
 import { QuizService } from "./quiz-service.service";
 
@@ -50,6 +50,8 @@ export class QuizCreationService {
             showValidationButton: false,
             showNextButton: false,
             numberOfErrors: 0,
+            difficulty: Difficulty.Easy,
+            answered: false,
         };
     }
     

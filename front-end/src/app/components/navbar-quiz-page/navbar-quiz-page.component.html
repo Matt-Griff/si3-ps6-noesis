@@ -5,17 +5,13 @@
             <img class="nav-icon" src="./assets/home.svg" alt="Home">
             <span>Accueil</span>
         </div>
-        <div class="nav-element">
-            <img class="nav-icon" src="./assets/loupe.svg" alt="Loupe">
-            <span>Recherche</span>
-        </div>
 
         <div *ngIf="isAdmin" class="nav-element" (click)="goToProfileSelection()">
             <img class="nav-icon" src="./assets/utilisateur.png" alt="Plus">
             <span>Gérer les profils</span>
         </div>
 
-        <div class="nav-element" (click)="logout()">
+        <div class="nav-element" (click)="logout()" *ngIf="isLoggedIn">
             <img class="nav-icon" src="./assets/logout.png" alt="Logout">
             <span>Déconnexion</span>
         </div>

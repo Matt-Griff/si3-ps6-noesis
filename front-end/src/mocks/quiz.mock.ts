@@ -1,5 +1,5 @@
 import { Quiz } from '../models/quiz.model';
-import { Question } from '../models/question.model';
+import { Difficulty, Question } from '../models/question.model';
 
 export const QUESTION_1: Question = {
   id: '1',
@@ -19,7 +19,9 @@ export const QUESTION_1: Question = {
   answerChecked: false,
   showValidationButton: false ,
   showNextButton: false,
-  numberOfErrors: 0
+  numberOfErrors: 0,
+  difficulty: Difficulty.Easy,
+  answered: false
 };
 
 export const QUESTION_6: Question = {
@@ -36,7 +38,9 @@ export const QUESTION_6: Question = {
   answerChecked: false,
   showValidationButton: false,
   showNextButton: false,
-  numberOfErrors: 0
+  numberOfErrors: 0,
+  difficulty: Difficulty.Easy,
+  answered: false
 };
 
 export const QUESTION_4: Question = {
@@ -53,7 +57,9 @@ export const QUESTION_4: Question = {
   answerChecked: false,
   showValidationButton: false,
   showNextButton: false,
-  numberOfErrors: 0
+  numberOfErrors: 0,
+  difficulty: Difficulty.Easy,
+  answered: false
 };
 
 export const QUESTION_5: Question = {
@@ -70,7 +76,9 @@ export const QUESTION_5: Question = {
   answerChecked: false,
   showValidationButton: false,
   showNextButton: false,
-  numberOfErrors: 0
+  numberOfErrors: 0,
+  difficulty: Difficulty.Easy,
+  answered: false
 };
 
 
@@ -88,7 +96,104 @@ export const QUESTION_3: Question = {
   answerChecked: false,
   showValidationButton: false,
   showNextButton: false,
-  numberOfErrors: 0
+  numberOfErrors: 0,
+  difficulty: Difficulty.Medium,
+  answered: false
+};
+
+export const QUESTION_7: Question = {
+  id: '7',
+  intitule: 'Quel est le plus haut sommet du monde ?',
+  answers: [
+    { text: 'Mont Everest', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Everest_North_Face_toward_Base_Camp_Tibet_Luca_Galuzzi_2006_edit_1.jpg/330px-Everest_North_Face_toward_Base_Camp_Tibet_Luca_Galuzzi_2006_edit_1.jpg', isCorrect: true, hidden: false, id: '1' },
+    { text: 'Mont Kilimandjaro', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Mount_Kilimanjaro.jpg/330px-Mount_Kilimanjaro.jpg', isCorrect: false, hidden: false, id: '2' },
+    { text: 'Mont Elbrouz', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Mount_Elbrus_May_2008.jpg/330px-Mount_Elbrus_May_2008.jpg', isCorrect: false, hidden: false, id: '3' },
+    { text: 'Mont McKinley', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Wonder_Lake_and_Denali.jpg/1280px-Wonder_Lake_and_Denali.jpg', isCorrect: false, hidden: false, id: '4' },
+  ],
+  message: '',
+  hint: 'Ce sommet est situé en Asie.',
+  answerChecked: false,
+  showValidationButton: false,
+  showNextButton: false,
+  numberOfErrors: 0,
+  difficulty: Difficulty.Medium,
+  answered: false
+};
+
+export const QUESTION_8: Question = {
+  id: '8',
+  intitule: 'Quel est l’animal terrestre le plus rapide ?',
+  answers: [
+    { text: 'Guepard', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/TheCheethcat.jpg/330px-TheCheethcat.jpg', isCorrect: true, hidden: false, id: '1' },
+    { text: 'Lion', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/011_The_lion_king_Tryggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg/330px-011_The_lion_king_Tryggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg', isCorrect: false, hidden: false, id: '2' },
+    { text: 'Antilope', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Haeckel_Antilopina.jpg/330px-Haeckel_Antilopina.jpg', isCorrect: false, hidden: false, id: '3' },
+    { text: 'Léopard', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Namibie_Etosha_Leopard_01edit.jpg/330px-Namibie_Etosha_Leopard_01edit.jpg', isCorrect: false, hidden: false, id: '4' },
+  ],
+  message: '',
+  hint: 'Cet animal est célèbre pour ses sprints éclairs.',
+  answerChecked: false,
+  showValidationButton: false,
+  showNextButton: false,
+  numberOfErrors: 0,
+  difficulty: Difficulty.Difficult,
+  answered: false
+};
+
+export const QUESTION_9: Question = {
+  id: '9',
+  intitule: 'Quel est le plus grand désert du monde ?',
+  answers: [
+    { text: 'Désert du Sahara', image: 'https://upload.wikimedia.org/wikipedia/commons/0/09/Sahara_Dunes.jpg', isCorrect: false, hidden: false, id: '1' },
+    { text: 'Désert de Gobi', image: 'https://upload.wikimedia.org/wikipedia/commons/4/42/Gobi_desert.jpg', isCorrect: false, hidden: false, id: '2' },
+    { text: 'Désert d’Atacama', image: 'https://upload.wikimedia.org/wikipedia/commons/2/20/Atacama_Desert_%2811063876283%29.jpg', isCorrect: false, hidden: false, id: '3' },
+    { text: 'Antarctique', image: 'https://upload.wikimedia.org/wikipedia/commons/6/6b/Antarctica_Blue-Ice.jpg', isCorrect: true, hidden: false, id: '4' },
+  ],
+  message: '',
+  hint: 'Ce désert est recouvert de glace.',
+  answerChecked: false,
+  showValidationButton: false,
+  showNextButton: false,
+  numberOfErrors: 0,
+  difficulty: Difficulty.Medium,
+  answered: false
+};
+
+export const QUESTION_10: Question = {
+  id: '10',
+  intitule: 'Quelle est la capitale de l’Australie ?',
+  answers: [
+    { text: 'Sydney', image: 'https://upload.wikimedia.org/wikipedia/commons/f/f3/Sydney_skyline_from_the_north_aerial_2010.jpg', isCorrect: false, hidden: false, id: '1' },
+    { text: 'Melbourne', image: 'https://upload.wikimedia.org/wikipedia/commons/f/f0/Melbourne_skyline_and_river.jpg', isCorrect: false, hidden: false, id: '2' },
+    { text: 'Canberra', image: 'https://upload.wikimedia.org/wikipedia/commons/d/db/Parliament_House_Canberra.jpg', isCorrect: true, hidden: false, id: '3' },
+    { text: 'Brisbane', image: 'https://upload.wikimedia.org/wikipedia/commons/8/8b/Brisbane_CBD_and_Brisbane_River.jpg', isCorrect: false, hidden: false, id: '4' },
+  ],
+  message: '',
+  hint: 'Ce n’est pas la plus grande ville du pays.',
+  answerChecked: false,
+  showValidationButton: false,
+  showNextButton: false,
+  numberOfErrors: 0,
+  difficulty: Difficulty.Easy,
+  answered: false
+};
+
+export const QUESTION_11: Question = {
+  id: '11',
+  intitule: 'Quel pays possède le plus grand nombre d’îles au monde ?',
+  answers: [
+    { text: 'Indonésie', image: 'https://upload.wikimedia.org/wikipedia/commons/9/90/Raja_Ampat_Islands.jpg', isCorrect: false, hidden: false, id: '1' },
+    { text: 'Canada', image: 'https://upload.wikimedia.org/wikipedia/commons/7/7a/Canadian_Arctic_Archipelago.jpg', isCorrect: false, hidden: false, id: '2' },
+    { text: 'Suède', image: 'https://upload.wikimedia.org/wikipedia/commons/7/73/Stockholm_archipelago_in_summer.jpg', isCorrect: true, hidden: false, id: '3' },
+    { text: 'Philippines', image: 'https://upload.wikimedia.org/wikipedia/commons/6/66/Philippines_Boracay_Island.jpg', isCorrect: false, hidden: false, id: '4' },
+  ],
+  message: '',
+  hint: 'Ce pays nordique compte plus de 200 000 îles !',
+  answerChecked: false,
+  showValidationButton: false,
+  showNextButton: false,
+  numberOfErrors: 0,
+  difficulty: Difficulty.Difficult,
+  answered: false
 };
 
 
@@ -106,7 +211,9 @@ export const QUESTION_2: Question = {
   answerChecked: false,
   showValidationButton: false ,
   showNextButton: false,
-  numberOfErrors: 0
+  numberOfErrors: 0,
+  difficulty: Difficulty.Easy,
+  answered: false
 };
 
 
@@ -115,7 +222,7 @@ export const QUIZ_LIST: Quiz[] = [
     id: '1',
     name: 'Les capitales du monde',
     theme: 'Géographie',
-    questions: [QUESTION_1,QUESTION_3,QUESTION_4,QUESTION_5,QUESTION_6],
+    questions: [QUESTION_1,QUESTION_3,QUESTION_4,QUESTION_5,QUESTION_6,QUESTION_7,QUESTION_8, QUESTION_9,QUESTION_10,QUESTION_11],
     withImage: true
   },
   {
