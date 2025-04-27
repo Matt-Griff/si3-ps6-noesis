@@ -10,27 +10,27 @@ export class QuizLogicService {
   private quizzes: Quiz[] = QUIZ_LIST; 
 
   // Validate the answer for a specific question in a quiz
-  validateAnswer(quizId: string, questionId: string): void {
+  validateAnswer(quizId: string, questionId: string): Boolean {
     const quiz = this.quizzes.find(x => x.id === quizId);
     if (!quiz) {
       console.error("Error: Quiz not found in QuizLogicService");
-      return;
+      return false;
     }
   
     const question = quiz.questions.find(x => x.id === questionId);
     if (!question) {
       console.error("Error: Question not found in QuizLogicService");
-      return;
+      return false;
     }
   
     const selectedOptionId = question.selectedOptionId;
-    if (selectedOptionId == null) return;
+    if (selectedOptionId == null) return false;
   
     const visibleOptions = question.answers;
     const selectedOption = visibleOptions.find(opt => opt.id === selectedOptionId);
     if (!selectedOption) {
       console.error("Error: Selected option not found in QuizLogicService");
-      return;
+      return false;
     }
   
     question.answerChecked = true;
@@ -39,6 +39,7 @@ export class QuizLogicService {
       question.message = "✅ Bravo, bonne réponse !";
       question.showValidationButton = false;
       question.showNextButton = true;
+      return true;
     } else {
       question.numberOfErrors++;
       question.message = "Vous y êtes presque! Essayez encore.";
@@ -52,6 +53,7 @@ export class QuizLogicService {
           question.showValidationButton = false;
         }, 1000);
       }
+      return false;
     }
   }
   
