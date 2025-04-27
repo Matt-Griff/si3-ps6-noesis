@@ -5,7 +5,7 @@ import { Quiz } from "src/models/quiz.model";
 @Component({
     selector: 'app-quiz-creation-configurator',
     templateUrl: './quizCreationConfigurator.component.html',
-    styleUrls: ['./quizCreationConfigurator.component.scss']
+    styleUrls: ['./quizCreationConfigurator.component.css']
 })
 
 export class QuizCreationConfigurator implements OnInit {

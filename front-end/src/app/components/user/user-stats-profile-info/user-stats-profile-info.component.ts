@@ -44,10 +44,12 @@ export class UserStatsProfileInfoComponent {
         accuracy: stats.totalQuestions > 0 
           ? stats.correctAnswers / stats.totalQuestions 
           : 0,
-        averageTime: stats.averageTime || 0
+        averageTime: stats.averageTime || 0,
+        gamesPlayed: stats.gamesPlayed
       }
     };
   }
+    
 
   private getDefaultStats(): UserStatsDisplay {
     return {
@@ -55,7 +57,8 @@ export class UserStatsProfileInfoComponent {
         totalQuestions: 0,
         correctAnswers: 0,
         accuracy: 0,
-        averageTime: 0
+        averageTime: 0,
+        gamesPlayed: 0
       }
     };
   }

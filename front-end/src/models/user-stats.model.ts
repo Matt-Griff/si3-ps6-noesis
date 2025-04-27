@@ -2,6 +2,7 @@ export interface UserStats {
     totalQuestions: number;
     correctAnswers: number;
     averageTime: number;
+    gamesPlayed: number
 }
 
 export interface UserStatsDisplay {
@@ -10,5 +11,6 @@ export interface UserStatsDisplay {
         correctAnswers: number;
         accuracy: number;
         averageTime: number;
+        gamesPlayed: number;
       };
 }

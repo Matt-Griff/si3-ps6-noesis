@@ -36,11 +36,19 @@ export class StatsService {
   getUserStats(userId: string) {
     const userResults = this.getUserResults(userId);
     return {
-      overall: this.calculateOverallStats(userResults),
+      overall: this.calculateOverallStats(userResults, userId),
       byQuiz: this.calculateQuizStats(userResults),
       recentHistory: this.getRecentHistory(userResults, 5)
     };
   }
+
+  incrementGamesPlayed(userId: string) {
+    const gamesPlayed = this.getGamesPlayed(userId);
+    this.setGamesPlayed(userId, gamesPlayed + 1);
+    this.statsUpdated.next();
+  }
+  
+
 
   getQuizStats(userId: string) {
     const userResults = this.getUserResults(userId);
@@ -58,7 +66,7 @@ export class StatsService {
     return this.results.filter(r => r.userId === userId);
   }
 
-  private calculateOverallStats(results: QuizResult[]) {
+  private calculateOverallStats(results: QuizResult[], userId?: string) {
     const total = results.length;
     const correct = results.filter(r => r.isCorrect).length;
     
@@ -67,7 +75,8 @@ export class StatsService {
       correctAnswers: correct,
       accuracy: total ? correct / total : 0,
       averageTime: total ? 
-                  results.reduce((sum, r) => sum + r.responseTime, 0) / total : 0
+                  results.reduce((sum, r) => sum + r.responseTime, 0) / total : 0,
+      gamesPlayed: userId ? this.getGamesPlayed(userId):0
     };
   }
 
@@ -86,6 +95,8 @@ export class StatsService {
     });
   }
 
+  
+
   private getRecentHistory(results: QuizResult[], limit: number) {
     return [...results]
       .sort((a, b) => b.timestamp - a.timestamp)
@@ -102,4 +113,17 @@ export class StatsService {
     this.results = saved ? JSON.parse(saved) : [];
     console.log('Chargement initial:', this.results); // Debug
   }
+
+
+  private getGamesPlayed(userId: string): number {
+    const key = `gamesPlayed${userId}`;
+    const value = localStorage.getItem(key);
+    return value ? parseInt(value, 10) : 0;
+  }
+  
+  private setGamesPlayed(userId: string, count: number): void {
+    const key = `gamesPlayed${userId}`;
+    localStorage.setItem(key, count.toString());
+  }
+  
 }

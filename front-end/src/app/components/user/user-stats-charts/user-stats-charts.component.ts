@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { Chart, registerables } from 'chart.js';
 
 Chart.register(...registerables); 
@@ -7,7 +7,7 @@ Chart.register(...registerables);
   templateUrl: './user-stats-charts.component.html',
   styleUrls: ['./user-stats-charts.component.scss'],
 })
-export class UserStatsChartsComponent implements OnInit {
+export class UserStatsChartsComponent implements OnInit /*OnChanges*/ {
   @Input() quizStats: any[] = [];
   @Input() globalStats: any = {};
   public config: any = {
@@ -57,4 +57,16 @@ export class UserStatsChartsComponent implements OnInit {
   ngOnInit(): void {
     this.chart = new Chart('performanceChart', this.config);
   }
+
+  /*ngOnChanges(changes: SimpleChanges): void {
+    if (this.chart && (changes['quizStats'] || changes['globalStats'])){
+      this.updateChart();
+    }
+  }*/
+
+  /*private updateChart(): void{
+    if (!this.chart) return;
+    this.chart.data.datasets[0].data = this.quizStats.map(stat => stat.accuracy*100);
+    this.chart.update();
+  }*/
 }

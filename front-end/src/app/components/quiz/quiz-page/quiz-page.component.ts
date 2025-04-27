@@ -84,6 +84,7 @@ export class quizPage {
   nextQuestion(){
     this.answerDisabled = false;
     if(this.quizCompleted()){
+      this.statsService.incrementGamesPlayed(this.userService.getCurrentUserId());
       this.router.navigate(['/']);
       return;
     }  

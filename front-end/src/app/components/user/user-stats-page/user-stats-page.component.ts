@@ -57,7 +57,7 @@ export class UserStatsPageComponent implements OnInit {
       user: this.currentUser,
       globalStats: this.userStats,
       quizStats: this.quizStats,
-      storage: localStorage.getItem(`quizResults_${userId}`)
+      storage: localStorage.getItem(`quizResults${userId}`)
     });
     this.cdRef.detectChanges();
   }
