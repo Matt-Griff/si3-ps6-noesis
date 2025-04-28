@@ -1,0 +1,59 @@
+<div id="user-configurator">
+    <h1 class="centered_h1">Création du nouvel accueilli</h1>
+
+    <form id="user-config-form" [formGroup]="formGroup" method="POST">
+        <div class="form-group">
+            <label for="user-name">Nom:</label>
+            <input type="text" class="form-input" placeholder="Entrez le nom de l'accueilli" required formControlName="surname">
+        </div>
+
+        <div class="form-group">
+            <label for="user-surname">Prénom:</label>
+            <input type="text" class="form-input" placeholder="Entrez le prénom de l'accueilli" required formControlName="firstName">
+        </div>
+
+        <div class="form-group">
+            <label for="user-birthdate">Date de naissance:</label>
+            <input type="date" class="form-input" required formControlName="dateOfBirth">
+        </div>
+
+        <div class="form-group">
+            <label for="gender">Genre:</label>
+            <select class="form-select" required formControlName="gender">
+                <option value="" disabled selected>Choisissez un genre</option>
+                <option value="H">Homme</option>
+                <option value="F">Femme</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="profile-picture">Photo de profil</label>
+            <input type="text" class="form-input" placeholder="Entrez le lien de la photo de profil" formControlName="profilePictureUrl">
+        </div>
+
+        <div class="profile-picture-preview">
+            <img *ngIf="formGroup.get('profilePictureUrl')?.value" [src]="formGroup.get('profilePictureUrl')?.value" alt="Aperçu de la photo de profil" class="profile-picture-preview-img">
+        </div>
+
+        <div class="form-group">
+            <label for="user-disease-stage">Stade de la maladie</label>
+            <input type="text" class="form-input" placeholder="Entrez le stade de la maladie" required formControlName="diseaseStage">
+        </div>
+
+        <div class="form-group">
+            <label for="disorders">Troubles</label>
+            <input type="text" class="form-input" placeholder="Entrez le trouble" required formControlName="disorders">
+            <button type="button" class="add-button">Ajouter un trouble</button>
+        </div>
+
+        <div class="form-group">
+            <label for="user-profile-configuration">Configuration du profil</label>
+            <button type="button" class="navigate-button">Configurer le profil</button>
+        </div>
+
+        <div class="form-group" id="buttons-container">
+            <button type="button" class="save-button container-button">Enregistrer l'accueilli</button>
+            <button type="button" class="cancel-button container-button">Annuler</button>
+        </div>
+    </form>
+</div>

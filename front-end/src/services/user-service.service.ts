@@ -51,7 +51,7 @@ export class UserService {
 
     getUserById(userId:number): User | null {
         const user = this.users.find(user => user.id === userId);
-        return user ? user:null;
+        return user ?? null;
     }
 
     getDefaultUserConfiguration(): ConfigurationProfile {
@@ -120,5 +120,10 @@ export class UserService {
 
     addTemporaryUser(user: User): void {
         this.temporaryUsers.push(user);
+    }
+
+    getTemporaryUserById(userId: number): User | null {
+        const user = this.temporaryUsers.find(user => user.id === userId);
+        return user ?? null;
     }
 }

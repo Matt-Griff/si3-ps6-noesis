@@ -10,6 +10,7 @@ import { ConfigurationProfilePageComponent } from './components/configuration-pr
 import { UserProfileSelectionPageComponent } from './components/user/user-profile-selection-page/user-profile-selection-page.component';
 import { UserStatsHistoryComponent } from './components/user/user-stats-history/user-stats-history.component';
 import { StatsDetailsComponent } from './components/user/stats-details/stats-details.component';
+import { UserCreationPageComponent } from './components/user/user-creation-page/user-creation-page.component';
 
 const routes: Routes = [
   {path: '', redirectTo: '/homepage', pathMatch: 'full' },
@@ -26,7 +27,9 @@ const routes: Routes = [
   {path: 'profile-selection', component: UserProfileSelectionPageComponent},
   { path: 'history', component: UserStatsHistoryComponent },
   { path: 'history/details/:quizId', component: StatsDetailsComponent },
-  { path: 'stats/:d', component: StatsDetailsComponent },];
+  { path: 'stats/:d', component: StatsDetailsComponent },
+  { path: 'user-creation', component: UserCreationPageComponent}
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

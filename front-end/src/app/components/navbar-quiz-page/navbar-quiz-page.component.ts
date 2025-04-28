@@ -50,15 +50,15 @@ export class NavbarQuizPage implements OnInit{
     }
 
     goToUserCreation() {
-        this.navbarRouter.navigate(['/user-creation']);
+        let user: User = this.userService.createNewUser();
+        this.userService.addTemporaryUser(user);
+        this.navbarRouter.navigate(['/user-creation'],
+            {state : { userIndex: user.id }}
+        );
     }
 
     goToHome() {
-        let user: User = this.userService.createNewUser();
-        this.userService.addTemporaryUser(user);
-        this.navbarRouter.navigate(['/homepage'],
-            {state : { userIndex: user.id }}
-        );
+        this.navbarRouter.navigate(['/homepage']);
     }
 
     goToQuizCreation() {
