@@ -53,7 +53,7 @@ export class UserService {
         }
     }
 
-    getCurrentUserId(): string {
+    getCurrentUserId(): number {
         return this.defaultUser.id; 
   }
 

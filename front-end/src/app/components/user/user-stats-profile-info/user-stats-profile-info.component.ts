@@ -65,7 +65,7 @@ export class UserStatsProfileInfoComponent {
 
   private getDefaultUser(): User {
     return {
-      id: '',
+      id: 0,
       firstName: '',
       surname: '',
       gender: Gender.Male,

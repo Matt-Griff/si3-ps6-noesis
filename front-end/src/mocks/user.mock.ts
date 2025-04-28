@@ -20,7 +20,9 @@ export const MMEPRECILIA: User = {
     dateOfBirth: new Date(65,1,23),//année - mois -jour
     gender : Gender.Female,
     profilePicture: './assets/confetti.png',
-    configurationProfile: CONFIG_MRLIA
+    configurationProfile: CONFIG_MRLIA,
+    diseaseStage: 'Léger',
+    disorders: ['Trouble mémoire', 'Difficulté d\'orientation']
 }
 
 export const USERS: User[] = [

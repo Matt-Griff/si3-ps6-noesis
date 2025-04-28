@@ -1,19 +1,15 @@
 <app-navbar-quiz-page></app-navbar-quiz-page>
-<app-user-stats-profile-info id="info"
-    [user]="currentUser"
-    [userStats]="userStats">>
-  <app-user-stats-charts
-    id="charts"
-    [userQuizAttempts]="this.quizAttempts"
-    [quizStats]="quizStats"
-    [globalStats]="userStats">
+<app-user-stats-profile-info
+  id="info"
+  [user]="currentUser"
+  [userStats]="userStats"
+  >
+  <app-user-stats-charts id="charts" [userQuizAttempts]="this.quizAttempts">
   </app-user-stats-charts>
 </app-user-stats-profile-info>
 
-<app-user-stats-history
-    [quizHistory]="quizStats">
-</app-user-stats-history>
+<app-user-stats-history [quizHistory]="quizStats"> </app-user-stats-history>
 <button (click)="resetStats()" class="reset-btn">
-    Réinitialiser les statistiques
-  </button>
+  Réinitialiser les statistiques
+</button>
 <!-- <app-user-stats-history id="history"></app-user-stats-history> -->

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { StatsService } from 'src/services/user-stats.service';
 
@@ -15,7 +15,7 @@ export class StatsDetailsComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute, 
-    private statsService: StatsService
+    private statsService: StatsService = inject(StatsService)
   ) {}
 
   ngOnInit(): void {
