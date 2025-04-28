@@ -100,7 +100,6 @@ export class UserService {
             diseaseStage: "",
             disorders: []
         };
-        this.users.push(newUser);
         return newUser;
     }
 
