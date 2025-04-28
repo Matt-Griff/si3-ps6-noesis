@@ -5,7 +5,6 @@ import { QuizAttemptStats } from 'src/models/stats/quiz-attempt-stats.model';
 import { QuizAttempt } from 'src/models/stats/quiz-attempt.model';
 import { QuizService } from 'src/services/quiz-service.service';
 import { UserStatsService } from 'src/services/user-stats-service.service';
-import {AngularMultiSelectModule } from 'angular2-multiselect-dropdown'
 
 Chart.register(...registerables); 
 @Component({

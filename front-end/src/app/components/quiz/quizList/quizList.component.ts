@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
 export class QuizListComponent implements OnInit {
 
   public quizList : Quiz[] = [];
+  public quizMap: Map<String, Quiz[]> = new Map<string, Quiz[]>();
 
   @Output()
   quizSelected: EventEmitter<boolean> = new EventEmitter<boolean>();
@@ -19,6 +20,13 @@ export class QuizListComponent implements OnInit {
   constructor(private router: Router, public quizService: QuizService) {
     this.quizService.quizzes$.subscribe((quizzes: Quiz[]) => {
       this.quizList = quizzes;
+    });
+
+    this.quizService.quizzes$.subscribe((quizzes: Quiz[]) => {
+      this.quizList = quizzes;
+      quizzes.forEach((quiz: Quiz) => {
+        this.quizMap.has(quiz.theme) ? this.quizMap.get(quiz.theme)?.push(quiz) : this.quizMap.set(quiz.theme, [quiz]);
+      });
     });
   }
   ngOnInit(): void {}
