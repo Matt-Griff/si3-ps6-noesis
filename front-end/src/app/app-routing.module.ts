@@ -22,7 +22,7 @@ const routes: Routes = [
   {path: 'quizPage2/:id', component: QuizPage2},
   {path: 'quiz-creation', component: QuizCreationPage},
   {path: 'question-config', component: QuestionConfiguratorComponent},
-  {path: 'profile-configuration', component: ConfigurationProfilePageComponent},
+  {path: 'profile-configuration/:id', component: ConfigurationProfilePageComponent},
   {path: 'profile-selection', component: UserProfileSelectionPageComponent},
   { path: 'history', component: UserStatsHistoryComponent },
   { path: 'history/details/:quizId', component: StatsDetailsComponent },

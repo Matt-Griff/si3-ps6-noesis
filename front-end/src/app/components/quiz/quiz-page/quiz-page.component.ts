@@ -59,7 +59,7 @@ export class quizPage {
   }
 
   configQuiz() {
-    this.config = this.userService.getDefaultUserConfiguration();
+    this.config = this.userService.getCurrentUserConfiguration();
     if(this.config.hintAfterXSeconds > 0){
       this.hintTimer = this.config.hintAfterXSeconds * 1000; 
       this.activateHint();

@@ -70,7 +70,7 @@ export class UserStatsPageComponent implements OnInit, OnDestroy{
     }
   
     loadUserData() {
-      this.currentUser = this.userService.getDefaultUser();
+      this.currentUser = this.userService.getCurrentUser();
       const userId = //converti en string
       this.userService.getCurrentUserId();
       const stats = this.statsService.getUserStats(userId);

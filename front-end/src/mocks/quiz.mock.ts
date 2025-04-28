@@ -221,6 +221,7 @@ export const QUIZ_LIST: Quiz[] = [
   {
     id: '1',
     name: 'Les capitales du monde',
+    description: 'Testez vos connaissances sur les capitales du monde !',
     theme: 'Géographie',
     questions: [QUESTION_1,QUESTION_3,QUESTION_4,QUESTION_5,QUESTION_6,QUESTION_7,QUESTION_8, QUESTION_9,QUESTION_10,QUESTION_11],
     withImage: true
@@ -229,6 +230,43 @@ export const QUIZ_LIST: Quiz[] = [
     id: '2',
     name: 'Coupe du monde',
     theme: 'football',
+    description: 'Testez vos connaissances sur la coupe du monde de football !',
+    questions: [QUESTION_2],
+    withImage: false
+  },
+  {
+    id: '2',
+    name: 'Coupe du monde',
+    theme: 'football',
+    description: 'Testez vos connaissances sur la coupe du monde de football !',
+    questions: [QUESTION_2],
+    withImage: false
+  },  {
+    id: '2',
+    name: 'Coupe du monde',
+    theme: 'football',
+    description: 'Testez vos connaissances sur la coupe du monde de football !',
+    questions: [QUESTION_2],
+    withImage: false
+  },  {
+    id: '2',
+    name: 'Coupe du monde',
+    theme: 'football',
+    description: 'Testez vos connaissances sur la coupe du monde de football !',
+    questions: [QUESTION_2],
+    withImage: false
+  },  {
+    id: '2',
+    name: 'Coupe du monde',
+    theme: 'football',
+    description: 'Testez vos connaissances sur la coupe du monde de football !',
+    questions: [QUESTION_2],
+    withImage: false
+  },  {
+    id: '2',
+    name: 'Coupe du monde',
+    theme: 'football',
+    description: 'Testez vos connaissances sur la coupe du monde de football !',
     questions: [QUESTION_2],
     withImage: false
   },

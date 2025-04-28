@@ -1,8 +1,12 @@
 <app-navbar-quiz-page></app-navbar-quiz-page>
+
 <div class="quiz-container">
-  <div *ngFor="let quiz of quizList">
-      <app-quiz [quiz]="quiz" (selected)="selected($event)"></app-quiz> 
+  <div *ngFor="let entry of quizMap | keyvalue">
+    <h2 class="quiz-title">{{ entry.key }}</h2>
+    <div class="quiz-list-container">
+      <div *ngFor="let quiz of entry.value" class="quiz-item">
+        <app-quiz [quiz]="quiz" (selected)="selected($event)"></app-quiz> 
+      </div>
+    </div>
   </div>
 </div>
-
-  
