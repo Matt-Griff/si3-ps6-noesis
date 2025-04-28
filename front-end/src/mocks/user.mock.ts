@@ -10,6 +10,7 @@ export const MRLIA: User = {
     gender: Gender.Male,
     profilePicture: './assets/image.png',
     configurationProfile: CONFIG_MRLIA,
+    dateOfCreation: new Date(2023, 2, 15),
     diseaseStage: 'Léger',
     disorders: ['Trouble mémoire', 'Difficulté d\'orientation']
 }

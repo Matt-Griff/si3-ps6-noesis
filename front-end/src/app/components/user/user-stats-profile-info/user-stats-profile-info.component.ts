@@ -10,7 +10,7 @@ import { ConfigurationProfile, FontSize, ImageSize } from 'src/models/configurat
     styleUrls: ['./user-stats-profile-info.component.scss'],
 })
 export class UserStatsProfileInfoComponent {
-  @Input() user: User = this.getDefaultUser();
+  @Input() user!: User;
   @Input() stats: UserStats | null = null;
   @Input() userStats: any;
   

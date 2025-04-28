@@ -6,7 +6,7 @@ export const QUIZ_ATTEMPT_MRLIA : QuizAttempt ={
     id: 1,
     userId:1,
     quizId:1,
-    date: new Date(2025, 4, 23),
+    date: new Date(2025, 3, 23),
     globalStats: QUIZ_ATTEMPTS_STATS_TEST,    
     questionStats: [
         QuestionStats.QUESTION_STATS_1,
@@ -21,7 +21,7 @@ export const QUIZ_ATTEMPT_MRLIA2 : QuizAttempt ={
     id: 2,
     userId:1,
     quizId:1,
-    date: new Date(2025, 4, 23),
+    date: new Date(2025, 2, 11),
     globalStats: {
         avgTimePerQuestion: 30,
         avgNumberOfAttempsPerQuestion: 2,
@@ -44,7 +44,7 @@ export const QUIZ_ATTEMPT_MRLIA3 : QuizAttempt ={
     id: 3,
     userId:1,
     quizId:1,
-    date: new Date(2025, 4, 23),
+    date: new Date(2025, 3, 23),
     globalStats: {
         avgTimePerQuestion: 30,
         avgNumberOfAttempsPerQuestion: 2,
@@ -68,7 +68,7 @@ export const QUIZ_ATTEMPT_MRLIA4 : QuizAttempt ={
     id: 4,
     userId:1,
     quizId:1,
-    date: new Date(2025, 4, 23),
+    date: new Date(2024, 4, 23),
     globalStats: {
         avgTimePerQuestion: 30,
         avgNumberOfAttempsPerQuestion: 2,

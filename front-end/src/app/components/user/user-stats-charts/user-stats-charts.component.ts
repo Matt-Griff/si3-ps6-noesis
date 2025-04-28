@@ -6,6 +6,7 @@ import { QuizAttempt } from 'src/models/stats/quiz-attempt.model';
 import { QuizService } from 'src/services/quiz-service.service';
 import { UserStatsService } from 'src/services/user-stats-service.service';
 import {AngularMultiSelectModule } from 'angular2-multiselect-dropdown'
+import { User } from 'src/models/user.model';
 
 Chart.register(...registerables); 
 @Component({
@@ -18,7 +19,7 @@ export class UserStatsChartsComponent implements OnInit {
   
   public userQuizAttempts : InputSignal<QuizAttempt[]> = input.required<QuizAttempt[]>();
   public selectedMetric: keyof QuizAttemptStats= 'avgScore';
-  public selectedMonths: number = 3;
+  public selectedMonths: string = "30";
   public config: any = {
     type: 'line',
     data: {
@@ -43,10 +44,10 @@ export class UserStatsChartsComponent implements OnInit {
 
   chart: any;
   public quizAttemptStatsLabels: { [key in keyof QuizAttemptStats]: string } = {
+    avgScore: 'Score',
     avgTimePerQuestion: 'Temps moyen par question',
     avgNumberOfAttempsPerQuestion: 'Nombre d\'essais moyen par question',
     avgInteractionRemindersPerQuestion: 'Nombre moyen de rappels d\'interaction par question',
-    avgScore: 'Score',
     avgRemovedAnswers: 'Nombe moyens de réponses supprimées par question',
     hintRate: 'Taux d’utilisation des indices',
     skipRate: 'Taux de questions passées'
@@ -56,28 +57,64 @@ export class UserStatsChartsComponent implements OnInit {
   public quizzes: Quiz[] = [];
   public quizList: { item_id: number; item_text: string }[] = []; 
   public selectedQuizzes: { item_id: number; item_text: string }[] = []; 
-  dropdownList: { id: number; itemName: string }[] = [];
-  selectedItems: { id: number; itemName: string }[] = [];
+  dropdownList: { id: string; itemName: string }[] = [];
+  selectedItems: { id: string; itemName: string }[] = [];
   dropdownSettings = {};
+
+  public user: InputSignal<User> = input.required<User>();
+
   constructor(){
     this.quizAttemptStats = Object.keys(this.quizAttemptStatsLabels) as (keyof QuizAttemptStats)[];
-  
+   
   }
   
   ngOnInit(): void {
     this.chart = new Chart('performanceChart', this.config);
     this.updateChart();
     this.quizzes = this.quizService.getAllQuizzes();
+    //On reucupère uniquement les quiz qui ont été tentés par l'utilisateur
+    this.quizzes = this.quizzes.filter(quiz => this.userQuizAttempts().some(attempt => attempt.quizId.toString() === quiz.id));
+
+    
+    this.dropdownList = this.quizzes.map(quiz => ({
+      id: quiz.id,
+      itemName: quiz.name
+    }));
+  
+    this.selectedItems = [...this.dropdownList];
+  
+    this.dropdownSettings = { 
+      singleSelection: false, 
+      text: "Sélectionnez des quiz",
+      selectAllText: 'Tout sélectionner',
+      unSelectAllText: 'Tout désélectionner',
+      enableSearchFilter: true,
+      allowSearchFilter: true
+    };
+    this.updateChart();
 
         
   }
 
-  private filterByMonths(data: QuizAttempt[], months: number): QuizAttempt[]{
-    console.log(data);
+  private filterByMonths(data: QuizAttempt[], period: string): QuizAttempt[]{
     const now =new Date();
     const dateLimit = new Date(now);
-    dateLimit.setMonth(now.getMonth() - months);
-    return data.filter(quizAttempt => new Date(quizAttempt.date)>=dateLimit);
+  
+    console.log("period", period);
+    if (period === 'allTime'){
+      const userDate = this.user().dateOfCreation;
+      if (userDate) {
+        dateLimit.setFullYear(userDate.getFullYear(), userDate.getMonth(), userDate.getDate());
+      }
+    }else{
+      const days = parseInt(period, 10);
+      dateLimit.setDate(now.getDate()-days);
+    }
+        
+
+    
+    const filteredData= data.filter(quizAttempt => new Date(quizAttempt.date)>=dateLimit);
+    return filteredData.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
   }
 
   private getChartData(data: QuizAttempt[]): {labels: string[], values: number[] } {
@@ -87,8 +124,11 @@ export class UserStatsChartsComponent implements OnInit {
     };
   }
 
-  private updateChart(){
-    const filteredData = this.filterByMonths(this.userQuizAttempts(), this.selectedMonths);
+  public updateChart(){
+    const filteredByMonths = this.filterByMonths(this.userQuizAttempts(), this.selectedMonths);
+    console.log(filteredByMonths);
+    const filteredData = this.filterBySelectedQuizzes(filteredByMonths);
+    console.log(filteredData);
     const chartData=this.getChartData(filteredData);
 
     this.chart.data.labels = chartData.labels;
@@ -104,10 +144,18 @@ export class UserStatsChartsComponent implements OnInit {
   }
 
   public onDateChange(event:any){
-    this.selectedMonths = parseInt(event.target.value);
+    this.selectedMonths = (event.target.value);
+    this.updateChart();
   }
 
-
+  private filterBySelectedQuizzes(data: QuizAttempt[]): QuizAttempt[] {
+    // Récupère les IDs des quiz sélectionnés
+    const selectedQuizIds = this.selectedItems.map(item => item.id);
+  
+    console.log('Selected quiz IDs:', selectedQuizIds); // Debug
+    // Filtre les données pour ne garder que les tentatives correspondant aux quiz sélectionnés
+    return data.filter(quizAttempt => selectedQuizIds.includes(quizAttempt.quizId.toString()));
+  }
   
   
 }
