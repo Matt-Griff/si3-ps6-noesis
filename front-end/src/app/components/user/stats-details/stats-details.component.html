@@ -1,0 +1,43 @@
+<app-navbar-quiz-page></app-navbar-quiz-page>
+
+<div class="details-container">
+  <h3>Détails du quiz (groupés par round)</h3>
+  
+  <div *ngIf="isLoading" class="loading-message">
+    Chargement des données...
+  </div>
+
+  <div *ngIf="!isLoading && roundsList.length === 0" class="no-data-message">
+    Aucune donnée disponible pour ce quiz.
+  </div>
+
+  <div *ngFor="let roundId of roundsList" class="round-section">
+    <h4>Round {{ roundId }}</h4>
+    
+    <div class="round-stats">
+      <span>Réussite: {{ calculateRoundStats(roundsData[roundId]).accuracy }}</span>
+      <span>Temps moyen: {{ calculateRoundStats(roundsData[roundId]).averageTime }}</span>
+    </div>
+
+    <table class="quiz-details-table">
+      <thead>
+        <tr>
+          <th>Question ID</th>
+          <th>Réponse</th>
+          <th>Essais</th>
+          <th>Temps (s)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let question of roundsData[roundId]" 
+            [class.correct]="question.isCorrect"
+            [class.incorrect]="!question.isCorrect">
+          <td>{{ question.questionId }}</td>
+          <td>{{ question.isCorrect ? '✓' : '✗' }}</td>
+          <td>{{ question.attempts }}</td>
+          <td>{{ question.responseTime.toFixed(2) }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

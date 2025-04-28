@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Quiz } from 'src/models/quiz.model';
 import { QUIZ_LIST } from '../mocks/quiz.mock';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 
 
 @Injectable({
@@ -26,14 +26,11 @@ export class QuizService {
    * like HttpClient here, which will allow fetching data from a server.
    */
   constructor(private http: HttpClient) {
-    // Initialize the quizzes$ observable with the quizzes array from the mock.
     this.quizzes$.next(this.quizzes);
   }
   
   addQuiz(quiz: Quiz): void {
-    // Add the quiz to the list of quizzes.
     this.quizzes.push(quiz);
-    // Update the quizzes$ observable with the new list of quizzes.
     this.quizzes$.next(this.quizzes);
   }
 
@@ -42,5 +39,17 @@ export class QuizService {
     this.quizzes = this.quizzes.filter(quiz => quiz.id !== quizId);
     // Update the quizzes$ observable with the new list of quizzes.
     this.quizzes$.next(this.quizzes);
+  }
+
+  private loadQuizzes(): void {
+    const savedQuizzes = localStorage.getItem('quizzes');
+    if (savedQuizzes) {
+      this.quizzes = JSON.parse(savedQuizzes);
+    }
+  }
+
+  getQuizById(id: string): Observable<any> {
+    const quiz = this.quizzes.find(q => q.id === id) || null;
+    return of(quiz);
   }
 }

@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { startWith } from 'rxjs';
 import { ConfigurationProfile } from 'src/models/configuration-profile.model';
 import { Answer, Difficulty } from 'src/models/question.model';
 import { Quiz } from 'src/models/quiz.model';
 import { QuizLogicService } from 'src/services/quiz-logic.service';
 import { QuizService } from 'src/services/quiz-service.service';
 import { UserService } from 'src/services/user-service.service';
+import { StatsService } from 'src/services/user-stats.service';
 
 @Component({
   selector: 'app-quiz-page',
@@ -31,7 +33,14 @@ export class quizPage {
   difficultyThreshold: number = 1; // Number of correct answers to increase or decrease difficulty
   quizFinished: boolean = false;
 
-  constructor(private route: ActivatedRoute, private router: Router, public quizService: QuizService, public quizLogic: QuizLogicService, public userService: UserService) { }
+  constructor(
+    private route: ActivatedRoute, 
+    private router: Router, 
+    public quizService: QuizService, 
+    public quizLogic: QuizLogicService, 
+    public userService: UserService,
+    private statsService: StatsService
+  ) { }
 
   ngOnInit(): void {
     const quizId = this.route.snapshot.paramMap.get('id');
@@ -39,7 +48,9 @@ export class quizPage {
     this.quizService.quizzes$.subscribe((quizzes: Quiz[]) => {
       this.quiz = quizzes.find((q) => q.id === quizId)!;
 
-      if (!this.quiz) {
+      if (this.quiz) {
+        this.startQuestionTimer();
+      } else {
         console.error('Quiz introuvable !');
       }
     });
@@ -76,6 +87,11 @@ export class quizPage {
   
   nextQuestion(){
     this.answerDisabled = false;
+    if(this.quizCompleted()){
+      this.statsService.incrementGamesPlayed(this.userService.getCurrentUserId());
+      this.router.navigate(['/']);
+      return;
+    }  
     this.displayAnswer = false; 
     this.resetQuestionConfiguration();
 
@@ -90,6 +106,7 @@ export class quizPage {
     }  
     this.questionNumber = number.toString();
     this.listAnswers = this.quizLogic.getVisibleOptions(this.quiz.questions[this.questionNumberInt()], this.config.maximumOfAnswersPerQuestion);
+    this.startQuestionTimer();
   }
 
   resetQuestionConfiguration(){
@@ -118,12 +135,34 @@ export class quizPage {
     return `repeat(${maxColumns}, 1fr)`;
   }
 
-  validateQuestion(){
+  private questionStartTime: number = Date.now();    
+
+  private startQuestionTimer(){
+    this.questionStartTime = Date.now();
+  }
+  validateQuestion() {
     if(this.quizLogic.validateAnswer(this.quiz.id, this.quiz.questions[this.questionNumberInt()].id)){
       this.currentStreak++; // Increase the streak
     }
-
-    // Check if the number of errors is below the threshold
+    const isCorrect = this.quizLogic.validateAnswer(this.quiz.id, this.quiz.questions[this.questionNumberInt()].id);
+    console.log('Enregistrement réponse :', {
+      quizId: this.quiz.id,
+      questionId: this.getIdofCurrentQuestion(), 
+      isCorrect,
+      userId: this.userService.getCurrentUserId() 
+    });
+  
+    const responseTime = (Date.now() - this.questionStartTime) / 1000;
+    
+    this.statsService.recordAnswer(
+      this.quiz.id,
+      this.getIdofCurrentQuestion(),
+      isCorrect,
+      responseTime
+    );
+  
+    this.statsService.statsUpdated.next(); 
+  
     if(this.quiz.questions[this.questionNumberInt()].numberOfErrors >= this.numberOfErrorsThreshold){
       this.displayAnswer = true;
       this.answerDisabled = true;
@@ -156,7 +195,6 @@ export class quizPage {
     }
   }
 
-  // Return the font size based on the configuration
   getFontSize(): string {
     switch (this.config.fontSize) {
       case 'Small':
@@ -170,7 +208,6 @@ export class quizPage {
     }
   }
 
-  // Return the image size based on the configuration
   getImageSize(): string {
     switch (this.config.imageSize) {
       case 'Small':
