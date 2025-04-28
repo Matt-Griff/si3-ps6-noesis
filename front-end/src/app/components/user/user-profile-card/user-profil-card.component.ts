@@ -36,6 +36,7 @@ export class UserProfileCardComponent {
     }
 
     onStats() {
+        this.userService.setCurrentUser(this.user.id);
         this.userProfileCardRouter.navigate(["/statistiques/accueilli/"+this.user.id]);
     }
 
