@@ -1,7 +1,7 @@
 import { ConfigurationProfile } from "./configuration-profile.model";
 
 export interface User {
-    id: string;
+    id: number;
     surname: string;
     firstName: string;
     dateOfBirth: Date;

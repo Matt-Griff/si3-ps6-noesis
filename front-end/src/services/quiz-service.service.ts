@@ -52,4 +52,7 @@ export class QuizService {
     const quiz = this.quizzes.find(q => q.id === id) || null;
     return of(quiz);
   }
+  getAllQuizzes(): Quiz[] {
+    return this.quizzes;
+  }
 }

@@ -3,7 +3,7 @@ import { Gender } from "src/models/user.model";
 import { CONFIG_MRLIA } from "./configuration.mock";
 
 export const MRLIA: User = {
-    id: '1',
+    id: 1,
     surname: 'Vladimiros',
     firstName: 'Lia',
     dateOfBirth: new Date(65,1,23),//année - mois -jour
@@ -13,7 +13,19 @@ export const MRLIA: User = {
     diseaseStage: 'Léger',
     disorders: ['Trouble mémoire', 'Difficulté d\'orientation']
 }
+export const MMEPRECILIA: User = {
+    id: 2,
+    surname: 'Précilia',
+    firstName: 'Mélanie',
+    dateOfBirth: new Date(65,1,23),//année - mois -jour
+    gender : Gender.Female,
+    profilePicture: './assets/confetti.png',
+    configurationProfile: CONFIG_MRLIA,
+    diseaseStage: 'Léger',
+    disorders: ['Trouble mémoire', 'Difficulté d\'orientation']
+}
 
 export const USERS: User[] = [
     MRLIA, // More to come
+    MMEPRECILIA,
 ]

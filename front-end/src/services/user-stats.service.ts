@@ -18,7 +18,7 @@ export class StatsService {
     this.loadSavedResults();
   }
 
-  getCurrentUserId(): string {
+  getCurrentUserId(): number {
     return this.userService.getCurrentUserId();
   }
   
@@ -57,7 +57,7 @@ export class StatsService {
 
   
 
-  getUserStats(userId: string) {
+  getUserStats(userId: number) {
     const userResults = this.getUserResults(userId);
     return {
       overall: this.calculateOverallStats(userResults, userId),
@@ -66,7 +66,7 @@ export class StatsService {
     };
   }
 
-  incrementGamesPlayed(userId: string) {
+  incrementGamesPlayed(userId: number) {
     const gamesPlayed = this.getGamesPlayed(userId);
     this.setGamesPlayed(userId, gamesPlayed + 1);
     this.statsUpdated.next();
@@ -86,12 +86,12 @@ export class StatsService {
   
 
 
-  getQuizStats(userId: string) {
+  getQuizStats(userId: number) {
     const userResults = this.getUserResults(userId);
     return this.calculateQuizStats(userResults);
   }
 
-  clearUserStats(userId: string): void {
+  clearUserStats(userId: number): void {
     this.results = this.results.filter(r => r.userId !== userId);
     this.saveResults();
     this.statsUpdated.next();
@@ -99,11 +99,11 @@ export class StatsService {
     console.log('Stats réinitialisées pour:', userId); // Debug
   }
 
-  getUserResults(userId: string): QuizResult[] {
+  getUserResults(userId: number): QuizResult[] {
     return this.results.filter(r => r.userId === userId);
   }
 
-  calculateOverallStats(results: QuizResult[], userId?: string) {
+  calculateOverallStats(results: QuizResult[], userId?: number) {
     const total = results.length;
     const correct = results.filter(r => r.isCorrect).length;
     
@@ -152,18 +152,18 @@ export class StatsService {
   }
 
 
-  getGamesPlayed(userId: string): number {
+  getGamesPlayed(userId: number): number {
     const key = `gamesPlayed${userId}`;
     const value = localStorage.getItem(key);
     return value ? parseInt(value, 10) : 0;
   }
   
-  private setGamesPlayed(userId: string, count: number): void {
+  private setGamesPlayed(userId: number, count: number): void {
     const key = `gamesPlayed${userId}`;
     localStorage.setItem(key, count.toString());
   }
 
-  getQuizDetailsByRound(userId: string, quizId: string): Observable<any> {
+  getQuizDetailsByRound(userId: number, quizId: string): Observable<any> {
     const userResults = this.results.filter(r => r.userId === userId && r.quizId === quizId);
     
     const groupedByRound: { [roundId: number]: QuizResult[] } = userResults.reduce((acc, result) => {
@@ -181,7 +181,7 @@ export class StatsService {
   
 
 
-  getQuizDetails(userId: string, quizId: string): Observable<any[]> {
+  getQuizDetails(userId: number, quizId: string): Observable<any[]> {
     const userResults = this.results.filter(r => r.userId === userId && r.quizId === quizId);
     
     const details = userResults.map(result => {
@@ -199,7 +199,7 @@ export class StatsService {
   }
   
   
-getDetailedQuizStats(userId: string, quizId: string): Observable<any> {
+getDetailedQuizStats(userId: number, quizId: string): Observable<any> {
   const userResults = this.getUserResults(userId);
   
   return forkJoin({

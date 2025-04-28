@@ -24,6 +24,11 @@ export class UserService {
         return this.defaultUser;
     }
 
+    getUserById(userId:number): User | null {
+        const user = this.users.find(user => user.id === userId);
+        return user ? user:null;
+    }
+
     getDefaultUserConfiguration(): ConfigurationProfile {
         return this.defaultUser.configurationProfile;
     }
@@ -48,7 +53,7 @@ export class UserService {
         }
     }
 
-    getCurrentUserId(): string {
+    getCurrentUserId(): number {
         return this.defaultUser.id; 
   }
 
