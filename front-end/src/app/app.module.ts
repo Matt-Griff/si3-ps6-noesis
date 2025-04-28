@@ -29,6 +29,11 @@ import { StatsDetailsComponent } from './components/user/stats-details/stats-det
 import { RouterModule } from '@angular/router';
 //import { QuizHistoryDetailsComponent } from './components/user/quiz-history-details/quiz-history-component'
 
+import { DatePipe } from '@angular/common';
+import { QuizPageEndComponent } from "./components/quiz/quiz-page-end/quiz-page-end.component";
+import { QuestionConfiguratorComponent } from './components/quiz/questionConfigurator/questionConfigurator.component';
+import { AnswerComponent } from './components/quiz/answer/answer.component';
+
 
 
 @NgModule({
@@ -43,6 +48,8 @@ import { RouterModule } from '@angular/router';
     QuizCreationConfigurator,
     QuestionsContainerComponent,
     QuestionComponent,
+    QuestionConfiguratorComponent,
+    AnswerComponent,
     QuizPage2,
     UserStatsPageComponent,
     UserStatsLayoutContainerComponent,
@@ -64,7 +71,9 @@ import { RouterModule } from '@angular/router';
     RouterModule,
     HttpClientModule,
     ReactiveFormsModule,
-  ],
+    QuizPageEndComponent
+],
+
   providers: [DatePipe],
   bootstrap: [AppComponent]
 })

@@ -1,15 +1,15 @@
 <div id="quiz-configurator">
     <h1 class="centered_h1">Configuration du quiz</h1>
 
-    <form id="quiz-config-form" method="POST">
+    <form id="quiz-config-form" [formGroup]="formGroup" method="POST">
         <div class="form-group">
             <label for="quiz-name">Nom du quiz:</label>
-            <input type="text" class="form-input" placeholder="Entrez le nom du quiz" required>
+            <input type="text" class="form-input" placeholder="Entrez le nom du quiz" required formControlName="name">
         </div>
 
         <div class="form-group">
             <label for="quiz-tags">Thème:</label>
-            <select class="form-select" required>
+            <select class="form-select" required formControlName="theme">
                 <option value="" disabled selected>Choisissez un thème</option>
                 <option value="history">Histoire</option>
                 <option value="literature">Littérature</option>
@@ -20,8 +20,14 @@
         </div>
 
         <div class="form-group">
+            <label for="quiz-images">Avec images ?</label>
+            <input type="radio" [value]="true" formControlName="withImage" required> Oui
+            <input type="radio" [value]="false" formControlName="withImage" required> Non
+        </div>
+
+        <div class="form-group">
             <label for="quiz-description">Description:</label>
-            <textarea class="form-input" placeholder="Entrez une description du quiz" required></textarea>
+            <textarea class="form-input" placeholder="Entrez une description du quiz" required formControlName="description"></textarea>
         </div>  
 
         <app-questions-container [quiz]="quiz"></app-questions-container>

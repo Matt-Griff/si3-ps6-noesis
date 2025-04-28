@@ -5,14 +5,15 @@
             <img class="nav-icon" src="./assets/home.svg" alt="Home">
             <span>Accueil</span>
         </div>
-        <div class="nav-element">
-            <img class="nav-icon" src="./assets/loupe.svg" alt="Loupe">
-            <span>Recherche</span>
-        </div>
 
         <div *ngIf="isAdmin" class="nav-element" (click)="goToProfileSelection()">
             <img class="nav-icon" src="./assets/utilisateur.png" alt="Plus">
             <span>Gérer les profils</span>
+        </div>
+
+        <div *ngIf="isAdmin" class="nav-element" (click)="goToQuizCreation()">
+            <img class="nav-icon" src="./assets/plus.png" alt="Plus">
+            <span>Créer un quiz</span>
         </div>
 
         <div class="nav-element" (click)="logout()">

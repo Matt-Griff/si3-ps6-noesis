@@ -18,4 +18,12 @@ export interface Question {
     showNextButton: boolean;
     numberOfErrors: number;
     hint?: string;
+    difficulty: Difficulty;
+    answered: boolean;
+}
+
+export enum Difficulty {
+    Easy = 'Facile',
+    Medium = 'Moyen',
+    Difficult = 'Difficile',
 }

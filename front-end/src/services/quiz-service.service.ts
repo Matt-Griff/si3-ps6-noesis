@@ -34,7 +34,11 @@ export class QuizService {
     this.quizzes$.next(this.quizzes);
   }
 
-  deleteQuiz() {
+  deleteQuiz(quizId: string): void {
+    // Filter out the quiz with the given ID from the list of quizzes.
+    this.quizzes = this.quizzes.filter(quiz => quiz.id !== quizId);
+    // Update the quizzes$ observable with the new list of quizzes.
+    this.quizzes$.next(this.quizzes);
   }
 
   private loadQuizzes(): void {

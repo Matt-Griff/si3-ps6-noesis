@@ -4,6 +4,8 @@ import { QUIZ_LIST } from "src/mocks/quiz.mock";
 import { Router } from "@angular/router";
 import { Quiz } from "src/models/quiz.model";
 import { QuizCreationService } from "src/services/quiz-creation.service";
+import { BehaviorSubject } from "rxjs";
+import { isQuizVerificationValid } from "src/utils/quiz-verfication";
 @Component({
     selector: 'app-questions-container',
     templateUrl: './questionsContainer.component.html',
@@ -14,35 +16,65 @@ export class QuestionsContainerComponent implements OnInit {
 
     @Input()
     public quiz: Quiz = {} as Quiz;
+    public questions$: BehaviorSubject<Question[]> = new BehaviorSubject<Question[]>([]);
     public questions: Question[] = [];
     private quizCreationService: QuizCreationService;
+
+    public warningMessage : string = "";
 
     constructor(public router: Router, quizCreationService: QuizCreationService) {
         this.quizCreationService = quizCreationService;  
     }
 
     ngOnInit(): void {
-        const state = history.state
-        if(state.data) {
-            this.quiz = state.data.quiz as Quiz;
-        }
         this.questions = this.quiz.questions
+        this.questions$.next(this.questions);
+        this.questions$.subscribe((questions) => {
+            this.questions = questions;
+        });
     }
 
     public addQuestion(): void {
-        this.questions.push(this.quizCreationService.createNewQuestion(this.quiz));
-        this.navigateToQuestionConfig(this.quiz, this.questions[this.questions.length - 1]);
+        const newQuestion = this.quizCreationService.createNewQuestion(this.quiz);
+        this.questions.push(newQuestion);
+        this.questions$.next(this.questions);
+        this.quizCreationService.updateQuizQuestions(this.quiz.id, this.questions);
+
+        const newIndex = newQuestion.id;
+        this.router.navigate(['/question-config'], {
+            state: {quizIndex: this.quiz.id, questionIndex: newIndex}
+        });
     }
 
-    private navigateToQuestionConfig(quiz: Quiz, question: Question): void {
-        const navigateExtras = {
-            state: {
-                data: {
-                    quiz: quiz,
-                    question: question
-                }
-            }
-        };
-        this.router.navigate(['/question-config'], navigateExtras);
+
+
+    public modifyQuestion(id: string): void {
+        const question = this.questions.find((question) => question.id === id);
+        if (question) {
+            this.router.navigate(['/question-config'], {
+                state: {quizIndex: this.quiz.id, questionIndex: id}
+            });
+        }
+    }
+
+    public deleteQuestion(id: string): void {
+        this.questions = this.questions.filter((question) => question.id !== id);
+        this.questions$.next(this.questions);
+        this.quizCreationService.updateQuizQuestions(this.quiz.id, this.questions);
+    }
+
+    public saveQuiz(): void {
+        const validation = isQuizVerificationValid(this.quiz);
+        if (!validation.isPassed) {     
+            this.warningMessage = validation.message;
+            return;       
+        }
+        this.quizCreationService.addQuiz(this.quiz);
+        this.router.navigate(['/homepage']);
+    }
+
+    public cancelQuiz(): void {
+        this.quizCreationService.deleteQuiz(this.quiz.id);
+        this.router.navigate(['/homepage']);
     }
 }
