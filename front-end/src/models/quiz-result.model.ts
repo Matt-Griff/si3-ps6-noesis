@@ -1,3 +1,5 @@
+import { Difficulty } from "./question.model";
+
 export interface QuizResult {
     quizId: string;
     questionId: string;
@@ -8,4 +10,5 @@ export interface QuizResult {
     userId: string;
     attempts: number;
     roundId: number;
+    difficulty: Difficulty;
   }

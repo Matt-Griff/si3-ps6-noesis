@@ -3,6 +3,7 @@ import { QuizResult } from 'src/models/quiz-result.model';
 import { UserService } from './user-service.service';
 import { forkJoin, Subject } from 'rxjs';
 import { Observable, of } from 'rxjs';
+import { Difficulty } from 'src/models/question.model';
 
 
 @Injectable({
@@ -21,7 +22,7 @@ export class StatsService {
     return this.userService.getCurrentUserId();
   }
   
-  recordAnswer(quizId: string, questionId: string, isCorrect: boolean, responseTime: number): void {
+  recordAnswer(quizId: string, questionId: string, isCorrect: boolean, responseTime: number, difficulty: Difficulty): void {
     const userId = this.userService.getCurrentUserId();
     const roundId = this.getGamesPlayed(userId); 
 
@@ -41,7 +42,8 @@ export class StatsService {
         timestamp: Date.now(),
         userId,
         attempts: 1,
-        roundId 
+        roundId ,
+        difficulty
       };
       this.results.push(result);
     }

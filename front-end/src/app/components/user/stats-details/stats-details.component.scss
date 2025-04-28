@@ -49,14 +49,16 @@
     color: #2c3e50;
   }
   
-  .quiz-details-table td:nth-child(2) {
+  .quiz-details-table tr.correct td:nth-child(2) {
     text-align: center;
     font-weight: bold;
     color: #2ecc71; 
   }
   
-  .quiz-details-table td:nth-child(2):not(:contains('Oui')) {
+  .quiz-details-table tr.incorrect td:nth-child(2) {
     color: #e74c3c;
+    font-weight: bold;
+    text-align: center;
   }
   
   .quiz-details-table, .quiz-details-table th, .quiz-details-table td {

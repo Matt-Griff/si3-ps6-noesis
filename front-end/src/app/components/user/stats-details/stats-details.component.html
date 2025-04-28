@@ -26,6 +26,7 @@
           <th>Réponse</th>
           <th>Essais</th>
           <th>Temps (s)</th>
+          <th>Difficulté</th>
         </tr>
       </thead>
       <tbody>
@@ -36,6 +37,7 @@
           <td>{{ question.isCorrect ? '✓' : '✗' }}</td>
           <td>{{ question.attempts }}</td>
           <td>{{ question.responseTime.toFixed(2) }}</td>
+          <td>{{question.difficulty}}</td>
         </tr>
       </tbody>
     </table>

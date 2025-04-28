@@ -150,7 +150,8 @@ export class quizPage {
       this.quiz.id,
       this.getIdofCurrentQuestion(),
       isCorrect,
-      responseTime
+      responseTime,
+      this.currentDifficulty
     );
   
     this.statsService.statsUpdated.next(); 
