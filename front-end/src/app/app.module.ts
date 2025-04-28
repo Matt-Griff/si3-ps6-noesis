@@ -28,8 +28,6 @@ import { UserStatsHistoryComponent } from './components/user/user-stats-history/
 import { StatsDetailsComponent } from './components/user/stats-details/stats-details.component';
 import { RouterModule } from '@angular/router';
 //import { QuizHistoryDetailsComponent } from './components/user/quiz-history-details/quiz-history-component'
-
-import { DatePipe } from '@angular/common';
 import { QuizPageEndComponent } from "./components/quiz/quiz-page-end/quiz-page-end.component";
 import { QuestionConfiguratorComponent } from './components/quiz/questionConfigurator/questionConfigurator.component';
 import { AnswerComponent } from './components/quiz/answer/answer.component';

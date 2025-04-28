@@ -87,16 +87,13 @@ export class quizPage {
   
   nextQuestion(){
     this.answerDisabled = false;
-    if(this.quizCompleted()){
-      this.statsService.incrementGamesPlayed(this.userService.getCurrentUserId());
-      this.router.navigate(['/']);
-      return;
-    }  
+
     this.displayAnswer = false; 
     this.resetQuestionConfiguration();
 
     let number = this.getNextQuestionNumber();
     if(number === -1){
+      this.statsService.incrementGamesPlayed(this.userService.getCurrentUserId());
       this.quizFinished = true;
       // Reload to home page
       // this.router.navigate(['/']).then(() => {
@@ -140,17 +137,12 @@ export class quizPage {
   private startQuestionTimer(){
     this.questionStartTime = Date.now();
   }
+  
   validateQuestion() {
     if(this.quizLogic.validateAnswer(this.quiz.id, this.quiz.questions[this.questionNumberInt()].id)){
       this.currentStreak++; // Increase the streak
     }
     const isCorrect = this.quizLogic.validateAnswer(this.quiz.id, this.quiz.questions[this.questionNumberInt()].id);
-    console.log('Enregistrement réponse :', {
-      quizId: this.quiz.id,
-      questionId: this.getIdofCurrentQuestion(), 
-      isCorrect,
-      userId: this.userService.getCurrentUserId() 
-    });
   
     const responseTime = (Date.now() - this.questionStartTime) / 1000;
     
