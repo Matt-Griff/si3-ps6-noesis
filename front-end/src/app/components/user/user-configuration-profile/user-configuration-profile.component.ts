@@ -18,7 +18,7 @@ export class UserConfigurationProfileComponent implements OnInit {
   imageSizes = Object.values(ImageSize);
 
   ngOnInit(): void {
-    const config = this.userService.getDefaultUserConfiguration();
+    const config = this.userService.getCurrentUserConfiguration();
     //valeurs par defaut
     this.formGroup = this.formBuilder.group({
       hintAfterXSeconds: [config.hintAfterXSeconds],
@@ -34,7 +34,7 @@ export class UserConfigurationProfileComponent implements OnInit {
 
   submit(event: Event): void {
     event.preventDefault();
-    this.userService.updateDefaultUserConfiguration(this.formGroup.value);
+    this.userService.updateCurrentUserConfiguration(this.formGroup.value);
     console.log('log config mise à jour:', this.userService.getDefaultUserConfiguration());
   }
 
