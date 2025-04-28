@@ -1,19 +1,22 @@
 import { Component, inject, input, InputSignal, OnInit } from '@angular/core';
 import { Chart, registerables } from 'chart.js';
+import { Quiz } from 'src/models/quiz.model';
 import { QuizAttemptStats } from 'src/models/stats/quiz-attempt-stats.model';
 import { QuizAttempt } from 'src/models/stats/quiz-attempt.model';
+import { QuizService } from 'src/services/quiz-service.service';
 import { UserStatsService } from 'src/services/user-stats-service.service';
+import {AngularMultiSelectModule } from 'angular2-multiselect-dropdown'
 
 Chart.register(...registerables); 
 @Component({
   selector: 'app-user-stats-charts',
   templateUrl: './user-stats-charts.component.html',
   styleUrls: ['./user-stats-charts.component.scss'],
+  
 })
 export class UserStatsChartsComponent implements OnInit {
 
   public userQuizAttempts : InputSignal<QuizAttempt[]> = input.required<QuizAttempt[]>();
-
   public selectedMetric: keyof QuizAttemptStats= 'avgScore';
   public selectedMonths: number = 3;
   public config: any = {
@@ -39,9 +42,34 @@ export class UserStatsChartsComponent implements OnInit {
   };
 
   chart: any;
+  public quizAttemptStatsLabels: { [key in keyof QuizAttemptStats]: string } = {
+    avgTimePerQuestion: 'Temps moyen par question',
+    avgNumberOfAttempsPerQuestion: 'Nombre d\'essais moyen par question',
+    avgInteractionRemindersPerQuestion: 'Nombre moyen de rappels d\'interaction par question',
+    avgScore: 'Score',
+    avgRemovedAnswers: 'Nombe moyens de réponses supprimées par question',
+    hintRate: 'Taux d’utilisation des indices',
+    skipRate: 'Taux de questions passées'
+  };
+  public quizAttemptStats: (keyof QuizAttemptStats)[];
+  private quizService = inject(QuizService);
+  public quizzes: Quiz[] = [];
+  public quizList: { item_id: number; item_text: string }[] = []; // Liste des quiz pour le dropdown
+  public selectedQuizzes: { item_id: number; item_text: string }[] = []; // Quiz sélectionnés
+  dropdownList: { id: number; itemName: string }[] = [];
+  selectedItems: { id: number; itemName: string }[] = [];
+  dropdownSettings = {};
+  constructor(){
+    this.quizAttemptStats = Object.keys(this.quizAttemptStatsLabels) as (keyof QuizAttemptStats)[];
+  
+  }
+  
   ngOnInit(): void {
     this.chart = new Chart('performanceChart', this.config);
     this.updateChart();
+    this.quizzes = this.quizService.getAllQuizzes();
+
+        
   }
 
   private filterByMonths(data: QuizAttempt[], months: number): QuizAttempt[]{
@@ -53,9 +81,6 @@ export class UserStatsChartsComponent implements OnInit {
   }
 
   private getChartData(data: QuizAttempt[]): {labels: string[], values: number[] } {
-    console.log(data);
-    console.log(data.map(quiz => quiz.globalStats['avgScore']));
-
     return {
       labels: data.map(quiz => `${quiz.id} (${new Date(quiz.date).toLocaleDateString()})`),
       values: data.map(quiz => quiz.globalStats[this.selectedMetric as keyof QuizAttemptStats]) 
@@ -71,10 +96,6 @@ export class UserStatsChartsComponent implements OnInit {
     this.chart.data.datasets[0].label = this.selectedMetric;
     this.chart.options.scales.y.suggestedMax = Math.max(...chartData.values) * 1.1; 
     this.chart.update();
-    console.log(this.selectedMetric);
-    console.log(this.selectedMonths);
-    console.log(chartData);
-    console.log(this.userQuizAttempts());
   }
 
   public onMetricChange(event:any){
@@ -86,5 +107,7 @@ export class UserStatsChartsComponent implements OnInit {
     this.selectedMonths = parseInt(event.target.value);
   }
 
+
+  
   
 }

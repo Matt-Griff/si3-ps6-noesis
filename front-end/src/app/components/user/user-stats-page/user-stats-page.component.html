@@ -1,5 +1,8 @@
-
 <app-navbar-quiz-page></app-navbar-quiz-page>
-<app-user-stats-profile-info id="info"></app-user-stats-profile-info>
-<app-user-stats-charts id="charts" [userQuizAttempts]="this.quizAttempts"></app-user-stats-charts>
-<app-user-stats-history id="history"></app-user-stats-history>
+<app-user-stats-profile-info id="info">
+  <app-user-stats-charts
+    id="charts"
+    [userQuizAttempts]="this.quizAttempts"
+  ></app-user-stats-charts>
+</app-user-stats-profile-info>
+<!-- <app-user-stats-history id="history"></app-user-stats-history> -->

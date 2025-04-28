@@ -43,4 +43,7 @@ export class QuizService {
     // Update the quizzes$ observable with the new list of quizzes.
     this.quizzes$.next(this.quizzes);
   }
+  getAllQuizzes(): Quiz[] {
+    return this.quizzes;
+  }
 }

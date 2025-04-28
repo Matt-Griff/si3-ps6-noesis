@@ -22,7 +22,9 @@ export class UserStatsPageComponent implements OnInit, OnDestroy{
   public userID= signal<number | undefined>(undefined);
   public routeSubsciption: Subscription | null = null;
 
-
+  dropdownList: { id: number; itemName: string }[] = [];
+  selectedItems: { id: number; itemName: string }[] = [];
+  dropdownSettings = {};
 
   ngOnInit(): void {
     this.routeSubsciption = this.route.params.subscribe(params =>{
