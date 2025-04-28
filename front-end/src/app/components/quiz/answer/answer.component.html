@@ -11,7 +11,7 @@
       formControlName="answer_{{ answer.id }}"
     />
   
-    <ng-container *ngIf="formGroup">
+    <ng-container *ngIf="formGroup && imgAllowed">
       <label for="image-{{ answer.id }}">Lien de l'image :</label>
       <input
         id="image-{{ answer.id }}"

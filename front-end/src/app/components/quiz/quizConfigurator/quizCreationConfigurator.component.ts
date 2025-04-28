@@ -26,7 +26,7 @@ export class QuizCreationConfigurator implements OnInit {
             name: [this.quiz.name.startsWith("default") ? "" : this.quiz.name],
             theme: [this.quiz.theme?.startsWith("default") ? "" : this.quiz.theme],
             description: [this.quiz.description?.startsWith("default") ? "" : this.quiz.description],
-            withImage: [true, Validators.required],
+            withImage: [this.quiz.withImage, Validators.required],
         });
 
         this.formGroup.valueChanges.subscribe((value) => {
