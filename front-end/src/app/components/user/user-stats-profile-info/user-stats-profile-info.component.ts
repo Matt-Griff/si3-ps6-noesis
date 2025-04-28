@@ -1,8 +1,97 @@
-import { Component } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { User, Gender } from 'src/models/user.model';
+import { UserStats } from 'src/models/user-stats.model';
+import { UserStatsDisplay } from 'src/models/user-stats.model';
+import { ConfigurationProfile, FontSize, ImageSize } from 'src/models/configuration-profile.model';
 
 @Component({
-  selector: 'app-user-stats-profile-info',
-  templateUrl: './user-stats-profile-info.component.html',
-  styleUrls: ['./user-stats-profile-info.component.scss'],
+    selector: 'app-user-stats-profile-info',
+    templateUrl: './user-stats-profile-info.component.html',
+    styleUrls: ['./user-stats-profile-info.component.scss'],
 })
-export class UserStatsProfileInfoComponent {}
+export class UserStatsProfileInfoComponent {
+  @Input() user: User = this.getDefaultUser();
+  @Input() stats: UserStats | null = null;
+  @Input() userStats: any;
+  
+  @Output() statsReset = new EventEmitter<void>();
+
+  get displayStats(): UserStatsDisplay {
+    return this.stats ? this.transformStats(this.stats) : this.getDefaultStats();
+  }
+
+  get displayName(): string {
+    return this.user?.firstName + ' ' + this.user?.surname || 'Utilisateur';
+  }
+
+  get displayGender(): string {
+    switch(this.user?.gender) {
+      case Gender.Male: return 'Homme';
+      case Gender.Female: return 'Femme';
+      default: return 'Non spécifié';
+    }
+  }
+
+  get displayBirthDate(): string {
+    return this.user?.dateOfBirth?.toLocaleDateString('fr-FR') || 'Non spécifiée';
+  }
+
+  private transformStats(stats: UserStats): UserStatsDisplay {
+    return {
+      overall: {
+        totalQuestions: stats.totalQuestions,
+        correctAnswers: stats.correctAnswers,
+        accuracy: stats.totalQuestions > 0 
+          ? stats.correctAnswers / stats.totalQuestions 
+          : 0,
+        averageTime: stats.averageTime || 0,
+        gamesPlayed: stats.gamesPlayed
+      }
+    };
+  }
+    
+
+  private getDefaultStats(): UserStatsDisplay {
+    return {
+      overall: {
+        totalQuestions: 0,
+        correctAnswers: 0,
+        accuracy: 0,
+        averageTime: 0,
+        gamesPlayed: 0
+      }
+    };
+  }
+
+  private getDefaultUser(): User {
+    return {
+      id: '',
+      firstName: '',
+      surname: '',
+      gender: Gender.Male,
+      dateOfBirth: new Date(),
+      profilePicture: './assets/default-profile.png',
+      diseaseStage: '',
+      disorders: [],
+      configurationProfile: this.getDefaultConfig()
+    };
+  }
+
+  private getDefaultConfig(): ConfigurationProfile {
+    return {
+      userId: '',
+      fontSize: FontSize.Medium,
+      imageSize: ImageSize.Medium,
+      hintAfterXSeconds: 10,
+      interactionReminderAfterXSeconds: 15,
+      RemoveAnswerAfterXFails: 3,
+      skipToNextQuestionAfterXFails: 3,
+      confirmationBeforeValidation: false,
+      maximumOfAnswersPerQuestion: 4
+    };
+  }
+
+  resetStats(): void {
+    this.statsReset.emit();
+  }
+}

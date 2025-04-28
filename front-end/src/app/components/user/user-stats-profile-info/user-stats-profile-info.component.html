@@ -3,22 +3,22 @@
     <div class="profile-header">
       <img id="profil_img" src="./assets/image.png" alt="avatar" />
       <div class="profile-info">
-        <p>Lia</p>
-        <p>Homme</p>
-        <p>12/07/1963</p>
+        <p>{{ displayName }}</p>
+        <p>{{ displayGender }}</p>
+        <p>{{ displayBirthDate }}</p>
       </div>
       <button class="profile-edit-btn">Gérer le profil</button>
     </div>
 
     <!-- <div class="profile-details">
       <h3>Stade de la maladie</h3>
-      <p>Stade actuel (leger, modére, avancé..)</p>
+      <p>{{ user.diseaseStage || 'Non spécifié' }}</p>
 
       <h4>Troubles</h4>
       <ul>
-        <li>trouble 1</li>
-        <li>trouble 2</li>
-        <li>trouble 3</li>
+        <li *ngFor="let disorder of user?.disorders || ['trouble 1', 'trouble 2', 'trouble 3']">
+          {{ disorder }}
+        </li>
       </ul>
     </div> -->
 
@@ -27,15 +27,15 @@
       <table>
         <tr>
           <th>Parties jouées</th>
-          <td>10</td>
+          <td>{{ userStats.overall.gamesPlayed }}</td>
         </tr>
         <tr>
           <th>% de bonnes réponses</th>
-          <td>80%</td>
+          <td>{{ (userStats.overall.accuracy * 100) | number:'1.0-0' }}%</td>
         </tr>
         <tr>
           <th>Temps moyen par question</th>
-          <td>12s</td>
+          <td>{{ userStats.overall.averageTime | number:'1.0-1' }}s</td>
         </tr>
       </table>
     </div> -->

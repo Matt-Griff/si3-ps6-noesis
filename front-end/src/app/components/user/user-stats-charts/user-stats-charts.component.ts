@@ -1,4 +1,4 @@
-import { Component, inject, input, InputSignal, OnInit } from '@angular/core';
+import { Component, inject, input, InputSignal, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { Chart, registerables } from 'chart.js';
 import { Quiz } from 'src/models/quiz.model';
 import { QuizAttemptStats } from 'src/models/stats/quiz-attempt-stats.model';
@@ -15,7 +15,7 @@ Chart.register(...registerables);
   
 })
 export class UserStatsChartsComponent implements OnInit {
-
+  
   public userQuizAttempts : InputSignal<QuizAttempt[]> = input.required<QuizAttempt[]>();
   public selectedMetric: keyof QuizAttemptStats= 'avgScore';
   public selectedMonths: number = 3;
@@ -54,8 +54,8 @@ export class UserStatsChartsComponent implements OnInit {
   public quizAttemptStats: (keyof QuizAttemptStats)[];
   private quizService = inject(QuizService);
   public quizzes: Quiz[] = [];
-  public quizList: { item_id: number; item_text: string }[] = []; // Liste des quiz pour le dropdown
-  public selectedQuizzes: { item_id: number; item_text: string }[] = []; // Quiz sélectionnés
+  public quizList: { item_id: number; item_text: string }[] = []; 
+  public selectedQuizzes: { item_id: number; item_text: string }[] = []; 
   dropdownList: { id: number; itemName: string }[] = [];
   selectedItems: { id: number; itemName: string }[] = [];
   dropdownSettings = {};
