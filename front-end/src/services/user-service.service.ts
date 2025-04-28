@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { MRLIA, USERS } from "src/mocks/user.mock";
-import { ConfigurationProfile } from "src/models/configuration-profile.model";
-import { User } from "src/models/user.model";
+import { ConfigurationProfile, FontSize, ImageSize } from "src/models/configuration-profile.model";
+import { Gender, User } from "src/models/user.model";
 
 @Injectable({
     providedIn: 'root'
@@ -9,6 +9,7 @@ import { User } from "src/models/user.model";
 export class UserService {
     private readonly STORAGE_KEY = 'userConfiguration';
     private users: User[] = USERS;
+    private temporaryUsers: User[] = [];
     defaultUser: User = MRLIA;
     currentUser: User = this.defaultUser;
 
@@ -79,8 +80,46 @@ export class UserService {
 
     getCurrentUserId(): number {
         return this.defaultUser.id; 
-  }
+    }
 
+    getNewUserId(): number {
+        const maxId = this.users.reduce((max, user) => Math.max(max, user.id), 0);
+        return maxId + 1;
+    }
 
-    
+    createNewUser(): User {
+        const newUserId = this.getNewUserId();
+        const newUser: User = {
+            id: newUserId,
+            surname: "New",
+            firstName: "User",
+            dateOfBirth: new Date(),
+            gender: Gender.Male,
+            profilePicture: "",
+            configurationProfile: this.createDefaultConfigurationProfile(newUserId),
+            diseaseStage: "",
+            disorders: []
+        };
+        this.users.push(newUser);
+        return newUser;
+    }
+
+    private createDefaultConfigurationProfile(userId: number): ConfigurationProfile {
+        const defaultConfig: ConfigurationProfile = {
+            fontSize: FontSize.Medium,
+            imageSize: ImageSize.Medium,
+            hintAfterXSeconds: 5,
+            interactionReminderAfterXSeconds: 10,
+            RemoveAnswerAfterXFails: 3,
+            skipToNextQuestionAfterXFails: 3,
+            confirmationBeforeValidation: true,
+            maximumOfAnswersPerQuestion: 4,
+            userId: userId.toString()
+        };
+        return defaultConfig;
+    }
+
+    addTemporaryUser(user: User): void {
+        this.temporaryUsers.push(user);
+    }
 }
