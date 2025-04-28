@@ -1,3 +1,30 @@
-<div [formGroup]="formGroup">
-    <input type="text" class="answer-input" placeholder="{{ this.answer.text }}" required formControlName="answer_{{ this.answer.id }}"/>
-</div>
+<div [formGroup]="formGroup" class="form-group">
+    <h3>Entrez votre réponse</h3>
+  
+    <label for="answer-{{ answer.id }}">Texte de la réponse :</label>
+    <input
+      id="answer-{{ answer.id }}"
+      type="text"
+      class="answer-input"
+      placeholder="{{ answer.text }}"
+      required
+      formControlName="answer_{{ answer.id }}"
+    />
+  
+    <ng-container *ngIf="formGroup && imgAllowed">
+      <label for="image-{{ answer.id }}">Lien de l'image :</label>
+      <input
+        id="image-{{ answer.id }}"
+        type="text"
+        class="answer-input"
+        placeholder="{{ answer.image }}"
+        required
+        formControlName="image_{{ answer.id }}"
+        (blur)="onImageChange(answer.id)"
+      />
+
+      <div class="image-preview" *ngIf="imagePreview">
+        <img [src]="imagePreview" alt="Reponse" />
+      </div>
+    </ng-container>
+  </div>  
