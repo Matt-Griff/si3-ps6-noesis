@@ -11,4 +11,5 @@ export interface QuizResult {
     attempts: number;
     roundId: number;
     difficulty: Difficulty;
+    hintUsed: boolean;
   }

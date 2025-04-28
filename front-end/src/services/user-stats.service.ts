@@ -22,7 +22,7 @@ export class StatsService {
     return this.userService.getCurrentUserId();
   }
   
-  recordAnswer(quizId: string, questionId: string, isCorrect: boolean, responseTime: number, difficulty: Difficulty): void {
+  recordAnswer(quizId: string, questionId: string, isCorrect: boolean, responseTime: number, difficulty: Difficulty, hintUsed: boolean): void {
     const userId = this.userService.getCurrentUserId();
     const roundId = this.getGamesPlayed(userId); 
 
@@ -43,7 +43,8 @@ export class StatsService {
         userId,
         attempts: 1,
         roundId ,
-        difficulty
+        difficulty,
+        hintUsed
       };
       this.results.push(result);
     }

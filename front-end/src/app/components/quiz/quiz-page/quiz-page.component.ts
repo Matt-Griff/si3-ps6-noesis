@@ -151,7 +151,9 @@ export class quizPage {
       this.getIdofCurrentQuestion(),
       isCorrect,
       responseTime,
-      this.currentDifficulty
+      this.currentDifficulty,
+      this.hintDisplay
+
     );
   
     this.statsService.statsUpdated.next(); 

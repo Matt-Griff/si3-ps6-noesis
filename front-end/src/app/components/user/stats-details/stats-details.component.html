@@ -24,20 +24,24 @@
         <tr>
           <th>Question ID</th>
           <th>Réponse</th>
-          <th>Essais</th>
+          <th>Tentatives</th>
           <th>Temps (s)</th>
           <th>Difficulté</th>
+          <th>Indice</th>
         </tr>
       </thead>
       <tbody>
         <tr *ngFor="let question of roundsData[roundId]" 
             [class.correct]="question.isCorrect"
-            [class.incorrect]="!question.isCorrect">
+            [class.incorrect]="!question.isCorrect"
+            [class.hint-used]="question.hintUsed"
+            [class.hint-not-used]="!question.hintUsed">
           <td>{{ question.questionId }}</td>
           <td>{{ question.isCorrect ? '✓' : '✗' }}</td>
           <td>{{ question.attempts }}</td>
           <td>{{ question.responseTime.toFixed(2) }}</td>
           <td>{{question.difficulty}}</td>
+          <td>{{ question.hintUsed ? '✓' : '✗' }}</td>
         </tr>
       </tbody>
     </table>
