@@ -16,7 +16,7 @@
               
               <div *ngIf="quiz.questions[1].showValidationButton" class="validation-buttons">
                   <button class="validate-btn" 
-                          (click)="quizLogic.validateAnswer(quiz.id, quiz.questions[1].id)">
+                          (click)="quizLogic.validateAnswer(quiz.id, quiz.questions[1].id, 50)">
                       Valider mon choix
                   </button>
                   <button class="cancel-btn" 
