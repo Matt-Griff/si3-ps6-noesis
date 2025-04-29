@@ -10,7 +10,7 @@ export class QuizLogicService {
   private quizzes: Quiz[] = QUIZ_LIST; 
 
   // Validate the answer for a specific question in a quiz
-  validateAnswer(quizId: string, questionId: string, triedThreshold: number): Boolean {
+  validateAnswer(quizId: string, questionId: string, triedThreshold: number): boolean {
     const quiz = this.quizzes.find(x => x.id === quizId);
     if (!quiz) {
       console.error("Error: Quiz not found in QuizLogicService");
