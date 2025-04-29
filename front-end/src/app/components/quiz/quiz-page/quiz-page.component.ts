@@ -23,7 +23,7 @@ export class quizPage {
   numberOfErrorsThreshold: number = 3; 
   numberOfErrors: number = 0;
   displayAnswer: boolean = false;
-  answerTimer : number = 500;
+  answerTimer : number = 2000;
   config!: ConfigurationProfile; 
   displayInteractionReminder: boolean = false; 
   answerDisabled: boolean = false; 
@@ -139,11 +139,11 @@ export class quizPage {
   }
   
   validateQuestion() {
-    if(this.quizLogic.validateAnswer(this.quiz.id, this.quiz.questions[this.questionNumberInt()].id)){
-      this.currentStreak++; // Increase the streak
-    }
+    
     const isCorrect = this.quizLogic.validateAnswer(this.quiz.id, this.quiz.questions[this.questionNumberInt()].id);
-  
+    if(isCorrect){
+      this.currentStreak++;
+    }
     const responseTime = (Date.now() - this.questionStartTime) / 1000;
     
     this.statsService.recordAnswer(
