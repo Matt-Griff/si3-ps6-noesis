@@ -122,6 +122,7 @@ export class QuizCreationService {
             isCorrect: false,
             hidden: false,
             image: "",
+            nbClicked: 0,
         }
     }
 }
