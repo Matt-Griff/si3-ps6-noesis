@@ -29,8 +29,6 @@ export class UserCreationPageComponent implements OnInit {
                 this.userService.addTemporaryUser(this.user);
             }
         }
-
-        console.log("User creation page - User:", this.user);
            
     }
 

@@ -28,7 +28,8 @@ const routes: Routes = [
   { path: 'history', component: UserStatsHistoryComponent },
   { path: 'history/details/:quizId', component: StatsDetailsComponent },
   { path: 'stats/:d', component: StatsDetailsComponent },
-  { path: 'user-creation', component: UserCreationPageComponent}
+  { path: 'user-creation', component: UserCreationPageComponent},
+  { path: '**', redirectTo: '/homepage', pathMatch: 'full' },
 ];
 
 @NgModule({

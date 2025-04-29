@@ -96,13 +96,24 @@ export class UserService {
             firstName: "User",
             dateOfBirth: new Date(),
             gender: Gender.Male,
-            profilePicture: "",
+            profilePicture: "./assets/utilisateur.png",
             configurationProfile: this.createDefaultConfigurationProfile(newUserId),
             diseaseStage: "",
             disorders: []
         };
         return newUser;
     }
+
+    addNewUser(user: User): void {
+        const existingUser = this.getTemporaryUserById(user.id);
+        if (!existingUser) {
+            console.error(`Temporary user with ID ${user.id} not found.`);
+            return;
+        }
+        this.users.push(user);
+        // No need to remove the temporary user from the list, as it will be removed when with the ngOnDestroy method in the component
+    }
+        
 
     private createDefaultConfigurationProfile(userId: number): ConfigurationProfile {
         const defaultConfig: ConfigurationProfile = {

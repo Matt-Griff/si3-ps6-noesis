@@ -42,8 +42,23 @@
 
         <div class="form-group">
             <label for="disorders">Troubles</label>
-            <input type="text" class="form-input" placeholder="Entrez le trouble" required formControlName="disorders">
-            <button type="button" class="add-button">Ajouter un trouble</button>
+            <div *ngFor="let disorder of user.disorders; let i = index; trackBy: trackByIndex">
+                <input
+                    type="text"
+                    class="form-input"
+                    placeholder="Entrez le trouble"
+                    [formControlName]="'disorder_' + i"
+                    required
+                />
+                <button
+                    type="button"
+                    class="remove-button"
+                    (click)="removeDisorder(i)"
+                >
+                    Supprimer
+                </button>
+            </div>
+            <button type="button" class="add-button" (click)="addDisorder()">Ajouter un trouble</button>
         </div>
 
         <div class="form-group" id="user-profile-configuration-container">
@@ -51,9 +66,13 @@
             <button type="button" class="navigate-button container-button" (click)="navigateToProfileConfig()">Configurer le profil</button>
         </div>
 
+        <div id="minimal-question-warning-message" class="warning-message">
+            <p>{{warningMessage}}</p>
+        </div>
+
         <div class="form-group" id="buttons-container">
-            <button type="button" class="save-button container-button">Enregistrer l'accueilli</button>
-            <button type="button" class="cancel-button container-button">Annuler</button>
+            <button type="button" class="save-button container-button" (click)="saveUser()">Enregistrer l'accueilli</button>
+            <button type="button" class="cancel-button container-button" (click)="cancelUserCreation()">Annuler</button>
         </div>
     </form>
 </div>
