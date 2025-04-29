@@ -1,6 +1,6 @@
-import { NgModule } from '@angular/core';
+import { NgModule, NO_ERRORS_SCHEMA } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { QuizListComponent } from './components/quiz/quizList/quizList.component';
@@ -31,6 +31,7 @@ import { RouterModule } from '@angular/router';
 import { QuizPageEndComponent } from "./components/quiz/quiz-page-end/quiz-page-end.component";
 import { QuestionConfiguratorComponent } from './components/quiz/questionConfigurator/questionConfigurator.component';
 import { AnswerComponent } from './components/quiz/answer/answer.component';
+import { AngularMultiSelectModule } from 'angular2-multiselect-dropdown';
 
 
 
@@ -69,10 +70,15 @@ import { AnswerComponent } from './components/quiz/answer/answer.component';
     RouterModule,
     HttpClientModule,
     ReactiveFormsModule,
-    QuizPageEndComponent
+    QuizPageEndComponent,
+    AngularMultiSelectModule,
+    FormsModule
+    
+
 ],
 
   providers: [DatePipe],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
+  schemas: [NO_ERRORS_SCHEMA],
 })
 export class AppModule { }

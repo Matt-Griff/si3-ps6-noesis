@@ -24,7 +24,7 @@ export class UserStatsPageComponent implements OnInit, OnDestroy{
   public quizAttempts: QuizAttempt[] = [];
   public userID= signal<number | undefined>(undefined);
   public routeSubsciption: Subscription | null = null;
-  currentUser: User = this.userService.getCurrentUser(); 
+  currentUser: User|null = this.userService.getUserById(this.userID()!); 
   quizStats: any[] = [];
   userStats: any;
 
@@ -64,7 +64,7 @@ export class UserStatsPageComponent implements OnInit, OnDestroy{
   
     loadStats() {
       const userId = this.userService.getCurrentUserId();
-      this.userStats = this.statsService.getUserStats(userId);
+      this.userStats = this.statsService.getUserStats(this.userID()!);
       this.cdRef.detectChanges(); 
       console.log('Stats affichées:', this.userStats); // Debug
     }
