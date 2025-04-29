@@ -14,6 +14,17 @@
     height: 60px;
 }
 
+@media (max-width: 768px) {
+    #buttons {
+        gap: 5px;
+    }
+
+    .nav-element>.nav-icon{
+        width: 40px;
+        height: 40px;
+    }
+}
+
 #buttons>.nav-element:hover{
     background-color: #a8a9ff;
     border-radius: 5px;

@@ -1,6 +1,7 @@
 import { Component, Input } from "@angular/core";
 import { Router } from "@angular/router";
 import { User } from "src/models/user.model";
+import { UserService } from "src/services/user-service.service";
 
 @Component({
     selector: "app-user-profile-card",
@@ -13,7 +14,7 @@ export class UserProfileCardComponent {
     @Input() user!: User;
     private userProfileCardRouter: Router;
 
-    constructor(private router: Router) {
+    constructor(private router: Router, public userService: UserService) {
         this.userProfileCardRouter = router;
     }
 
@@ -25,15 +26,18 @@ export class UserProfileCardComponent {
         localStorage.setItem("isLoggedIn", "true");
         localStorage.setItem("userId", this.user.id.toString());
         localStorage.setItem("profilePicture", this.user.profilePicture);
+        this.userService.setCurrentUser(this.user.id);
         this.userProfileCardRouter.navigate(["/homepage"]);
     }
 
     onEdit() {
-        this.userProfileCardRouter.navigate(["/profile-configuration"]);
+        this.userService.setCurrentUser(this.user.id);
+        this.userProfileCardRouter.navigate(["/profile-configuration", this.user.id]);
     }
 
     onStats() {
-        this.userProfileCardRouter.navigate(["/user-stats"]);
+        this.userService.setCurrentUser(this.user.id);
+        this.userProfileCardRouter.navigate(["/statistiques/accueilli/"+this.user.id]);
     }
 
 }

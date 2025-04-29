@@ -5,7 +5,7 @@ export const QUESTION_1: Question = {
   id: '1',
   intitule: 'Quelle est la capitale de la France ?',
   answers: [
-    { text: 'Rome', image: 'https://shorturl.at/m7CIA', isCorrect: false, hidden: false, id : '1' ,nbClicked : 0},
+    { text: 'Rome', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Saint_Peter%27s_Square_Vatican_04.jpg/1280px-Saint_Peter%27s_Square_Vatican_04.jpg', isCorrect: false, hidden: false, id : '1' ,nbClicked : 0},
     { text: 'Barcelone', image: 'https://shorturl.at/Yki5W', isCorrect: false, hidden: false , id : '2' ,nbClicked : 0},
     { text: 'Paris', image: 'https://shorturl.at/DSBH8', isCorrect: true, hidden: false , id : '3' ,nbClicked : 0},
     { text: 'Berlin', image: 'https://shorturl.at/dWhNb', isCorrect: false, hidden: false , id : '4' ,nbClicked : 0},
@@ -30,7 +30,7 @@ export const QUESTION_6: Question = {
   answers: [
     { text: 'Milan', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Milan_Cathedral_from_Piazza_del_Duomo.jpg/280px-Milan_Cathedral_from_Piazza_del_Duomo.jpg', isCorrect: false, hidden: false , id : '1' ,nbClicked : 0},
     { text: 'Naples', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlT8jKbDfaLpRhPHRjDdKUgk1SFuAVdcXCdA&s', isCorrect: false, hidden: false , id : '2' ,nbClicked : 0},
-    { text: 'Rome', image: 'https://shorturl.at/m7CIA', isCorrect: true, hidden: false , id : '3' ,nbClicked : 0},
+    { text: 'Rome', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Saint_Peter%27s_Square_Vatican_04.jpg/1280px-Saint_Peter%27s_Square_Vatican_04.jpg', isCorrect: true, hidden: false , id : '3' ,nbClicked : 0},
     { text: 'Venise', image: 'https://www.trace-ta-route.com/wp-content/uploads/2023/05/Venise-Grand-Canal-Ponte-Accademia-1-Trace-Ta-Route-blog-voyage.jpg', isCorrect: false, hidden: false , id : '4',nbClicked : 0 }
   ],
   message: '',
@@ -69,7 +69,7 @@ export const QUESTION_5: Question = {
     { text: 'Pise', image: 'https://static.nationalgeographic.fr/files/styles/image_3200/public/iStock-929861782.webp?w=1600&h=900', isCorrect: true, hidden: false , id : '1' ,nbClicked : 0},
     { text: 'Venise', image: 'https://www.trace-ta-route.com/wp-content/uploads/2023/05/Venise-Grand-Canal-Ponte-Accademia-1-Trace-Ta-Route-blog-voyage.jpg', isCorrect: false, hidden: false , id : '2' ,nbClicked : 0},
     { text: 'Florence', image: 'https://florencesite.fr/images/florencesite.jpg', isCorrect: false, hidden: false , id : '3' ,nbClicked : 0},
-    { text: 'Rome', image: 'https://shorturl.at/m7CIA', isCorrect: false, hidden: false , id : '4',nbClicked : 0 }
+    { text: 'Rome', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Saint_Peter%27s_Square_Vatican_04.jpg/1280px-Saint_Peter%27s_Square_Vatican_04.jpg', isCorrect: false, hidden: false , id : '4',nbClicked : 0 }
   ],
   message: '',
   hint: 'La ville a un i dans son nom',
@@ -143,10 +143,10 @@ export const QUESTION_9: Question = {
   id: '9',
   intitule: 'Quel est le plus grand désert du monde ?',
   answers: [
-    { text: 'Désert du Sahara', image: 'https://upload.wikimedia.org/wikipedia/commons/0/09/Sahara_Dunes.jpg', isCorrect: false, hidden: false, id: '1' ,nbClicked : 0},
-    { text: 'Désert de Gobi', image: 'https://upload.wikimedia.org/wikipedia/commons/4/42/Gobi_desert.jpg', isCorrect: false, hidden: false, id: '2' ,nbClicked : 0},
-    { text: 'Désert d’Atacama', image: 'https://upload.wikimedia.org/wikipedia/commons/2/20/Atacama_Desert_%2811063876283%29.jpg', isCorrect: false, hidden: false, id: '3' ,nbClicked : 0},
-    { text: 'Antarctique', image: 'https://upload.wikimedia.org/wikipedia/commons/6/6b/Antarctica_Blue-Ice.jpg', isCorrect: true, hidden: false, id: '4' ,nbClicked : 0},
+    { text: 'Désert du Sahara', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Sahara_satellite_hires.jpg/1920px-Sahara_satellite_hires.jpg', isCorrect: false, hidden: false, id: '1' ,nbClicked : 0},
+    { text: 'Désert de Gobi', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Gobi_desert_fr.jpg/1280px-Gobi_desert_fr.jpg', isCorrect: false, hidden: false, id: '2' ,nbClicked : 0},
+    { text: 'Désert d’Atacama', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Ecoregion_NT1303.svg/langfr-1280px-Ecoregion_NT1303.svg.png', isCorrect: false, hidden: false, id: '3' ,nbClicked : 0},
+    { text: 'Antarctique', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Fryxellsee_Opt.jpg/1280px-Fryxellsee_Opt.jpg', isCorrect: true, hidden: false, id: '4' ,nbClicked : 0},
   ],
   message: '',
   hint: 'Ce désert est recouvert de glace.',
@@ -162,10 +162,10 @@ export const QUESTION_10: Question = {
   id: '10',
   intitule: 'Quelle est la capitale de l’Australie ?',
   answers: [
-    { text: 'Sydney', image: 'https://upload.wikimedia.org/wikipedia/commons/f/f3/Sydney_skyline_from_the_north_aerial_2010.jpg', isCorrect: false, hidden: false, id: '1' ,nbClicked : 0},
-    { text: 'Melbourne', image: 'https://upload.wikimedia.org/wikipedia/commons/f/f0/Melbourne_skyline_and_river.jpg', isCorrect: false, hidden: false, id: '2' ,nbClicked : 0},
-    { text: 'Canberra', image: 'https://upload.wikimedia.org/wikipedia/commons/d/db/Parliament_House_Canberra.jpg', isCorrect: true, hidden: false, id: '3' ,nbClicked : 0},
-    { text: 'Brisbane', image: 'https://upload.wikimedia.org/wikipedia/commons/8/8b/Brisbane_CBD_and_Brisbane_River.jpg', isCorrect: false, hidden: false, id: '4' ,nbClicked : 0},
+    { text: 'Sydney', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Sydney_Opera_House_-_Dec_2008.jpg/250px-Sydney_Opera_House_-_Dec_2008.jpg', isCorrect: false, hidden: false, id: '1' ,nbClicked : 0},
+    { text: 'Melbourne', image: 'https://www.meltour.com/content/uploads/2024/10/visites-immanquables-melbourne-slider.webp', isCorrect: false, hidden: false, id: '2' ,nbClicked : 0},
+    { text: 'Canberra', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Canberra_from_Mt_Ainslie_%285642431515%29.jpg/960px-Canberra_from_Mt_Ainslie_%285642431515%29.jpg', isCorrect: true, hidden: false, id: '3' ,nbClicked : 0},
+    { text: 'Brisbane', image: 'https://www.voyage-australie.com/wp-content/uploads/adobestock-159165107-1280x800.jpeg', isCorrect: false, hidden: false, id: '4' ,nbClicked : 0},
   ],
   message: '',
   hint: 'Ce n’est pas la plus grande ville du pays.',
@@ -181,10 +181,10 @@ export const QUESTION_11: Question = {
   id: '11',
   intitule: 'Quel pays possède le plus grand nombre d’îles au monde ?',
   answers: [
-    { text: 'Indonésie', image: 'https://upload.wikimedia.org/wikipedia/commons/9/90/Raja_Ampat_Islands.jpg', isCorrect: false, hidden: false, id: '1' ,nbClicked : 0},
-    { text: 'Canada', image: 'https://upload.wikimedia.org/wikipedia/commons/7/7a/Canadian_Arctic_Archipelago.jpg', isCorrect: false, hidden: false, id: '2' ,nbClicked : 0},
-    { text: 'Suède', image: 'https://upload.wikimedia.org/wikipedia/commons/7/73/Stockholm_archipelago_in_summer.jpg', isCorrect: true, hidden: false, id: '3' ,nbClicked : 0},
-    { text: 'Philippines', image: 'https://upload.wikimedia.org/wikipedia/commons/6/66/Philippines_Boracay_Island.jpg', isCorrect: false, hidden: false, id: '4' ,nbClicked : 0},
+    { text: 'Indonésie', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Indonesia_%28orthographic_projection%29.svg/langfr-250px-Indonesia_%28orthographic_projection%29.svg.png', isCorrect: false, hidden: false, id: '1' ,nbClicked : 0},
+    { text: 'Canada', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Flag_of_Canada.svg/1280px-Flag_of_Canada.svg.png', isCorrect: false, hidden: false, id: '2' ,nbClicked : 0},
+    { text: 'Suède', image: 'https://upload.wikimedia.org/wikipedia/commons/2/2a/Carte_de_la_Su%C3%A8de.png', isCorrect: true, hidden: false, id: '3' ,nbClicked : 0},
+    { text: 'Philippines', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Flag_of_the_Philippines.svg/1920px-Flag_of_the_Philippines.svg.png', isCorrect: false, hidden: false, id: '4' ,nbClicked : 0},
   ],
   message: '',
   hint: 'Ce pays nordique compte plus de 200 000 îles !',
@@ -221,6 +221,7 @@ export const QUIZ_LIST: Quiz[] = [
   {
     id: '1',
     name: 'Les capitales du monde',
+    description: 'Testez vos connaissances sur les capitales du monde !',
     theme: 'Géographie',
     questions: [QUESTION_1,QUESTION_3,QUESTION_4,QUESTION_5,QUESTION_6,QUESTION_7,QUESTION_8, QUESTION_9,QUESTION_10,QUESTION_11],
     withImage: true
@@ -229,7 +230,24 @@ export const QUIZ_LIST: Quiz[] = [
     id: '2',
     name: 'Coupe du monde',
     theme: 'football',
+    description: 'Testez vos connaissances sur la coupe du monde de football !',
     questions: [QUESTION_2],
     withImage: false
   },
+  {
+    id: '3',
+    name: 'Les animaux',
+    theme: 'Animaux',
+    description: 'Testez vos connaissances sur les animaux !',
+    questions: [QUESTION_1,QUESTION_2,QUESTION_3,QUESTION_4,QUESTION_5,QUESTION_6,QUESTION_7, QUESTION_8,QUESTION_9,QUESTION_10],
+    withImage: true
+  },
+  {
+    id: '4',
+    name: 'Les pays',
+    theme: 'Géographie',
+    description: 'Testez vos connaissances sur les pays du monde !',
+    questions: [QUESTION_1,QUESTION_2,QUESTION_3,QUESTION_4,QUESTION_5,QUESTION_6,QUESTION_7, QUESTION_8,QUESTION_9,QUESTION_10],
+    withImage: true
+  }
 ];

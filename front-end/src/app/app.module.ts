@@ -18,16 +18,20 @@ import { UserStatsLayoutContainerComponent } from './components/user/user-stats-
 import { UserStatsProfileInfoComponent } from './components/user/user-stats-profile-info/user-stats-profile-info.component';
 import { UserStatsChartsComponent } from './components/user/user-stats-charts/user-stats-charts.component';
 import { QuizComponent } from './components/quiz/quiz/quiz.component';
-import { UserStatsHistoryComponent } from './components/user/user-stats-history/user-stats-history.component';
 import { UserConfigurationProfileComponent } from './components/user/user-configuration-profile/user-configuration-profile.component';
 import { ConfigurationProfilePageComponent } from './components/configuration-profile-page/configuration-profile-page.component';
 import { UserProfileSelectionPageComponent } from './components/user/user-profile-selection-page/user-profile-selection-page.component';
 import { UserProfileCardComponent } from './components/user/user-profile-card/user-profil-card.component';
 import { InteractionReminderComponent } from './components/quiz/interaction-reminder/interaction-reminder.component';
-import { DatePipe } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
+import { UserStatsHistoryComponent } from './components/user/user-stats-history/user-stats-history.component';
+import { StatsDetailsComponent } from './components/user/stats-details/stats-details.component';
+import { RouterModule } from '@angular/router';
+//import { QuizHistoryDetailsComponent } from './components/user/quiz-history-details/quiz-history-component'
 import { QuizPageEndComponent } from "./components/quiz/quiz-page-end/quiz-page-end.component";
 import { QuestionConfiguratorComponent } from './components/quiz/questionConfigurator/questionConfigurator.component';
 import { AnswerComponent } from './components/quiz/answer/answer.component';
+
 
 
 @NgModule({
@@ -49,20 +53,25 @@ import { AnswerComponent } from './components/quiz/answer/answer.component';
     UserStatsLayoutContainerComponent,
     UserStatsProfileInfoComponent,
     UserStatsChartsComponent,
-    UserStatsHistoryComponent,
     UserConfigurationProfileComponent,
     QuizComponent,
     ConfigurationProfilePageComponent,
     UserProfileSelectionPageComponent,
-    UserProfileCardComponent
+    UserProfileCardComponent,
+    UserStatsHistoryComponent,
+    StatsDetailsComponent,
+    //QuizHistoryDetailsComponent
   ],
   imports: [
     BrowserModule,
+    CommonModule,
     AppRoutingModule,
+    RouterModule,
     HttpClientModule,
     ReactiveFormsModule,
     QuizPageEndComponent
 ],
+
   providers: [DatePipe],
   bootstrap: [AppComponent]
 })
