@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Quiz } from 'src/models/quiz.model';
+import { User } from 'src/models/user.model';
 import { QuizCreationService } from 'src/services/quiz-creation.service';
+import { UserService } from 'src/services/user-service.service';
 
 @Component({
     selector: 'app-navbar-quiz-page',
@@ -17,7 +19,7 @@ export class NavbarQuizPage implements OnInit{
     private navbarRouter: Router;
     private quizCreationService: QuizCreationService;
 
-    constructor(private router: Router, private creationService: QuizCreationService) {
+    constructor(private router: Router, private creationService: QuizCreationService, private userService: UserService) {
         this.navbarRouter = router;
         this.quizCreationService = creationService;
     }
@@ -45,6 +47,15 @@ export class NavbarQuizPage implements OnInit{
 
     goToProfileSelection() {
         this.navbarRouter.navigate(['/profile-selection']);
+    }
+
+    goToUserCreation() {
+        let user: User = this.userService.createNewUser();
+        this.userService.addTemporaryUser(user);
+        this.userService.setCurrentUser(user.id);
+        this.navbarRouter.navigate(['/user-creation'],
+            {state : { userIndex: user.id }}
+        );
     }
 
     goToHome() {
