@@ -1,67 +1,60 @@
+
+
+/* Conteneur de l'historique des parties */
 #historyContainer {
   overflow-y: auto;
   max-height: 500px;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
 }
 
-.history-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.quiz-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
-.game-entry {
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid #eee;
+.quiz-table thead {
+  background-color: #f1f1f1;
+  font-weight: bold;
+  color: #333;
+}
+
+.quiz-table th, .quiz-table td {
   padding: 10px;
-  background-color: rgb(199, 197, 197);
-  border-radius: 5px;
-  margin-bottom: 10px;
-}
-.game-entry:last-child {
-  border-bottom: none;
+  text-align: center;
+  border: 1px solid #ddd;
 }
 
-.quiz-info {
-  display: flex;
-  align-items: flex-start;
-  flex-direction: column;
-  flex: 1;
+.quiz-table tr:nth-child(even) {
+  background-color: #f9f9f9;
 }
 
-#loadMore {
-  display: block;
-  margin: 10px auto;
-  padding: 8px 16px;
+.quiz-table tr:hover {
+  background-color: #f0f8ff;  
   cursor: pointer;
 }
-.quiz_img {
-  width: 65%;
+
+.quiz-table a {
+  color: #007bff;
+  text-decoration: none;
 }
 
-.quiz-details {
-  display: flex;
-  flex-direction: column;
+.quiz-table a:hover {
+  text-decoration: underline;
 }
 
-.quiz-details h3 {
-  margin: 0 0 4px 0;
-  font-size: 1rem;
+.quiz-info, .quiz-stats {
+  font-size: 14px;
 }
 
-.quiz-details p {
-  margin: 2px 0;
-  font-size: 0.9rem;
-}
-
-.quiz-stats {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  flex: 1;
+.quiz-info h3 {
+  font-size: 1.1rem;
 }
 
 .quiz-stats p {
-  margin: 2px 0;
-  font-size: 0.9rem;
+  margin: 5px 0;
 }
+

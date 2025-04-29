@@ -48,8 +48,11 @@ export class QuizService {
     }
   }
 
-  getQuizById(id: string): Observable<any> {
-    const quiz = this.quizzes.find(q => q.id === id) || null;
+  getQuizById(id: string): Observable<Quiz> {
+    const quiz = this.quizzes.find(q => q.id === id);
+    if (!quiz) {
+      throw new Error(`Quiz with id ${id} not found`);
+    }
     return of(quiz);
   }
   getAllQuizzes(): Quiz[] {
