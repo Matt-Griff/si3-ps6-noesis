@@ -8,6 +8,7 @@ export interface User {
     gender: Gender;
     profilePicture: string;
     configurationProfile: ConfigurationProfile;
+    dateOfCreation?: Date;
     diseaseStage: string;
     disorders: string[];
 }
