@@ -38,7 +38,8 @@ export class QuizCreationService {
             theme: "default theme",
             description: "default description",
             withImage: false,
-            questions: []
+            questions: [],
+            image: "./assets/g.jpg",
         }
         return newQuiz;
     }

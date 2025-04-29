@@ -224,7 +224,8 @@ export const QUIZ_LIST: Quiz[] = [
     description: 'Testez vos connaissances sur les capitales du monde !',
     theme: 'Géographie',
     questions: [QUESTION_1,QUESTION_3,QUESTION_4,QUESTION_5,QUESTION_6,QUESTION_7,QUESTION_8, QUESTION_9,QUESTION_10,QUESTION_11],
-    withImage: true
+    withImage: true,
+    image: 'https://i.ebayimg.com/images/g/Nc0AAOSw1XZjBNgF/s-l1200.jpg'
   },
   {
     id: '2',
@@ -232,7 +233,8 @@ export const QUIZ_LIST: Quiz[] = [
     theme: 'football',
     description: 'Testez vos connaissances sur la coupe du monde de football !',
     questions: [QUESTION_2],
-    withImage: false
+    withImage: false,
+    image: 'https://static.guim.co.uk/sys-images/Sport/Pix/pictures/2010/12/2/1291294801429/2022-World-Cup-006.jpg'
   },
   {
     id: '3',
@@ -240,7 +242,8 @@ export const QUIZ_LIST: Quiz[] = [
     theme: 'Animaux',
     description: 'Testez vos connaissances sur les animaux !',
     questions: [QUESTION_1,QUESTION_2,QUESTION_3,QUESTION_4,QUESTION_5,QUESTION_6,QUESTION_7, QUESTION_8,QUESTION_9,QUESTION_10],
-    withImage: true
+    withImage: true,
+    image: 'https://upload.wikimedia.org/wikipedia/commons/e/ea/Animal_diversity.jpg'
   },
   {
     id: '4',
@@ -248,6 +251,16 @@ export const QUIZ_LIST: Quiz[] = [
     theme: 'Géographie',
     description: 'Testez vos connaissances sur les pays du monde !',
     questions: [QUESTION_1,QUESTION_2,QUESTION_3,QUESTION_4,QUESTION_5,QUESTION_6,QUESTION_7, QUESTION_8,QUESTION_9,QUESTION_10],
-    withImage: true
-  }
+    withImage: true,
+    image: 'https://dailygeekshow.com/wp-content/uploads/2023/02/une-carte-monde-1024x576.jpg'
+  },
+  {
+    id: '4',
+    name: 'Les villes',
+    theme: 'Géographie',
+    description: 'Testez vos connaissances sur les pays du monde !',
+    questions: [QUESTION_1,QUESTION_2,QUESTION_3,QUESTION_4,QUESTION_5,QUESTION_6,QUESTION_7, QUESTION_8,QUESTION_9,QUESTION_10],
+    withImage: true,
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_%28cropped%29.jpg/960px-View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_%28cropped%29.jpg'
+  },
 ];

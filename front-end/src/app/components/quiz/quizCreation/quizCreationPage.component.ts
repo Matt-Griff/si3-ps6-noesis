@@ -12,8 +12,7 @@ import { QuizCreationService } from "src/services/quiz-creation.service";
 })
 
 export class QuizCreationPage implements OnInit, OnDestroy{
-
-    @Input()
+    
     public quiz!: Quiz;
     public questions$$: BehaviorSubject<Question[]> = new BehaviorSubject<Question[]>([]);
     public questions: Question[] = [];

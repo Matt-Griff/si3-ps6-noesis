@@ -1,0 +1,78 @@
+<div id="user-configurator">
+    <h1 class="centered_h1">Création du nouvel accueilli</h1>
+
+    <form id="user-config-form" [formGroup]="formGroup" method="POST">
+        <div class="form-group">
+            <label for="user-name">Nom:</label>
+            <input type="text" class="form-input" placeholder="Entrez le nom de l'accueilli" required formControlName="surname">
+        </div>
+
+        <div class="form-group">
+            <label for="user-surname">Prénom:</label>
+            <input type="text" class="form-input" placeholder="Entrez le prénom de l'accueilli" required formControlName="firstName">
+        </div>
+
+        <div class="form-group">
+            <label for="user-birthdate">Date de naissance:</label>
+            <input type="date" class="form-input" required formControlName="dateOfBirth">
+        </div>
+
+        <div class="form-group">
+            <label for="gender">Genre:</label>
+            <select class="form-select" required formControlName="gender">
+                <option value="" disabled selected>Choisissez un genre</option>
+                <option value="H">Homme</option>
+                <option value="F">Femme</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="profile-picture">Photo de profil</label>
+            <input type="text" class="form-input" placeholder="Entrez le lien de la photo de profil" formControlName="profilePictureUrl">
+        </div>
+
+        <div class="profile-picture-preview">
+            <img *ngIf="formGroup.get('profilePictureUrl')?.value" [src]="formGroup.get('profilePictureUrl')?.value" alt="Aperçu de la photo de profil" class="profile-picture-preview-img">
+        </div>
+
+        <div class="form-group">
+            <label for="user-disease-stage">Stade de la maladie</label>
+            <input type="text" class="form-input" placeholder="Entrez le stade de la maladie" required formControlName="diseaseStage">
+        </div>
+
+        <div class="form-group">
+            <label for="disorders">Troubles</label>
+            <div *ngFor="let disorder of user.disorders; let i = index; trackBy: trackByIndex">
+                <input
+                    type="text"
+                    class="form-input"
+                    placeholder="Entrez le trouble"
+                    [formControlName]="'disorder_' + i"
+                    required
+                />
+                <button
+                    type="button"
+                    class="remove-button"
+                    (click)="removeDisorder(i)"
+                >
+                    Supprimer
+                </button>
+            </div>
+            <button type="button" class="add-button" (click)="addDisorder()">Ajouter un trouble</button>
+        </div>
+
+        <div class="form-group" id="user-profile-configuration-container">
+            <label for="user-profile-configuration">Configuration du profil</label>
+            <button type="button" class="navigate-button container-button" (click)="navigateToProfileConfig()">Configurer le profil</button>
+        </div>
+
+        <div id="minimal-question-warning-message" class="warning-message">
+            <p>{{warningMessage}}</p>
+        </div>
+
+        <div class="form-group" id="buttons-container">
+            <button type="button" class="save-button container-button" (click)="saveUser()">Enregistrer l'accueilli</button>
+            <button type="button" class="cancel-button container-button" (click)="cancelUserCreation()">Annuler</button>
+        </div>
+    </form>
+</div>

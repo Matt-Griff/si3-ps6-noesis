@@ -35,13 +35,17 @@
   width: 100%;
   height: 100%;
   border-radius: 5px;
-  justify-content: center;
-  align-items: center;
   display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .configTitle > .configContainerTitle {
   font-size: 35px;
+  flex: 0 1 auto;
+  max-width: 60%;
+  text-align: center;
+  margin: 0 auto;
 }
 
 #configContainer2 {
@@ -301,4 +305,16 @@ form{
 #saveButton:disabled {
   background-color: #ccc;
   cursor: not-allowed;
+}
+
+.back-button {
+  background-color: #00008b;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-size: 20px;
+  flex: 0 0 auto;
+  margin-left: 5px;
 }

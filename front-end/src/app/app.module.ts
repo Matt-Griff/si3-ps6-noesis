@@ -31,6 +31,8 @@ import { RouterModule } from '@angular/router';
 import { QuizPageEndComponent } from "./components/quiz/quiz-page-end/quiz-page-end.component";
 import { QuestionConfiguratorComponent } from './components/quiz/questionConfigurator/questionConfigurator.component';
 import { AnswerComponent } from './components/quiz/answer/answer.component';
+import { UserCreationPageComponent } from './components/user/user-creation-page/user-creation-page.component';
+import { UserCreationConfiguratorComponent } from './components/user/user-creation-configurator/user-creation-configurator.component';
 import { AngularMultiSelectModule } from 'angular2-multiselect-dropdown';
 
 
@@ -61,6 +63,8 @@ import { AngularMultiSelectModule } from 'angular2-multiselect-dropdown';
     UserProfileCardComponent,
     UserStatsHistoryComponent,
     StatsDetailsComponent,
+    UserCreationPageComponent,
+    UserCreationConfiguratorComponent
     //QuizHistoryDetailsComponent
   ],
   imports: [
