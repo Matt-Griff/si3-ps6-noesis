@@ -39,7 +39,7 @@ export class UserConfigurationProfileComponent implements OnInit {
   }
 
   clear():void{
-    localStorage.clear();
+    localStorage.removeItem('userConfiguration');
     window.location.reload();
   }
 
@@ -55,5 +55,9 @@ export class UserConfigurationProfileComponent implements OnInit {
       }
     }
     return false; 
+  }
+
+  goBack(): void {
+    window.history.back();
   }
 }

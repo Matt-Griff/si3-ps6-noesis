@@ -26,7 +26,7 @@ export class UserService {
     }
 
     setCurrentUser(userId: number): void {
-        const user = this.getUserById(userId);
+        const user = this.getUserById(userId) || this.getTemporaryUserById(userId);
         if (user) {
             this.currentUser = user;
             this.saveConfigurationToStorage();
@@ -68,6 +68,7 @@ export class UserService {
 
     private saveConfigurationToStorage(): void {
         const config = this.currentUser.configurationProfile;
+        console.log("Saving configuration to storage:", this.currentUser.id, config);
         localStorage.setItem(this.STORAGE_KEY + this.currentUser.id, JSON.stringify(config));
     }
 
@@ -125,5 +126,23 @@ export class UserService {
     getTemporaryUserById(userId: number): User | null {
         const user = this.temporaryUsers.find(user => user.id === userId);
         return user ?? null;
+    }
+
+    removeTemporaryUser(userId: number): void {
+        if(!this.isTemporaryUser(userId)) {
+            console.error(`User with ID ${userId} is not a temporary user.`);
+            return;
+        }
+        const user = this.getTemporaryUserById(userId);
+        if (user) {
+            this.temporaryUsers = this.temporaryUsers.filter(user => user.id !== userId);
+            localStorage.removeItem(this.STORAGE_KEY + userId);
+        } else {
+            console.error(`Temporary user with ID ${userId} not found.`);
+        }
+    }
+
+    isTemporaryUser(userId: number): boolean {
+        return this.temporaryUsers.some(user => user.id === userId);
     }
 }

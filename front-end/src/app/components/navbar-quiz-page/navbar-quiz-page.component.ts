@@ -52,6 +52,7 @@ export class NavbarQuizPage implements OnInit{
     goToUserCreation() {
         let user: User = this.userService.createNewUser();
         this.userService.addTemporaryUser(user);
+        this.userService.setCurrentUser(user.id);
         this.navbarRouter.navigate(['/user-creation'],
             {state : { userIndex: user.id }}
         );

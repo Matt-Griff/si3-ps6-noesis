@@ -102,3 +102,16 @@
 .form-group button:hover {
     opacity: 0.8;
 }
+
+#user-profile-configuration-container {
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#user-profile-configuration-container button {
+    background-color: #007bff;
+    height: calc(3 * 2.5rem + 2 * 0.5rem);
+}

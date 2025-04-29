@@ -1,5 +1,6 @@
-import { Component, Input, OnInit } from "@angular/core";
+import { Component, Input, OnDestroy, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup } from "@angular/forms";
+import { Router } from "@angular/router";
 import { User } from "src/models/user.model";
 import { UserService } from "src/services/user-service.service";
 
@@ -9,14 +10,14 @@ import { UserService } from "src/services/user-service.service";
     styleUrls: ['./user-creation-configurator.component.scss']
 })
 
-export class UserCreationConfiguratorComponent implements OnInit {
+export class UserCreationConfiguratorComponent implements OnInit, OnDestroy {
 
     @Input()
     public user!: User;
 
     formGroup!: FormGroup
 
-    constructor(private userService: UserService, private formBuilder: FormBuilder) {
+    constructor(private userService: UserService, private formBuilder: FormBuilder, private router: Router) {
         
     }
 
@@ -31,5 +32,16 @@ export class UserCreationConfiguratorComponent implements OnInit {
             disorders: [this.user.disorders.length === 0 ? [] : this.user.disorders],
         });
     }
+
+    ngOnDestroy(): void {
+        this.userService.removeTemporaryUser(this.user.id);
+    }
+
+    navigateToProfileConfig() {
+        const url = "/profile-configuration/" + this.user.id;
+        this.router.navigate([url]);
+    }
+
+
 
 }
