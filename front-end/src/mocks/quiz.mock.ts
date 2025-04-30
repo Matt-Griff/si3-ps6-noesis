@@ -49,7 +49,7 @@ export const QUESTION_4: Question = {
   answers: [
     { text: 'Arabie Saoudite', image: 'https://ulysse.com/news/wp-content/uploads/2024/10/Arabie-Saoudite-El-Mukaab.jpg', isCorrect: false, hidden: false , id : '1' ,nbClicked : 0},
     { text: 'Égypte', image: 'https://img-4.linternaute.com/WTvfQ_8j8ac4jshG1vBidctBwc8=/660x366/smart/305a4e87618243c49c4e2f17f3b390a7/ccmcms-linternaute/18061072.jpg', isCorrect: true, hidden: false , id : '2' ,nbClicked : 0},
-    { text: 'Inde', image: 'https://lh3.googleusercontent.com/proxy/d7ujjpFLMWBhyluB_2WD_3a81MCVIPSIJ92NgjICTkgzNOZS7KN4T7EoWdpAaGYv9m7mzvm8c7BrVXBipQ', isCorrect: false, hidden: false , id : '3' ,nbClicked : 0},
+    { text: 'Inde', image: 'https://static.nationalgeographic.fr/files/styles/image_3200/public/taj-mahal.jpg?w=1900&h=1188', isCorrect: false, hidden: false , id : '3' ,nbClicked : 0},
     { text: 'Australie', image: 'https://www.cherifaistesvalises.com/wp-content/uploads/2024/04/Australie-villes.jpg.webp', isCorrect: false, hidden: false , id : '4',nbClicked : 0 }
   ],
   message: '',
@@ -122,15 +122,15 @@ export const QUESTION_7: Question = {
 
 export const QUESTION_8: Question = {
   id: '8',
-  intitule: 'Quel est l’animal terrestre le plus rapide ?',
+  intitule: 'Quelle est la capitale située à la plus haute altitude au monde ?',
   answers: [
-    { text: 'Guepard', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/TheCheethcat.jpg/330px-TheCheethcat.jpg', isCorrect: true, hidden: false, id: '1' ,nbClicked : 0},
-    { text: 'Lion', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/011_The_lion_king_Tryggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg/330px-011_The_lion_king_Tryggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg', isCorrect: false, hidden: false, id: '2' ,nbClicked : 0},
-    { text: 'Antilope', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Haeckel_Antilopina.jpg/330px-Haeckel_Antilopina.jpg', isCorrect: false, hidden: false, id: '3' ,nbClicked : 0},
-    { text: 'Léopard', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Namibie_Etosha_Leopard_01edit.jpg/330px-Namibie_Etosha_Leopard_01edit.jpg', isCorrect: false, hidden: false, id: '4' ,nbClicked : 0},
+    { text: 'La Paz', image: 'https://a.travel-assets.com/findyours-php/viewfinder/images/res70/115000/115528-La-Paz-And-Vicinity.jpg', isCorrect: true, hidden: false, id: '1', nbClicked: 0 },
+    { text: 'Quito', image: 'https://img.static-kl.com/images/media/3A4727A7-E031-4EFD-91321B4C386A8087', isCorrect: false, hidden: false, id: '2', nbClicked: 0 },
+    { text: 'Kathmandou', image: 'https://photo.comptoir.fr/asset/guide/la-vallee-de-katmandou/676/659997-1260x630-stupa-bouddhiste-sur-la-place-de-darbar-katmandou-nepal.jpg', isCorrect: false, hidden: false, id: '3', nbClicked: 0 },
+    { text: 'Bogotá', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Centro_internacional.JPG/1200px-Centro_internacional.JPG', isCorrect: false, hidden: false, id: '4', nbClicked: 0 },
   ],
   message: '',
-  hint: 'Cet animal est célèbre pour ses sprints éclairs.',
+  hint: 'Cette capitale d’Amérique du Sud se trouve à plus de 3 600 mètres d’altitude.',
   answerChecked: false,
   showValidationButton: false,
   showNextButton: false,
@@ -220,8 +220,8 @@ export const QUESTION_2: Question = {
 export const QUIZ_LIST: Quiz[] = [
   {
     id: '1',
-    name: 'Les capitales du monde',
-    description: 'Testez vos connaissances sur les capitales du monde !',
+    name: 'La geopgraphie du monde',
+    description: 'Testez vos connaissances sur le monde !',
     theme: 'Géographie',
     questions: [QUESTION_1,QUESTION_3,QUESTION_4,QUESTION_5,QUESTION_6,QUESTION_7,QUESTION_8, QUESTION_9,QUESTION_10,QUESTION_11],
     withImage: true,
