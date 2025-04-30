@@ -222,6 +222,10 @@
               {{ fontSize }}
             </option>
           </select>
+          <div class="font-size-container">
+            <div>Aperçu :</div>
+            <div class="font-size-preview" [ngStyle]="{'font-size': getFontSize()}">ABC</div>
+          </div>
         </div>
       </div>
     </div>

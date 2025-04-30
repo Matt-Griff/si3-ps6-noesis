@@ -60,4 +60,17 @@ export class UserConfigurationProfileComponent implements OnInit {
   goBack(): void {
     window.history.back();
   }
+
+  getFontSize(){
+    switch (this.formGroup.value.fontSize) {
+      case 'Small':
+        return '1em';
+      case 'Medium':
+        return '2em';
+      case 'Large':
+        return '3em';
+      default:
+        return '1em';
+    }
+  }
 }
