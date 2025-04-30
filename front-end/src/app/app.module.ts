@@ -5,7 +5,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { QuizListComponent } from './components/quiz/quizList/quizList.component';
 import { HttpClientModule } from '@angular/common/http'; 
-import { ongletIndice } from './components/ongletIndice/ongletIndice.component';
+import { ongletIndice } from './components/quiz/ongletIndice/ongletIndice.component';
 import { quizPage } from './components/quiz/quiz-page/quiz-page.component';
 import { NavbarQuizPage } from './components/navbar-quiz-page/navbar-quiz-page.component';
 import { QuizCreationPage } from './components/quiz/quizCreation/quizCreationPage.component';
@@ -19,7 +19,7 @@ import { UserStatsProfileInfoComponent } from './components/user/user-stats-prof
 import { UserStatsChartsComponent } from './components/user/user-stats-charts/user-stats-charts.component';
 import { QuizComponent } from './components/quiz/quiz/quiz.component';
 import { UserConfigurationProfileComponent } from './components/user/user-configuration-profile/user-configuration-profile.component';
-import { ConfigurationProfilePageComponent } from './components/configuration-profile-page/configuration-profile-page.component';
+import { ConfigurationProfilePageComponent } from './components/user/configuration-profile-page/configuration-profile-page.component';
 import { UserProfileSelectionPageComponent } from './components/user/user-profile-selection-page/user-profile-selection-page.component';
 import { UserProfileCardComponent } from './components/user/user-profile-card/user-profil-card.component';
 import { InteractionReminderComponent } from './components/quiz/interaction-reminder/interaction-reminder.component';

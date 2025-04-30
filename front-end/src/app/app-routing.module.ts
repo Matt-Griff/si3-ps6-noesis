@@ -6,7 +6,7 @@ import { QuizCreationPage } from './components/quiz/quizCreation/quizCreationPag
 import { QuestionConfiguratorComponent } from './components/quiz/questionConfigurator/questionConfigurator.component';
 import { QuizPage2 } from './components/quiz/quiz-page-2/quiz-page-2.component';
 import { UserStatsPageComponent } from './components/user/user-stats-page/user-stats-page.component';
-import { ConfigurationProfilePageComponent } from './components/configuration-profile-page/configuration-profile-page.component';
+import { ConfigurationProfilePageComponent } from './components/user/configuration-profile-page/configuration-profile-page.component';
 import { UserProfileSelectionPageComponent } from './components/user/user-profile-selection-page/user-profile-selection-page.component';
 import { UserStatsHistoryComponent } from './components/user/user-stats-history/user-stats-history.component';
 import { StatsDetailsComponent } from './components/user/stats-details/stats-details.component';

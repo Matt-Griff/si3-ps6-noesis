@@ -1,5 +1,5 @@
 import { Component, inject, input, InputSignal, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { Chart, registerables } from 'chart.js';
+import { Chart, registerables, Tooltip } from 'chart.js';
 import { Quiz } from 'src/models/quiz.model';
 import { QuizAttemptStats } from 'src/models/stats/quiz-attempt-stats.model';
 import { QuizAttempt } from 'src/models/stats/quiz-attempt.model';
@@ -7,6 +7,7 @@ import { QuizService } from 'src/services/quiz-service.service';
 import { UserStatsService } from 'src/services/user-stats-service.service';
 import {AngularMultiSelectModule } from 'angular2-multiselect-dropdown'
 import { User } from 'src/models/user.model';
+import { callback } from 'chart.js/dist/helpers/helpers.core';
 
 Chart.register(...registerables); 
 @Component({
@@ -78,7 +79,7 @@ export class UserStatsChartsComponent implements OnInit {
     
     this.dropdownList = this.quizzes.map(quiz => ({
       id: quiz.id,
-      itemName: quiz.name
+      itemName: `${quiz.id} - ${quiz.name}`
     }));
   
     this.selectedItems = [...this.dropdownList];
@@ -117,10 +118,17 @@ export class UserStatsChartsComponent implements OnInit {
     return filteredData.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
   }
 
-  private getChartData(data: QuizAttempt[]): {labels: string[], values: number[] } {
+  private getChartData(data: QuizAttempt[]): {labels: string[], values: number[], tooltips: string[] } {
     return {
-      labels: data.map(quiz => `${quiz.id} (${new Date(quiz.date).toLocaleDateString()})`),
-      values: data.map(quiz => quiz.globalStats[this.selectedMetric as keyof QuizAttemptStats]) 
+      labels: data.map(quizAttempt=>{
+        const quizDate = new Date(quizAttempt.date).toLocaleDateString(); // Format de la date
+        return `${quizAttempt.quizId} - ${quizDate}`;
+      }),
+      values: data.map(quizAttempt => quizAttempt.globalStats[this.selectedMetric as keyof QuizAttemptStats]),
+      tooltips: data.map(quizAttempt => {
+        const quiz = this.quizzes.find(q =>q.id === quizAttempt.quizId.toString());
+        return quiz?quiz.name : `Quiz ${quizAttempt.quizId}`;
+      })
     };
   }
 
@@ -134,6 +142,20 @@ export class UserStatsChartsComponent implements OnInit {
     this.chart.data.labels = chartData.labels;
     this.chart.data.datasets[0].data = chartData.values;
     this.chart.data.datasets[0].label = this.selectedMetric;
+
+    this.chart.options.plugins = {
+      tooltip: {
+        callbacks:{
+          label: (context: any)=>{
+            const index = context.dataIndex;
+            const quizName = chartData.tooltips[index];
+            const value = chartData.values[index];
+            return `${quizName} : ${value}`;
+          }
+        }
+      }
+    }
+
     this.chart.options.scales.y.suggestedMax = Math.max(...chartData.values) * 1.1; 
     this.chart.update();
   }

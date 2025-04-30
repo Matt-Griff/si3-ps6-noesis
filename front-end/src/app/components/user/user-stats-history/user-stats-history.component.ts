@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { QuizResult } from 'src/models/quiz-result.model';
 import { QuizService } from 'src/services/quiz-service.service';
 import { UserService } from 'src/services/user-service.service';
@@ -9,14 +9,20 @@ import { StatsService } from 'src/services/user-stats.service';
   templateUrl: './user-stats-history.component.html',
   styleUrls: ['./user-stats-history.component.scss']
 })
-export class UserStatsHistoryComponent {
-  @Input() quizHistory: any[] = [];
+export class UserStatsHistoryComponent implements OnInit {
+  quizHistory: any[] = [];
   quizStats: any[] = [];
   constructor(
     private statsService: StatsService,
     private userService: UserService,
     private quizService: QuizService
   ) {}
+  ngOnInit(): void {
+    this.loadHistory();
+    this.statsService.statsUpdated.subscribe(() => {
+      this.loadHistory();
+    });
+  }
   loadHistory() {
     const userId = this.userService.getCurrentUserId();
     const allResults = this.statsService.getUserResults(userId);
@@ -26,9 +32,14 @@ export class UserStatsHistoryComponent {
     this.quizHistory = resultsByQuiz.map(quizGroup => {
       const quiz = this.quizService.getQuizById(quizGroup.quizId);
   
+      let quizTitle = `Quiz ${quizGroup.quizId}`;
+      this.quizService.getQuizById(quizGroup.quizId).subscribe(quiz => {
+        quizTitle = quiz.name; // Met à jour le titre du quiz
+      });
       return {
         quizId: quizGroup.quizId,
-        //quizTitle: quiz?.name || `Quiz ${quizGroup.quizId}`, 
+        //on recupere le nom via l'id avec le service quiz
+        quizTitle: quizTitle,
         date: new Date(quizGroup.timestamp),
         questions: quizGroup.questions.map((result: QuizResult) => {
           //const question = quiz?.questions.find(q => q.id === result.questionId);
@@ -37,12 +48,17 @@ export class UserStatsHistoryComponent {
             //questionText: question?.intitule || `Question ${result.questionId}`,
             responseTime: result.responseTime,
             isCorrect: result.isCorrect,
-            attempts: result.attempts
+            attempts: result.attempts,
+            hintUsed: result.hintUsed,
+
           };
         }),
         totalQuestions: quizGroup.questions.length,
-        correctAnswers: quizGroup.questions.filter((q: QuizResult) => q.isCorrect).length,
-        totalTime: quizGroup.questions.reduce((sum: number, q: QuizResult) => sum + q.responseTime, 0)
+        correctAnswers: quizGroup.questions.filter((q: QuizResult) => q.isCorrect).length ,
+        totalTime: quizGroup.questions.reduce((sum: number, q: QuizResult) => sum + q.responseTime, 0),
+        avgAttempts: quizGroup.questions.reduce((sum: number, q: QuizResult) => sum + q.attempts, 0) / quizGroup.questions.length,
+        skipRate: quizGroup.questions.filter((q: QuizResult) => !q.isCorrect).length / quizGroup.questions.length * 100,
+        hintUsed: quizGroup.questions.filter((q: QuizResult) => q.hintUsed).length / quizGroup.questions.length * 100,
       };
     });
   }
@@ -62,6 +78,7 @@ export class UserStatsHistoryComponent {
         groups[result.quizId].questions.push(result);
     });
 
+    console.log('Grouped results:', groups); // Debug
     return Object.values(groups);
   }
   formatDate(dateString: string): string {
@@ -81,12 +98,44 @@ export class UserStatsHistoryComponent {
   }
   
   calculateTotalTime(game: any): number {
+    console.log("Start time:", game.startTime); // Debug
     if (!game.startTime || !game.endTime) {
       return 0;
     }
     const start = new Date(game.startTime).getTime();
     const end = new Date(game.endTime).getTime();
     return Math.round((end - start) / 1000); // En secondes
+  }
+
+  calculateTimePerQuestion(game: any): number {
+    if (!game.totalTime || !game.totalQuestions) {
+      return 0;
+    }
+    return Math.round(game.totalTime / game.totalQuestions); 
+  }
+
+  calculateAvgAttempts(game: any): number {
+    // if (!game.totalQuestions) {
+    //   return 0;
+    // }
+    console.log("Avg attempts:", game.avgAttempts); 
+    console.log("Total questions:", game.totalQuestions);
+    return Math.round(game.avgAttempts / game.totalQuestions); 
+  }
+
+  calculateHintRate(game: any): number {
+    if (!game.hintUsed || !game.totalQuestions) {
+      return 0;
+    }
+    return Math.round((game.hintUsed / game.totalQuestions) * 100); 
+  }
+
+  calculateSkipRate(game: any): number {
+    //la question a été skip si isCorrect est faux
+    if (!game.isCorrect || !game.totalQuestions) {
+      return 0;
+    }
+    return Math.round((game.isCorrect / game.totalQuestions) * 100); // En pourcentage
   }
 
 selectedQuizId: string | null = null;

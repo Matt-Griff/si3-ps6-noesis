@@ -3,27 +3,35 @@
     <h2>Historique des parties</h2>
 
     <div class="history-list">
-      <div *ngFor="let game of quizHistory" class="game-entry">
-        <div class="quiz-info">
-          <div class="quiz-details">
-            <h3>{{ game.quizTitle }}</h3>
-            <p>Nombre de questions : {{ game.totalQuestions }}</p>
-            <p>Date : {{ formatDate(game.date) }}</p>
-          </div>
-        </div>
-
-        <div class="quiz-stats">
-          <p>Score : {{ calculateScore(game) | number:'1.0-0' }}%</p>
-          <p>Temps : {{ calculateTotalTime(game) }} secondes</p>
-          <p>Détails : 
-            <a [routerLink]="['/history/details', game.quizId]">Voir Détails</a>
-          </p>          
-        </div>
-
-        <div *ngIf="selectedQuizId === game.quizId">
-          <app-stats-details class="fade-in"></app-stats-details>
-        </div>        
-      </div>
+      <table class="quiz-table">
+        <thead>
+          <tr>
+            <th>Quiz</th>
+            <th>Date</th>
+            <th>Score</th>
+            <th>Temps par question</th>
+            <th>Tentatives moyennes</th>
+            <th>Questions passées</th>
+            <th>Indices utilisés</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let game of quizHistory" class="game-entry" (click)="showDetails(game.quizId)">
+            <td>{{ game.quizTitle }}</td>
+            <td>{{ formatDate(game.date) }}</td>
+            <td>{{ calculateScore(game) | number:'1.0-0' }}%</td>
+            <td>{{ calculateTimePerQuestion(game) }} secondes</td>
+            <td>{{ (game.avgAttempts) }}</td>
+            <td>{{ (game.skipRate) + '%'}}</td>
+            
+            <td>{{ (game.hintUsed) + '%'}}</td>
+            <td>
+              <a [routerLink]="['/history/details', game.quizId]">Voir Détails</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </app-user-stats-layout-container>
