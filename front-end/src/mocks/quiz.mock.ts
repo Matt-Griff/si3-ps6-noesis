@@ -220,10 +220,10 @@ export const QUESTION_2: Question = {
 export const QUIZ_LIST: Quiz[] = [
   {
     id: '1',
-    name: 'La geopgraphie du monde',
+    name: 'La geographie du monde',
     description: 'Testez vos connaissances sur le monde !',
     theme: 'Géographie',
-    questions: [QUESTION_1,QUESTION_3,QUESTION_4,QUESTION_5,QUESTION_6,QUESTION_7,QUESTION_8, QUESTION_9,QUESTION_10,QUESTION_11],
+    questions: [QUESTION_1,QUESTION_4,QUESTION_5,QUESTION_6,QUESTION_7,QUESTION_8, QUESTION_9,QUESTION_10,QUESTION_11],
     withImage: true,
     image: 'https://i.ebayimg.com/images/g/Nc0AAOSw1XZjBNgF/s-l1200.jpg'
   },
@@ -241,7 +241,7 @@ export const QUIZ_LIST: Quiz[] = [
     name: 'Les animaux',
     theme: 'Animaux',
     description: 'Testez vos connaissances sur les animaux !',
-    questions: [QUESTION_1,QUESTION_2,QUESTION_3,QUESTION_4,QUESTION_5,QUESTION_6,QUESTION_7, QUESTION_8,QUESTION_9,QUESTION_10],
+    questions: [QUESTION_1,QUESTION_2,QUESTION_3,QUESTION_4,QUESTION_5,QUESTION_6,QUESTION_7,QUESTION_9,QUESTION_10],
     withImage: true,
     image: 'https://upload.wikimedia.org/wikipedia/commons/e/ea/Animal_diversity.jpg'
   },
