@@ -11,4 +11,4 @@ module.exports = new BaseModel('Config' , {
      confirmationBeforeValidation: Joi.boolean().required(),
      maximumOfAnswersPerQuestion: Joi.number().integer().required(),
      userId: Joi.string().required(),
-})
+});
