@@ -84,7 +84,7 @@ export const QUIZ_ATTEMPT_MRLIA4 : QuizAttempt ={
         QuestionStats.QUESTION_STATS_3,
         QuestionStats.QUESTION_STATS_4,
         QuestionStats.QUESTION_STATS_5,
-        QuestionStats.QUESTION_STATS_TEST
+        QuestionStats.QUESTION_STATS_6
     ]
 }
 
