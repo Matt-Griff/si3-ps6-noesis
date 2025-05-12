@@ -1,11 +1,10 @@
 const Joi = require('joi');
 const BaseModel = require('../utils/base-model');
-const AnswerModel = require('./answer-model');
 
 module.exports = new BaseModel('Question', {
   id: Joi.string().required(),
+  quizId: Joi.string().required(),
   intitule: Joi.string().required(),
-  answers: Joi.array().required(),
   img: Joi.string(),
   selectedOptionId: Joi.string(),
   message: Joi.string(),
