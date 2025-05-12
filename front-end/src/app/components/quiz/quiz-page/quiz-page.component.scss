@@ -186,7 +186,7 @@ li:hover {
 
 .answers-quiz {
   display: grid;
-  height: 50vh;
+  height: 30vh;
   width: calc(100vw - 75px);
   gap: 1.2rem;
   padding: 1rem;
@@ -226,7 +226,7 @@ li:hover {
 }
 
 .answer-btn-quiz.selected {
-  border: 2px solid #007bff;
+  border: 10px solid #007bff;
 }
 
 .answer-btn-quiz.correct {
@@ -411,7 +411,7 @@ li:hover {
 
 .quiz-interaction-container {
   position: relative;
-  max-width: calc(20vw);
+  max-width: calc(50vw);
   max-height: calc(20vh);
   overflow: hidden; 
   animation: slideIn 1s forwards;

@@ -46,13 +46,13 @@ export const QUIZ_ATTEMPT_MRLIA3 : QuizAttempt ={
     quizId:1,
     date: new Date(2025, 3, 23),
     globalStats: {
-        avgTimePerQuestion: 30,
-        avgNumberOfAttempsPerQuestion: 2,
-        avgInteractionRemindersPerQuestion: 1,
+        avgTimePerQuestion: 67,
+        avgNumberOfAttempsPerQuestion: 1.75,
+        avgInteractionRemindersPerQuestion: 2.3,
         avgScore: 45,
         avgRemovedAnswers: 0.5,
-        hintRate: 0.3,
-        skipRate: 0.2
+        hintRate: 0.56,
+        skipRate: 0.34
         },       
     questionStats: [
         QuestionStats.QUESTION_STATS_1,
@@ -70,13 +70,13 @@ export const QUIZ_ATTEMPT_MRLIA4 : QuizAttempt ={
     quizId:1,
     date: new Date(2024, 4, 23),
     globalStats: {
-        avgTimePerQuestion: 30,
-        avgNumberOfAttempsPerQuestion: 2,
-        avgInteractionRemindersPerQuestion: 1,
-        avgScore: 30,
-        avgRemovedAnswers: 0.5,
-        hintRate: 0.3,
-        skipRate: 0.2
+        avgTimePerQuestion: 87,
+        avgNumberOfAttempsPerQuestion: 4,
+        avgInteractionRemindersPerQuestion: 3,
+        avgScore: 18,
+        avgRemovedAnswers: 1.5,
+        hintRate: 0.87,
+        skipRate: 0.56
         },    
     questionStats: [
         QuestionStats.QUESTION_STATS_1,
