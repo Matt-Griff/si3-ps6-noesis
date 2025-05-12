@@ -2,6 +2,7 @@ const Joi = require("joi");
 const BaseModel = require("../utils/base-model");
 
 const questionStatsSchema = Joi.object({
+    questionId: Joi.number().required(),
     time: Joi.number().required(),
     hintUsed: Joi.boolean().required(),
     interactionReminderUsage: Joi.number().required(),
