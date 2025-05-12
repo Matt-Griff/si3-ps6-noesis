@@ -1,5 +1,8 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, input, Input, InputSignal, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { QuizResult } from 'src/models/quiz-result.model';
+import { QuizAttempt } from 'src/models/stats/quiz-attempt.model';
+import { User } from 'src/models/user.model';
 import { QuizService } from 'src/services/quiz-service.service';
 import { UserService } from 'src/services/user-service.service';
 import { StatsService } from 'src/services/user-stats.service';
@@ -10,13 +13,20 @@ import { StatsService } from 'src/services/user-stats.service';
   styleUrls: ['./user-stats-history.component.scss']
 })
 export class UserStatsHistoryComponent implements OnInit {
+  public userQuizAttempts : InputSignal<QuizAttempt[]> = input.required<QuizAttempt[]>();
+  public user: InputSignal<User> = input.required<User>();
+  private quizDetailRouter: Router;
   quizHistory: any[] = [];
   quizStats: any[] = [];
   constructor(
     private statsService: StatsService,
     private userService: UserService,
-    private quizService: QuizService
-  ) {}
+    private quizService: QuizService,
+    private router:Router
+    
+  ) {
+    this.quizDetailRouter = router;
+  }
   ngOnInit(): void {
     this.loadHistory();
     this.statsService.statsUpdated.subscribe(() => {
@@ -142,6 +152,12 @@ selectedQuizId: string | null = null;
 
 showDetails(quizId: string) {
   this.selectedQuizId = quizId;
+}
+
+goToQuizDetails(quizId:number){
+
+  console.log("route : ",)
+  this.quizDetailRouter.navigate(["/statistiques/accueilli/"+this.user().id+"/quiz/"+quizId]);
 }
 
   

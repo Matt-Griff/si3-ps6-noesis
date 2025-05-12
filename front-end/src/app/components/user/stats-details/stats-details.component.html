@@ -11,14 +11,6 @@
     Aucune donnée disponible pour ce quiz.
   </div>
 
-  <div *ngFor="let roundId of roundsList" class="round-section">
-    <h4>Round {{ roundId }}</h4>
-    
-    <div class="round-stats">
-      <span>Réussite: {{ calculateRoundStats(roundsData[roundId]).accuracy }}</span>
-      <span>Temps moyen: {{ calculateRoundStats(roundsData[roundId]).averageTime }}</span>
-    </div>
-
     <table class="quiz-details-table">
       <thead>
         <tr>
@@ -31,19 +23,18 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let question of roundsData[roundId]" 
-            [class.correct]="question.isCorrect"
-            [class.incorrect]="!question.isCorrect"
+         <tr *ngFor="let question of this.quizAttemptQuestionsStats" 
+            [class.correct]="!question.skip"
+            [class.incorrect]="question.skip"
             [class.hint-used]="question.hintUsed"
             [class.hint-not-used]="!question.hintUsed">
-          <td>{{ question.questionId }}</td>
-          <td>{{ question.isCorrect ? '✓' : '✗' }}</td>
-          <td>{{ question.attempts }}</td>
-          <td>{{ question.responseTime.toFixed(2) }}</td>
-          <td>{{question.difficulty}}</td>
+          <td>{{ question.id }}</td>
+          <td>{{ !question.skip ? '✓' : '✗' }}</td>
+          <td>{{ question.numberOfFails }}</td>
+          <td>{{ question.time.toFixed(2) }}</td>
+          <td>Récupérer la difficulité</td>
           <td>{{ question.hintUsed ? '✓' : '✗' }}</td>
         </tr>
       </tbody>
     </table>
-  </div>
 </div>
