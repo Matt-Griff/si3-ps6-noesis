@@ -12,7 +12,10 @@
   </app-user-stats-charts>
 </app-user-stats-profile-info>
 
-<app-user-stats-history > </app-user-stats-history>
+<app-user-stats-history
+ [userQuizAttempts] = "this.quizAttempts"
+ [user] ="currentUser!"
+ > </app-user-stats-history>
 <button (click)="resetStats()" class="reset-btn">
   Réinitialiser les statistiques
 </button>

@@ -26,7 +26,7 @@ const routes: Routes = [
   {path: 'profile-configuration/:id', component: ConfigurationProfilePageComponent},
   {path: 'profile-selection', component: UserProfileSelectionPageComponent},
   { path: 'history', component: UserStatsHistoryComponent },
-  { path: 'history/details/:quizId', component: StatsDetailsComponent },
+  { path: 'statistiques/accueilli/:userId/quiz/:quizId', component: StatsDetailsComponent },
   { path: 'stats/:d', component: StatsDetailsComponent },
   { path: 'user-creation', component: UserCreationPageComponent},
   { path: '**', redirectTo: '/homepage', pathMatch: 'full' },
