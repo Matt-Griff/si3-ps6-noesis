@@ -5,12 +5,10 @@ export interface User {
     surname: string;
     firstName: string;
     dateOfBirth: Date;
-    gender: Gender;
+    gender: Gender | null;
     profilePicture: string;
     configurationProfile: ConfigurationProfile;
     dateOfCreation?: Date;
-    diseaseStage: string;
-    disorders: string[];
 }
 
 export enum Gender{
