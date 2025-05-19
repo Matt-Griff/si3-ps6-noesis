@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { Quiz } from 'src/models/quiz.model';
-import { QUIZ_LIST } from '../mocks/quiz.mock';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { serverUrl } from 'src/config/server.config';
@@ -54,6 +53,7 @@ export class QuizService {
   
       this.quizzes = quizList;
       this.quizzes$.next(this.quizzes);
+      console.log('Quizzes retrieved:', this.quizzes);
     });
   }
   
@@ -61,8 +61,56 @@ export class QuizService {
   addQuiz(quiz: Quiz): void {
     this.quizzes.push(quiz);
     this.quizzes$.next(this.quizzes);
+  
+    const { questions, ...quizMetadata } = quiz;
+  
+    this.http.post<Omit<Quiz, 'questions'>>(this.serverUrl, quizMetadata)
+      .subscribe((quizPushed) => {
+
+        const id = quizPushed.id;
+        
+        for (let i = 0; i < quiz.questions.length; i++) {
+          let question = quiz.questions[i];
+          const { answers, ...questionMetadata } = question;
+          const dataToSend = { ...questionMetadata, quizId: "" + id };
+          this.http.post<Omit<Question, 'answers'>>(this.serverUrl + '/' + id + '/questions', dataToSend)
+            .subscribe((questionPushed) => { 
+              const questionId = questionPushed.id;
+              for (let j = 0; j < question.answers.length; j++) {
+                let answer = question.answers[j];
+                const dataToSend = { ...answer, questionId: "" + questionId };
+                this.http.post<Answer>(this.serverUrl + '/' + id + '/questions/' + questionId + '/answers', dataToSend).subscribe(() => {
+                  console.log('Answer pushed:', answer);
+                });
+              }
+            });      
+        }
+      });
   }
 
+  getLastId(): number {
+    let maxId = 0;
+    this.quizzes.forEach(quiz => {
+      const quizId = parseInt(quiz.id);
+      if (quizId > maxId) {
+        maxId = quizId;
+      }
+    });
+    return maxId;
+  }
+
+  getLastQuestionId(quiz: Quiz): number {
+    let maxId = 0;
+    quiz.questions.forEach(question => {
+      const questionId = parseInt(question.id);
+      if (questionId > maxId) {
+        maxId = questionId;
+      }
+    });
+    return maxId;
+  }
+
+  
   deleteQuiz(quizId: string): void {
     this.quizzes = this.quizzes.filter(quiz => quiz.id !== quizId);
     this.quizzes$.next(this.quizzes);

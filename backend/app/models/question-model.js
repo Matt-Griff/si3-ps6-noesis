@@ -7,7 +7,7 @@ module.exports = new BaseModel('Question', {
   intitule: Joi.string().required(),
   img: Joi.string().optional(),
   selectedOptionId: Joi.string().optional(),
-  message: Joi.string().optional(),
+  message: Joi.string().allow("").optional(),
   answerChecked: Joi.boolean().required(),
   showValidationButton: Joi.boolean().required(),
   showNextButton: Joi.boolean().required(),

@@ -8,22 +8,16 @@ const router = new Router({ mergeParams : true });
 
 router.get("/", (req, res) => {
     try {
-        Quiz.getById(req.params.quizId)
-        const questions = Question.get();
+        const questionsAll = Question.get();
+        const questions = questionsAll.filter(question => question.quizId === req.params.quizId);
+        if(questions.length === 0) {
+            res.status(404).json({ error: "No questions found" })
+            return;
+        }
         res.status(200).json(questions)
     } catch (err) {
         console.error(err)
         res.status(500).json({ error: "Failed to get questions" })
-    }
-})
-
-router.get("/:questionId", async (req, res) => {
-    try {
-        const question = Question.getById(req.params.questionId);
-        res.status(200).json(question)
-    } catch (err) {
-        console.error(err)
-        res.status(500).json({ error: "Failed to get question" })
     }
 })
 

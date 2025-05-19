@@ -1,6 +1,5 @@
 import { Component, Input, OnInit } from "@angular/core";
 import { Question } from "src/models/question.model";
-import { QUIZ_LIST } from "src/mocks/quiz.mock";
 import { Router } from "@angular/router";
 import { Quiz } from "src/models/quiz.model";
 import { QuizCreationService } from "src/services/quiz-creation.service";

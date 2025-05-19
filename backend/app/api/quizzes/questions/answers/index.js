@@ -9,6 +9,10 @@ router.get("/", (req, res) => {
     try {
         const answersAll = Answer.get();
         const answers = answersAll.filter(answer => answer.questionId === req.params.questionId);
+        if(answers.length === 0) {
+            res.status(404).json({ error: "No answers found" })
+            return;
+        }
         res.status(200).json(answers)
     } catch (err) {
         console.error(err)
