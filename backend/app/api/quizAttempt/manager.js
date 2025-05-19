@@ -1,4 +1,4 @@
-const {Stats} = require('../../../models/')
+const {Stats} = require('../../models')
 
 const getQuizAttemptsFromUser = async(req, res) =>{
     let userId = req.params.userId;
@@ -26,7 +26,7 @@ const createUserQuizAttempt = async(req,res)=>{
 const deleteQuizAttemptsFromUser = async(req,res)=>{
     let userId = req.params.userId;
     if (typeof userId === 'string') userId = parseInt(userId, 10);
-    const quizAttempts = getQuizAttemptsFromUser(userId);
+    const quizAttempts = Stats.get().filter(quizAttempt => quizAttempt.userId === userId);
     if(!quizAttempts){
         return res.status(400).json({error: 'UserId not found'});
     }
