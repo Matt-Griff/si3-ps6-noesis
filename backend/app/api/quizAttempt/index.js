@@ -1,12 +1,13 @@
 const {Router} =require('express');
-const {getQuizAttemptsFromUser, getQuestionStatsFromAQuizAttempt, createUserQuizAttempt, deleteQuizAttemptsFromUser} = require("./manager")
+const {getQuizAttemptsFromUser, getQuestionStatsFromAQuizAttempt, createUserQuizAttempt, deleteQuizAttemptsFromUser} = require("./manager");
+const { Stats } = require('../../models');
 const router = new Router();
 
 // GET /api/quizAttempts/user/:userId
 //Récupère tous les quiz attempts d'un user donné
-router.get("/:userId", (req, res)=>{
+router.get("/user/:userId", (req, res)=>{
     try{
-        if(req.params.userId !==undefined&& rq.params.userId !== null){
+        if(req.params.userId !==undefined&& req.params.userId !== null){
             return getQuizAttemptsFromUser(req, res);
         }
     } catch (err) {
@@ -18,7 +19,7 @@ router.get("/:userId", (req, res)=>{
 //Récupère le quiz attempt donné
 router.get("/:id", (req, res)=>{
     try{
-        if(req.params.id !==undefined&& rq.params.id !== null){
+        if(req.params.id !==undefined&& req.params.id !== null){
             return getQuestionStatsFromAQuizAttempt(req, res);
         }
     } catch (err) {
@@ -26,9 +27,9 @@ router.get("/:id", (req, res)=>{
     }
 })
 
-//POST /api/quizAttempts/user/:userId
+//POST /api/quiz-attempts/
 //Ajoute un nouveau quiz attempt
-router.post("/:userId", (req,res)=>{
+router.post("/", (req,res)=>{
     try {
         if(req.body !== undefined && req.body !=null){
             return createUserQuizAttempt(req, res);
@@ -38,7 +39,7 @@ router.post("/:userId", (req,res)=>{
     }
 })
 
-//DELETE /api/quizAttempts/user/:userId
+//DELETE /api/quizAttempts/:userId
 //Suppprime tous les quiz attempts d'un user
 router.delete("/:userId", (req,res)=>{
     try {
@@ -49,3 +50,5 @@ router.delete("/:userId", (req,res)=>{
         return res.status(500).json({error : err.message});
     }
 })
+
+module.exports = router;
