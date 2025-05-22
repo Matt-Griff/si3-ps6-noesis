@@ -112,8 +112,54 @@ export class QuizService {
 
   
   deleteQuiz(quizId: string): void {
+    this.http.delete(this.serverUrl + '/' + quizId).subscribe(() => {
+      console.log('Quiz deleted:', quizId);
+    });
+
+    let questions = this.quizzes.find(quiz => quiz.id == quizId)?.questions;
+    if (questions) {
+      questions.forEach(question => {
+        this.http.delete(this.serverUrl + '/' + quizId + '/questions/' + question.id).subscribe(() => {
+          console.log('Question deleted:', question.id);
+        });
+        let answers = question.answers;
+        if (answers) {
+          answers.forEach(answer => {
+            this.http.delete(this.serverUrl + '/' + quizId + '/questions/' + question.id + '/answers/' + answer.id).subscribe(() => {
+              console.log('Answer deleted:', answer.id);
+            });
+          });
+        }
+      });
+    }
+
     this.quizzes = this.quizzes.filter(quiz => quiz.id !== quizId);
     this.quizzes$.next(this.quizzes);
+  }
+
+  updateQuiz(quiz: Quiz): void {
+    const { questions, ...quizMetadata } = quiz;
+    this.http.put<Quiz>(this.serverUrl + '/' + quiz.id, quizMetadata).subscribe(() => {
+      console.log('Quiz updated:', quiz);
+    });
+
+    const quizId = quiz.id;
+    for (let i = 0; i < quiz.questions.length; i++) {
+      let question = quiz.questions[i];
+      const { answers, ...questionMetadata } = question;
+      this.http.put<Question>(this.serverUrl + '/' + quizId + '/questions/' + question.id, questionMetadata).subscribe(() => {
+        console.log('Question updated:', question);
+      });
+
+      const questionId = question.id;
+      for (let j = 0; j < question.answers.length; j++) {
+        let answer = question.answers[j];
+        this.http.put<Answer>(this.serverUrl + '/' + quizId + '/questions/' + questionId + '/answers/' + answer.id, answer).subscribe(() => {
+          console.log('Answer updated:', answer);
+        });
+      }
+    }
+    console.log('Updating quiz:', quiz);
   }
 
   getQuizById(id: string): Observable<Quiz> {

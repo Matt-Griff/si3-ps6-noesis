@@ -1,6 +1,6 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { BehaviorSubject } from "rxjs";
+import { BehaviorSubject, filter, take } from "rxjs";
 import { Difficulty, Question, Answer } from "src/models/question.model";
 import { Quiz } from "src/models/quiz.model";
 import { QuizService } from "./quiz-service.service";
@@ -10,26 +10,32 @@ import { QuizService } from "./quiz-service.service";
 })
 
 export class QuizCreationService {
+   
 
     private quizList: Quiz[] = [];
     public quizList$$: BehaviorSubject<Quiz[]> = new BehaviorSubject<Quiz[]>([]);
     public temporaryQuizzes: Quiz[] = [];
     public temporaryQuizList$$: BehaviorSubject<Quiz[]> = new BehaviorSubject<Quiz[]>([]);
-    private quizService: QuizService;
 
-    constructor(private http: HttpClient, quizService: QuizService) {
-        this.quizList$$.next(this.quizList);
-        this.quizList$$.subscribe((quizList) => {
-            this.quizList = quizList;
-        });
+    constructor(private http: HttpClient, private quizService: QuizService) {
+        // Attendre que le service ait des quiz avant de les utiliser
         this.quizService = quizService;
-
-        this.temporaryQuizList$$.next(this.temporaryQuizzes);
+        this.quizService.quizzes$
+          .pipe(
+            filter((quizzes) => quizzes.length > 0),
+            take(1)
+          )
+          .subscribe((quizzes: Quiz[]) => {
+            this.quizList = quizzes;
+            this.quizList$$.next(quizzes);
+          });
+    
+        // Synchroniser temporaire
         this.temporaryQuizList$$.subscribe((temporaryQuizList) => {
-            this.temporaryQuizzes = temporaryQuizList;
+          this.temporaryQuizzes = temporaryQuizList;
         });
-    }
-
+      }
+      
     public createNewQuiz(): Quiz {
         const newQuiz: Quiz = {
             id: this.getNewQuizId(),
@@ -63,6 +69,14 @@ export class QuizCreationService {
 
     public deleteQuiz(quizId: string): void {
         this.quizService.deleteQuiz(quizId);
+    }
+
+    public updateQuiz(quiz: Quiz) {
+        this.quizService.updateQuiz(quiz);
+    }
+
+    public isNewQuiz(quizId: string): boolean {
+        return this.quizList.every(quiz => quiz.id != quizId);
     }
 
     public createNewQuestion(quiz: Quiz): Question {
@@ -112,7 +126,7 @@ export class QuizCreationService {
     }
 
     public getQuizById(quizId: string): Quiz | undefined {
-        return this.quizList.find(q => q.id === quizId) || this.temporaryQuizzes.find(q => q.id === quizId);
+        return this.quizList.find(q => q.id == quizId) || this.temporaryQuizzes.find(q => q.id == quizId);
     }
 
     public createNewAnswer(question: Question): Answer {

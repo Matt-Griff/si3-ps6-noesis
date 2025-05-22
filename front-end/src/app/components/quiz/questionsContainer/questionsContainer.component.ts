@@ -68,12 +68,19 @@ export class QuestionsContainerComponent implements OnInit {
             this.warningMessage = validation.message;
             return;       
         }
-        this.quizCreationService.addQuiz(this.quiz);
+
+        if(!this.quizCreationService.isNewQuiz(this.quiz.id)) {   
+            this.quizCreationService.updateQuiz(this.quiz);
+        }else{
+            this.quizCreationService.addQuiz(this.quiz);
+        }
         this.router.navigate(['/homepage']);
     }
 
     public cancelQuiz(): void {
-        this.quizCreationService.deleteQuiz(this.quiz.id);
-        this.router.navigate(['/homepage']);
+        if(this.quizCreationService.isNewQuiz(this.quiz.id)) {
+            this.quizCreationService.deleteQuiz(this.quiz.id);
+        }
+        this.router.navigate(['/homepage']);       
     }
 }

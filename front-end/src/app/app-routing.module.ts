@@ -11,6 +11,7 @@ import { UserProfileSelectionPageComponent } from './components/user/user-profil
 import { UserStatsHistoryComponent } from './components/user/user-stats-history/user-stats-history.component';
 import { StatsDetailsComponent } from './components/user/stats-details/stats-details.component';
 import { UserCreationPageComponent } from './components/user/user-creation-page/user-creation-page.component';
+import { QuizModificatorComponent } from './components/quiz/quiz-modificator/quiz-modificator.component';
 
 const routes: Routes = [
   {path: '', redirectTo: '/homepage', pathMatch: 'full' },
@@ -29,6 +30,8 @@ const routes: Routes = [
   { path: 'history/details/:quizId', component: StatsDetailsComponent },
   { path: 'stats/:d', component: StatsDetailsComponent },
   { path: 'user-creation', component: UserCreationPageComponent},
+  { path: 'quiz-modification', component: QuizModificatorComponent},
+  { path: 'quiz-configuration/:id', component: QuizCreationPage},
   { path: '**', redirectTo: '/homepage', pathMatch: 'full' },
 ];
 
