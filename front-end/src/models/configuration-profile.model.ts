@@ -8,7 +8,6 @@ export interface ConfigurationProfile {
     skipToNextQuestionAfterXFails: number;
     confirmationBeforeValidation: boolean;
     maximumOfAnswersPerQuestion: number;
-    userId: string;
 }
 
 export enum FontSize {

@@ -11,8 +11,7 @@ export const MRLIA: User = {
     profilePicture: './assets/image.png',
     configurationProfile: CONFIG_MRLIA,
     dateOfCreation: new Date(2023, 2, 15),
-    diseaseStage: 'Léger',
-    disorders: ['Trouble mémoire', 'Difficulté d\'orientation']
+    // disorders: ['Trouble mémoire', 'Difficulté d\'orientation']
 }
 export const MMEPRECILIA: User = {
     id: 2,
@@ -22,8 +21,7 @@ export const MMEPRECILIA: User = {
     gender : Gender.Female,
     profilePicture: './assets/confetti.png',
     configurationProfile: CONFIG_PRECILIA,
-    diseaseStage: 'Moyen',
-    disorders: ['Trouble mémoire', 'Difficulté d\'orientation']
+    // disorders: ['Trouble mémoire', 'Difficulté d\'orientation']
 }
 
 export const USERS: User[] = [

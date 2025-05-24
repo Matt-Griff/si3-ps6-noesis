@@ -29,9 +29,8 @@ export class UserCreationConfiguratorComponent implements OnInit, OnDestroy {
             surname: [this.user.surname === "New" ? "" : this.user.surname],
             firstName: [this.user.firstName === "User" ? "" : this.user.firstName],
             dateOfBirth: [this.user.dateOfBirth === undefined ? "" : this.user.dateOfBirth],
-            gender: [],
+            gender: [this.user.gender === undefined ? "" : this.user.gender],
             profilePictureUrl: [this.user.profilePicture === "./assets/utilisateur.png" ? "" : this.user.profilePicture],
-            diseaseStage: [this.user.diseaseStage === "" ? "" : this.user.diseaseStage],
         });
 
         this.formGroup.valueChanges.subscribe((value) => {
@@ -44,14 +43,6 @@ export class UserCreationConfiguratorComponent implements OnInit, OnDestroy {
             } else {
                 this.user.profilePicture = "./assets/utilisateur.png";
             }
-            this.user.diseaseStage = value.diseaseStage;
-
-            this.user.disorders.forEach((_, index) => {
-                const disorderKey = "disorder_" + index;
-                if (this.formGroup.contains(disorderKey)) {
-                    this.user.disorders[index] = value[disorderKey] ?? "";
-                }
-            });
         });
     }
 
@@ -70,15 +61,15 @@ export class UserCreationConfiguratorComponent implements OnInit, OnDestroy {
     }
 
 
-    addDisorder(): void {
-        this.user.disorders.push("");
-        this.formGroup.addControl("disorder_" + (this.user.disorders.length - 1), this.formBuilder.control(this.user.disorders[this.user.disorders.length - 1]));
-    }
+    // addDisorder(): void {
+    //     this.user.disorders.push("");
+    //     this.formGroup.addControl("disorder_" + (this.user.disorders.length - 1), this.formBuilder.control(this.user.disorders[this.user.disorders.length - 1]));
+    // }
     
-    removeDisorder(index: number): void {
-        this.user.disorders.splice(index, 1);
-        this.formGroup.removeControl("disorder_" + index);
-    }
+    // removeDisorder(index: number): void {
+    //     this.user.disorders.splice(index, 1);
+    //     this.formGroup.removeControl("disorder_" + index);
+    // }
 
     saveUser() {
         const validation = isUserValid(this.user);

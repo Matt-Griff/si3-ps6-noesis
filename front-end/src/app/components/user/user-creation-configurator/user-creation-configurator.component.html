@@ -21,7 +21,7 @@
             <label for="gender">Genre:</label>
             <select class="form-select" required formControlName="gender">
                 <option value="" disabled selected>Choisissez un genre</option>
-                <option value="H">Homme</option>
+                <option value="M">Homme</option>
                 <option value="F">Femme</option>
             </select>
         </div>
@@ -35,12 +35,7 @@
             <img *ngIf="formGroup.get('profilePictureUrl')?.value" [src]="formGroup.get('profilePictureUrl')?.value" alt="Aperçu de la photo de profil" class="profile-picture-preview-img">
         </div>
 
-        <div class="form-group">
-            <label for="user-disease-stage">Stade de la maladie</label>
-            <input type="text" class="form-input" placeholder="Entrez le stade de la maladie" required formControlName="diseaseStage">
-        </div>
-
-        <div class="form-group">
+        <!-- <div class="form-group">
             <label for="disorders">Troubles</label>
             <div *ngFor="let disorder of user.disorders; let i = index; trackBy: trackByIndex">
                 <input
@@ -59,7 +54,7 @@
                 </button>
             </div>
             <button type="button" class="add-button" (click)="addDisorder()">Ajouter un trouble</button>
-        </div>
+        </div> -->
 
         <div class="form-group" id="user-profile-configuration-container">
             <label for="user-profile-configuration">Configuration du profil</label>

@@ -12,8 +12,10 @@ export class UserProfileSelectionPageComponent implements OnInit {
   public userList: User[];
 
   constructor(private userService: UserService) {
-    this.userService = userService;
     this.userList = userService.getUsers();
+    this.userService.users$.subscribe(users => {
+      this.userList = users;
+    });
   }
 
   ngOnInit(): void {
