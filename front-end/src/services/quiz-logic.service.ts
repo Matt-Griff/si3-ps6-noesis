@@ -1,13 +1,12 @@
 import { Injectable } from '@angular/core';
 import { Quiz } from '../models/quiz.model';
 import { Answer, Question } from '../models/question.model';
-import { QUIZ_LIST } from '../mocks/quiz.mock';
 
 @Injectable({
   providedIn: 'root'
 })
 export class QuizLogicService {
-  private quizzes: Quiz[] = QUIZ_LIST; 
+  private quizzes: Quiz[] = []; 
 
   // Validate the answer for a specific question in a quiz
   validateAnswer(quizId: string, questionId: string, triedThreshold: number): boolean {

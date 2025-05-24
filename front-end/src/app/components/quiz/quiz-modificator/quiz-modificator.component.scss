@@ -1,0 +1,113 @@
+.quiz-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;	
+    padding-bottom: 2rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    max-height: calc(100vh - 135px); 
+}
+  
+  .quiz-list-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 1rem;
+    margin-top: 1rem;
+    width: 100%;
+  }
+  
+  .quiz-item {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  
+  @media (max-width: 1024px) {
+    .quiz-list-container {
+      grid-template-columns: repeat(2, 1fr); 
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .quiz-list-container {
+      grid-template-columns: 1fr; 
+  }
+}
+  
+
+.title{
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem; 
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.quiz-modificator{
+    display: flex;
+    gap: 0.5rem;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    width: calc(96%); 
+}
+
+.quiz-modificator button{
+    width: 100%;
+    max-width: 100%;
+    padding: 0.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.alert-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.alert-box {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.alert-actions {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.confirm-button {
+  background-color: #d9534f;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cancel-button {
+  background-color: #5bc0de;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}

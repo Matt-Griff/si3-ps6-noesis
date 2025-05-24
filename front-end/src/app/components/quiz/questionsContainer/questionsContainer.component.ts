@@ -1,6 +1,5 @@
 import { Component, Input, OnInit } from "@angular/core";
 import { Question } from "src/models/question.model";
-import { QUIZ_LIST } from "src/mocks/quiz.mock";
 import { Router } from "@angular/router";
 import { Quiz } from "src/models/quiz.model";
 import { QuizCreationService } from "src/services/quiz-creation.service";
@@ -69,12 +68,19 @@ export class QuestionsContainerComponent implements OnInit {
             this.warningMessage = validation.message;
             return;       
         }
-        this.quizCreationService.addQuiz(this.quiz);
+
+        if(!this.quizCreationService.isNewQuiz(this.quiz.id)) {   
+            this.quizCreationService.updateQuiz(this.quiz);
+        }else{
+            this.quizCreationService.addQuiz(this.quiz);
+        }
         this.router.navigate(['/homepage']);
     }
 
     public cancelQuiz(): void {
-        this.quizCreationService.deleteQuiz(this.quiz.id);
-        this.router.navigate(['/homepage']);
+        if(this.quizCreationService.isNewQuiz(this.quiz.id)) {
+            this.quizCreationService.deleteQuiz(this.quiz.id);
+        }
+        this.router.navigate(['/homepage']);       
     }
 }

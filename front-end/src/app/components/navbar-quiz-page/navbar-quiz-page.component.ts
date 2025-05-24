@@ -69,5 +69,10 @@ export class NavbarQuizPage implements OnInit{
             {state : { quizIndex: quiz.id }}
         );
     }
+
+    gotoModifyQuiz(){
+        console.log("goToModifyQuiz");
+        this.navbarRouter.navigate(['/quiz-modification']);
+    }
 }
 

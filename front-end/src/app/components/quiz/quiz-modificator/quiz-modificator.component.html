@@ -1,0 +1,32 @@
+<app-navbar-quiz-page></app-navbar-quiz-page>
+
+<div class="title">Modification des quizs</div>
+
+<div class="quiz-container">
+  <div *ngFor="let entry of quizMap | keyvalue">
+    <h2 class="quiz-title">{{ entry.key }}</h2>
+    <div class="quiz-list-container">
+      <div *ngFor="let quiz of entry.value" class="quiz-item">
+        <div>
+          <app-quiz [quiz]="quiz" [clickable]="false"></app-quiz>
+          <div class="quiz-modificator">
+            <button (click)="gotoModifyQuiz(quiz.id)" class="modify-button">Modifier</button>
+            <button (click)="activateValidation(quiz.id)" class="delete-button">Supprimer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation Dialog -->
+<div class="alert-backdrop" *ngIf="showValidation">
+  <div class="alert-box">
+    <p>Êtes-vous sûr de vouloir supprimer ce quiz ?</p>
+    <p>{{quizSelected?.id}} : {{ quizSelected?.name}}</p>
+    <div class="alert-actions">
+      <button (click)="confirmDelete()" class="confirm-button">Oui</button>
+      <button (click)="deactivateValidation()" class="cancel-button">Non</button>
+    </div>
+  </div>
+</div>

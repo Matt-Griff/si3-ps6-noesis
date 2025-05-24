@@ -21,10 +21,14 @@
             <span>Nouveau quiz</span>
         </div>
 
-        <div class="nav-element" (click)="logout()">
+        <div *ngIf="!isAdmin" class="nav-element" (click)="logout()">
             <img class="nav-icon" src="./assets/logout.png" alt="Logout">
             <span>Déconnexion</span>
         </div>
+
+        <div *ngIf="isAdmin" class="nav-element" (click)="gotoModifyQuiz()">
+            <img class="nav-icon" src="./assets/utilisateur.png" alt="Plus">
+        <span>Gestion des quizs</span>
         
     </div>
     <img *ngIf="isLoggedIn" id="gear" class="nav-icon" [src]="profilePicture" alt="profilePicture">

@@ -34,6 +34,7 @@ import { AnswerComponent } from './components/quiz/answer/answer.component';
 import { UserCreationPageComponent } from './components/user/user-creation-page/user-creation-page.component';
 import { UserCreationConfiguratorComponent } from './components/user/user-creation-configurator/user-creation-configurator.component';
 import { AngularMultiSelectModule } from 'angular2-multiselect-dropdown';
+import { QuizModificatorComponent } from './components/quiz/quiz-modificator/quiz-modificator.component';
 
 
 
@@ -64,7 +65,8 @@ import { AngularMultiSelectModule } from 'angular2-multiselect-dropdown';
     UserStatsHistoryComponent,
     StatsDetailsComponent,
     UserCreationPageComponent,
-    UserCreationConfiguratorComponent
+    UserCreationConfiguratorComponent,
+    QuizModificatorComponent,
     //QuizHistoryDetailsComponent
   ],
   imports: [

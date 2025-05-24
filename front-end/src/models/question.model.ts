@@ -24,7 +24,7 @@ export interface Question {
 }
 
 export enum Difficulty {
-    Easy = 'Facile',
-    Medium = 'Moyen',
-    Difficult = 'Difficile',
+    Easy = 'easy',
+    Medium = 'medium',
+    Difficult = 'hard',
 }
