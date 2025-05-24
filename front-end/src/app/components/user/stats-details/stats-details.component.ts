@@ -32,7 +32,7 @@ export class StatsDetailsComponent implements OnInit {
       this.userId = Number(params.get('userId')) || 0;
     });
 
-    this.quizAttemptQuestionsStats = this.userStatsService.getQuizAttemptQuestionsByUserId(this.userId,this.quizId)
+    this.quizAttemptQuestionsStats = this.userStatsService.getQuizAttemptQuestionsByUserId(this.userId)
     console.log(this.quizAttemptQuestionsStats);
   }
 

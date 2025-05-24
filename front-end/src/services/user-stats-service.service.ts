@@ -4,27 +4,30 @@ import { QuestionStats } from 'src/models/stats/question-stats.model';
 import { QuizAttempt } from 'src/models/stats/quiz-attempt.model';
 import { httpOptionsBase, serverUrl } from 'src/configs/server.config';
 import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
 export class UserStatsService {
 
-  private quizAttemptsUrl = serverUrl + '/quizAttempts';
+  private quizAttemptsUrl = serverUrl + '/quiz-attempts';
   private quizAttempts: QuizAttempt[] = [];
   private httpOptions = httpOptionsBase;
+  private _attempts$ = new BehaviorSubject<QuizAttempt[]>([]);
+  public attempts$ = this._attempts$.asObservable();
+
   constructor(private http: HttpClient) {}
 
 
 
-  getQuizAttemptsByUserId(userId: number): QuizAttempt[] {
-    let list: QuizAttempt[] = [];
-    const urlWithUser = this.quizAttemptsUrl + '/user/'+ userId;
-    this.http.get<QuizAttempt[]>(urlWithUser).subscribe(
-      res => {
-        list = res;
-      }
-    );
-    return list;
+  getQuizAttemptsByUserId(userId: number){
+  const urlWithUser = this.quizAttemptsUrl + '/user/' + userId;
+  console.log('URL:', urlWithUser);
+  return this.http.get<QuizAttempt[]>(urlWithUser);
+}
+fetchQuizAttempts(userId: number) {
+    this.http.get<QuizAttempt[]>(`/api/quizAttempts/${userId}`)
+      .subscribe(atts => this._attempts$.next(atts));
   }
   
   getQuizAttemptQuestionsByUserId(quizAttemptId: number): QuestionStats[]{

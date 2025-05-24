@@ -5,15 +5,14 @@
   [userStats]="userStats"
 >
   <app-user-stats-charts
-    id="charts"
-    [userQuizAttempts]="this.quizAttempts"
-    [user]="currentUser!"
-  >
-  </app-user-stats-charts>
+  [userQuizAttempts]="quizAttempts"
+  [user]="currentUser!"
+></app-user-stats-charts>
+
 </app-user-stats-profile-info>
 
 <app-user-stats-history
- [userQuizAttempts] = "this.quizAttempts"
+    [userQuizAttempts]="quizAttempts"
  [user] ="currentUser!"
  > </app-user-stats-history>
 <button (click)="resetStats()" class="reset-btn">

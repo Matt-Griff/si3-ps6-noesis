@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, inject, OnDestroy, signal } from '@angula
 import { NgModule } from '@angular/core';
 import { OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 import { QuizAttempt } from 'src/models/stats/quiz-attempt.model';
 import { UserService } from 'src/services/user-service.service';
 import { UserStatsService } from 'src/services/user-stats-service.service';
@@ -22,6 +22,7 @@ export class UserStatsPageComponent implements OnInit, OnDestroy{
   private router = inject(Router);//todo btn retour
   
   public quizAttempts: QuizAttempt[] = [];
+  public quizAttempts$!: Observable<QuizAttempt[]>;
   public userID= signal<number | undefined>(undefined);
   public routeSubsciption: Subscription | null = null;
   currentUser: User|null = this.userService.getUserById(this.userID()!); 
@@ -45,8 +46,14 @@ export class UserStatsPageComponent implements OnInit, OnDestroy{
     if(this.userID()){
       let user = this.userService.getUserById(this.userID()!);
       if(user){
-        this.quizAttempts = this.userStatsService.getQuizAttemptsByUserId(this.userID()!);
-      }
+        this.userStatsService.getQuizAttemptsByUserId(this.userID()!).subscribe(
+          quizAttempts => {
+            this.quizAttempts = quizAttempts;
+            this.quizAttempts$.subscribe(quizAttempts => {
+              this.quizAttempts = quizAttempts;
+            });
+
+      });      }
     }
     console.log(this.userID());
     this.loadUserData();
@@ -66,7 +73,6 @@ export class UserStatsPageComponent implements OnInit, OnDestroy{
       const userId = this.userService.getCurrentUserId();
       this.userStats = this.statsService.getUserStats(this.userID()!);
       this.cdRef.detectChanges(); 
-      console.log('Stats affichées:', this.userStats); // Debug
     }
   
     loadUserData() {
