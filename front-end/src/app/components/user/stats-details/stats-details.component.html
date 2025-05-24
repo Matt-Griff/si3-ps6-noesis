@@ -28,7 +28,7 @@
             [class.incorrect]="question.skip"
             [class.hint-used]="question.hintUsed"
             [class.hint-not-used]="!question.hintUsed">
-          <td>{{ question.id }}</td>
+          <td>{{ question.questionId }}</td>
           <td>{{ !question.skip ? '✓' : '✗' }}</td>
           <td>{{ question.numberOfFails }}</td>
           <td>{{ question.time.toFixed(2) }}</td>

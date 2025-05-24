@@ -127,7 +127,7 @@ export class UserStatsChartsComponent implements OnInit, OnChanges {
     return {
       labels: data.map(quizAttempt=>{
         const quizDate = new Date(quizAttempt.date).toLocaleDateString();
-        return `${quizAttempt.quizId} - ${quizDate}`;
+        return `${quizDate}`;
       }),
       values: data.map(quizAttempt => quizAttempt.globalStats[this.selectedMetric as keyof QuizAttemptStats]),
       tooltips: data.map(quizAttempt => {
@@ -138,6 +138,7 @@ export class UserStatsChartsComponent implements OnInit, OnChanges {
   }
 
   public updateChart(){
+    if (!this.chart) return;
     const filteredByMonths = this.filterByMonths(this.userQuizAttempts ?? [], this.selectedMonths);
     const filteredData = this.filterBySelectedQuizzes(filteredByMonths);
     const chartData=this.getChartData(filteredData);

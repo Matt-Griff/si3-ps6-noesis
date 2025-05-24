@@ -4,7 +4,7 @@ import { QuestionStats } from 'src/models/stats/question-stats.model';
 import { QuizAttempt } from 'src/models/stats/quiz-attempt.model';
 import { httpOptionsBase, serverUrl } from 'src/config/server.config';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
@@ -30,15 +30,11 @@ fetchQuizAttempts(userId: number) {
       .subscribe(atts => this._attempts$.next(atts));
   }
   
-  getQuizAttemptQuestionsByUserId(quizAttemptId: number): QuestionStats[]{
+  getQuizQuestionsByQuizAttemptId(quizAttemptId: number): Observable<QuestionStats[]> {
     let list: QuestionStats[]= [];
     const urlWithId = this.quizAttemptsUrl +'/'+quizAttemptId
-    this.http.get<QuestionStats[]>(urlWithId).subscribe(
-      res=> {
-        list = res;
-      }
-    );
-    return list;
+    console.log('URL:', urlWithId);
+    return this.http.get<QuestionStats[]>(urlWithId);
   }
 
   addQuizAttempt(quizAttempt: QuizAttempt): void {

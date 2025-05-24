@@ -13,6 +13,7 @@ import { StatsService } from 'src/services/user-stats.service';
 export class StatsDetailsComponent implements OnInit {
   public quizId!: number;
   public userId!: number;
+  public quizAttemptId!: number;
   roundsData: any = {};
   roundsList: number[] = [];
   isLoading = true;
@@ -26,36 +27,18 @@ export class StatsDetailsComponent implements OnInit {
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
       this.quizId = Number(params.get('quizId')) || 0;
-      if (this.quizId) {
-        this.loadQuizDetailsByRound();
-      }
+      this.quizAttemptId = Number(params.get('quizAttemptId')) || 0;
       this.userId = Number(params.get('userId')) || 0;
     });
+    console.log("Quiz ID:", this.quizId);
+    console.log("User ID:", this.userId);
 
-    this.quizAttemptQuestionsStats = this.userStatsService.getQuizAttemptQuestionsByUserId(this.userId)
+    this.userStatsService.getQuizQuestionsByQuizAttemptId(this.quizAttemptId).subscribe(questionStats =>
+      this.quizAttemptQuestionsStats = questionStats
+    );
     console.log(this.quizAttemptQuestionsStats);
   }
 
-  loadQuizDetailsByRound(): void {
-    const userId = this.statsService.getCurrentUserId();
-    
-    // this.statsService.getQuizDetailsByRound(userId, this.quizId)
-    //   .subscribe({
-    //     next: (groupedData) => {
-    //       console.log('Grouped data:', groupedData); 
-    //       this.roundsData = groupedData;
-    //       this.roundsList = Object.keys(groupedData).map(Number).sort((a, b) => b - a);
-    //       console.log('Rounds list:', this.roundsList); 
-    //       this.isLoading = false;
-    //       console.log('Grouped data:', groupedData);
-
-    //     },
-    //     error: (err) => {
-    //       console.error('Error loading quiz details:', err);
-    //       this.isLoading = false;
-    //     }
-    //   });
-  }
   
 
   calculateRoundStats(roundResults: any[]): any {

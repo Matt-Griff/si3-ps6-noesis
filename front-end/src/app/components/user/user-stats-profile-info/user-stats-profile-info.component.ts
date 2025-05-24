@@ -32,9 +32,11 @@ export class UserStatsProfileInfoComponent {
     }
   }
 
-  get displayBirthDate(): string {
-    return this.user?.dateOfBirth?.toLocaleDateString('fr-FR') || 'Non spécifiée';
-  }
+get displayBirthDate(): string {
+  if (!this.user?.dateOfBirth) return 'Non spécifiée';
+  const date = new Date(this.user.dateOfBirth);
+  return isNaN(date.getTime()) ? 'Non spécifiée' : date.toLocaleDateString('fr-FR');
+}
 
   private transformStats(stats: UserStats): UserStatsDisplay {
     return {

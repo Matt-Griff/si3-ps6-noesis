@@ -27,7 +27,7 @@
             
             <td>{{ quizAttempt.globalStats.hintRate}}</td>
             <td>
-              <button (click)="goToQuizDetails(quizAttempt.id)" class="details-btn">Détails</button>
+              <button (click)="goToQuizDetails(quizAttempt.quizId, quizAttempt.id)" class="details-btn">Détails</button>
             </td>
           </tr>
         </tbody>

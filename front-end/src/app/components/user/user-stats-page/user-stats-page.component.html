@@ -4,16 +4,19 @@
   [user]="currentUser!"
   [userStats]="userStats"
 >
-<ng-container *ngIf="quizAttempts$ | async as quizAttempts">
-  <app-user-stats-charts
-    [userQuizAttempts]="quizAttempts"
-    [user]="currentUser!"
-  ></app-user-stats-charts>
-</ng-container>
-
+  <ng-container *ngIf="quizAttempts$ | async as quizAttempts">
+    <app-user-stats-charts
+      id="charts"
+      [userQuizAttempts]="quizAttempts"
+      [user]="currentUser!"
+    ></app-user-stats-charts>
+  </ng-container>
 </app-user-stats-profile-info>
 
-<!-- <app-user-stats-history
+<ng-container *ngIf="quizAttempts$ | async as quizAttempts">
+  <app-user-stats-history
     [userQuizAttempts]="quizAttempts"
- [user] ="currentUser!"
- > </app-user-stats-history> -->
+    [user]="currentUser!"
+  >
+  </app-user-stats-history>
+</ng-container>
