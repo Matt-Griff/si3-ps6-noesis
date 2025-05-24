@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { QUIZ_ATTEMPTS } from 'src/mocks/quiz-attempt.mock';
 import { QuestionStats } from 'src/models/stats/question-stats.model';
 import { QuizAttempt } from 'src/models/stats/quiz-attempt.model';
-import { httpOptionsBase, serverUrl } from 'src/configs/server.config';
+import { httpOptionsBase, serverUrl } from 'src/config/server.config';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject } from 'rxjs';
 @Injectable({

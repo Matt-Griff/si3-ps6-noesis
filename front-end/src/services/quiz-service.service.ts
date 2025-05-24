@@ -2,8 +2,8 @@ import { Injectable } from '@angular/core';
 import { Quiz } from 'src/models/quiz.model';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, of } from 'rxjs';
-import { serverUrl } from 'src/config/server.config';
 import { Answer, Question } from 'src/models/question.model';
+import { serverUrl } from 'src/config/server.config';
 
 
 @Injectable({

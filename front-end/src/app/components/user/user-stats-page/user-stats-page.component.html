@@ -4,17 +4,16 @@
   [user]="currentUser!"
   [userStats]="userStats"
 >
+<ng-container *ngIf="quizAttempts$ | async as quizAttempts">
   <app-user-stats-charts
-  [userQuizAttempts]="quizAttempts"
-  [user]="currentUser!"
-></app-user-stats-charts>
+    [userQuizAttempts]="quizAttempts"
+    [user]="currentUser!"
+  ></app-user-stats-charts>
+</ng-container>
 
 </app-user-stats-profile-info>
 
-<app-user-stats-history
+<!-- <app-user-stats-history
     [userQuizAttempts]="quizAttempts"
  [user] ="currentUser!"
- > </app-user-stats-history>
-<button (click)="resetStats()" class="reset-btn">
-  Réinitialiser les statistiques
-</button>
+ > </app-user-stats-history> -->
