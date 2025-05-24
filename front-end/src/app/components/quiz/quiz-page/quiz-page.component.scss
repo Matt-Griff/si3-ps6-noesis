@@ -19,6 +19,12 @@ app-navbar-quiz-page {
   margin-right: auto;
 }
 
+.hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .hint {
   margin-left: 20px;
   display: flex;
@@ -113,12 +119,12 @@ li:hover {
 }
 
 .next-button {
-  margin-left: auto;
+  display: flex;
+  justify-content: center;
 }
 
 .next-btn {
   display: flex;
-  margin-right: 3rem;
   position: relative;
   right: 0;
   color: white;
@@ -138,33 +144,6 @@ li:hover {
 
 .next-btn:hover {
   background-color: #45a049;
-}
-
-.validation-buttons {
-  display: flex;
-  gap: 1rem;
-  margin: 5px 0;
-  justify-content: center;
-  margin-bottom: 5px !important;
-
-  button {
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
-    font-weight: bold;
-    cursor: pointer;
-  }
-
-  .validate-btn {
-    background-color: #4285f4;
-    color: white;
-    border: none;
-  }
-
-  .cancel-btn {
-    background-color: transparent;
-    color: #4285f4;
-    border: 2px solid #4285f4;
-  }
 }
 
 .message {
@@ -189,7 +168,7 @@ li:hover {
   display: grid;
   position: absolute;
   bottom: 0;
-  height: 50vh;
+  height: 40vh;
   width: calc(100vw - 75px);
   gap: 1.2rem;
   padding: 1rem;
@@ -294,12 +273,16 @@ li:hover {
     margin: 0;
   }
 }
+
 .validation-buttons {
   margin-top: 1vh;
   display: flex;
   gap: 20px;
   justify-content: center;
   margin: 20px 0;
+  position: absolute;
+  width: calc(100% - 20px);
+  bottom: 47vh;
 
   button {
     padding: 12px 24px;
@@ -313,7 +296,7 @@ li:hover {
   .validate-btn {
     background-color: #28a745;
     color: white;
-    border: 2px solid #28a745;
+    border: 20px solid #28a745;
 
     &:hover {
       background-color: #218838;
@@ -332,20 +315,24 @@ li:hover {
   }
 }
 
+
 .feedback-message.wrong {
   display: block !important;
   opacity: 1 !important;
 }
 
 .feedback-message {
-  padding: 1rem;
   border-radius: 8px;
   font-weight: bold;
-  font-size: 1.5rem;
   text-align: center;
   margin-top: 0 !important;
   padding-top: 0.5rem !important;
   padding-bottom: 1rem !important;
+  position: absolute;
+  bottom: 42vh;
+  display: flex;
+  width: calc(100% - 20px);
+  justify-content: center;
 
   &.correct {
     background-color: #d4edda;
