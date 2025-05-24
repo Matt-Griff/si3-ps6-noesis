@@ -4,10 +4,7 @@ import { Quiz } from 'src/models/quiz.model';
 import { QuizAttemptStats } from 'src/models/stats/quiz-attempt-stats.model';
 import { QuizAttempt } from 'src/models/stats/quiz-attempt.model';
 import { QuizService } from 'src/services/quiz-service.service';
-import { UserStatsService } from 'src/services/user-stats-service.service';
-import {AngularMultiSelectModule } from 'angular2-multiselect-dropdown'
 import { User } from 'src/models/user.model';
-import { callback } from 'chart.js/dist/helpers/helpers.core';
 
 Chart.register(...registerables); 
 @Component({
@@ -76,7 +73,6 @@ export class UserStatsChartsComponent implements OnInit {
     //On reucupère uniquement les quiz qui ont été tentés par l'utilisateur
     this.quizzes = this.quizzes.filter(quiz => this.userQuizAttempts().some(attempt => attempt.quizId.toString() === quiz.id));
 
-    
     this.dropdownList = this.quizzes.map(quiz => ({
       id: quiz.id,
       itemName: `${quiz.id} - ${quiz.name}`
@@ -93,8 +89,6 @@ export class UserStatsChartsComponent implements OnInit {
       allowSearchFilter: true
     };
     this.updateChart();
-
-        
   }
 
   private filterByMonths(data: QuizAttempt[], period: string): QuizAttempt[]{
@@ -111,8 +105,6 @@ export class UserStatsChartsComponent implements OnInit {
       const days = parseInt(period, 10);
       dateLimit.setDate(now.getDate()-days);
     }
-        
-
     
     const filteredData= data.filter(quizAttempt => new Date(quizAttempt.date)>=dateLimit);
     return filteredData.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());

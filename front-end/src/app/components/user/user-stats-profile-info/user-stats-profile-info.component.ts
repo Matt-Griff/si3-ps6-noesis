@@ -71,15 +71,13 @@ export class UserStatsProfileInfoComponent {
       gender: Gender.Male,
       dateOfBirth: new Date(),
       profilePicture: './assets/default-profile.png',
-      diseaseStage: '',
-      disorders: [],
+      // disorders: [],
       configurationProfile: this.getDefaultConfig()
     };
   }
 
   private getDefaultConfig(): ConfigurationProfile {
     return {
-      userId: '',
       fontSize: FontSize.Medium,
       imageSize: ImageSize.Medium,
       hintAfterXSeconds: 10,

@@ -7,7 +7,7 @@ export interface QuizAttempt {
     quizId: number;
     date: Date;
     globalStats: QuizAttemptStats;
-    questionStats: { [questionId: number] : QuestionStats}//utile pr l'affichage détaillé pour chaque question
+    questionStats : QuestionStats[];//utile pr l'affichage détaillé pour chaque question
 
 
 

@@ -67,25 +67,18 @@ const isUserValid = (user: User) => {
 
     // The profile pic will be set to default if not provided so no need to check it
 
-    if(!user.diseaseStage) {
-        return {
-            isPassed: false,
-            message: "Le stade de la maladie de l'accueilli n'est pas défini"
-        }
-    }
-
-    // The user can have no disorders so no need to check it
-    // But if it has, they should not be empty
-    if(user.disorders.length > 0) {
-        for(const disorder of user.disorders) {
-            if(!disorder) {
-                return {
-                    isPassed: false,
-                    message: "Le trouble n° " + (user.disorders.indexOf(disorder) + 1) + " est incomplet"
-                }
-            }
-        }
-    }
+    // // The user can have no disorders so no need to check it
+    // // But if it has, they should not be empty
+    // if(user.disorders.length > 0) {
+    //     for(const disorder of user.disorders) {
+    //         if(!disorder) {
+    //             return {
+    //                 isPassed: false,
+    //                 message: "Le trouble n° " + (user.disorders.indexOf(disorder) + 1) + " est incomplet"
+    //             }
+    //         }
+    //     }
+    // }
 
     
     return {

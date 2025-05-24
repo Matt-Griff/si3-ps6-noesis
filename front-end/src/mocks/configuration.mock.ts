@@ -2,7 +2,6 @@ import { ConfigurationProfile } from "src/models/configuration-profile.model";
 import { FontSize, ImageSize } from "src/models/configuration-profile.model";
 
 export const CONFIG_MRLIA: ConfigurationProfile = {
-    userId: "MRLIA",
     fontSize: FontSize.Large,
     imageSize: ImageSize.Large,
     // themes: ['Géographie', 'Football'],
@@ -15,7 +14,6 @@ export const CONFIG_MRLIA: ConfigurationProfile = {
 }
 
 export const CONFIG_PRECILIA: ConfigurationProfile = {
-    userId: "MMEPRECILIA",
     fontSize: FontSize.Large,
     imageSize: ImageSize.Large,
     hintAfterXSeconds: 10,

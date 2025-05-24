@@ -1,4 +1,7 @@
+import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
+import { BehaviorSubject } from "rxjs";
+import { serverUrl } from "src/config/server.config";
 import { MRLIA, USERS } from "src/mocks/user.mock";
 import { ConfigurationProfile, FontSize, ImageSize } from "src/models/configuration-profile.model";
 import { Gender, User } from "src/models/user.model";
@@ -8,13 +11,24 @@ import { Gender, User } from "src/models/user.model";
 })
 export class UserService {
     private readonly STORAGE_KEY = 'userConfiguration';
-    private users: User[] = USERS;
+    private users: User[] = [];
+    public users$: BehaviorSubject<User[]> = new BehaviorSubject<User[]>([]);
     private temporaryUsers: User[] = [];
     defaultUser: User = MRLIA;
     currentUser: User = this.defaultUser;
 
-    constructor() {
+    constructor(private http: HttpClient) {
+        this.retrieveUsers();
         this.loadConfigurationFromStorage();
+    }
+
+    private retrieveUsers(): void {
+        this.http.get<User[]>(serverUrl + "/users").subscribe(
+            response => {
+                this.users = response;
+                this.users$.next(this.users);
+            }
+        )
     }
 
     getUsers(): User[] {
@@ -95,11 +109,9 @@ export class UserService {
             surname: "New",
             firstName: "User",
             dateOfBirth: new Date(),
-            gender: Gender.Male,
+            gender: null,
             profilePicture: "./assets/utilisateur.png",
             configurationProfile: this.createDefaultConfigurationProfile(newUserId),
-            diseaseStage: "",
-            disorders: []
         };
         return newUser;
     }
@@ -110,8 +122,22 @@ export class UserService {
             console.error(`Temporary user with ID ${user.id} not found.`);
             return;
         }
-        this.users.push(user);
         // No need to remove the temporary user from the list, as it will be removed when with the ngOnDestroy method in the component
+
+        // Update api
+        this.saveUserToApi(user).subscribe(
+            response => {
+                this.retrieveUsers();
+            }
+        )
+    }
+
+    private saveUserToApi(user: User) {
+        const url = serverUrl + "/users";
+        const headers = { 'Content-Type': 'application/json' };
+        const body = JSON.stringify(user);
+        console.log("Saving user to API:", body);
+        return this.http.post(url, body, { headers });
     }
         
 
@@ -125,7 +151,6 @@ export class UserService {
             skipToNextQuestionAfterXFails: 3,
             confirmationBeforeValidation: true,
             maximumOfAnswersPerQuestion: 4,
-            userId: userId.toString()
         };
         return defaultConfig;
     }

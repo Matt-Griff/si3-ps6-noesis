@@ -17,17 +17,17 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let game of quizHistory" class="game-entry" (click)="showDetails(game.quizId)">
-            <td>{{ game.quizTitle }}</td>
-            <td>{{ formatDate(game.date) }}</td>
-            <td>{{ calculateScore(game) | number:'1.0-0' }}%</td>
-            <td>{{ calculateTimePerQuestion(game) }} secondes</td>
-            <td>{{ (game.avgAttempts) }}</td>
-            <td>{{ (game.skipRate) + '%'}}</td>
+          <tr *ngFor="let quizAttempt of this.userQuizAttempts()" class="game-entry" >
+            <td>{{ quizAttempt.quizId }}</td>
+            <td>{{ quizAttempt.date }}</td>
+            <td>{{ quizAttempt.globalStats.avgScore| number:'1.0-0' }}%</td>
+            <td>{{ quizAttempt.globalStats.avgTimePerQuestion }} secondes</td>
+            <td>{{ quizAttempt.globalStats.avgNumberOfAttempsPerQuestion }}</td>
+            <td>{{ quizAttempt.globalStats.skipRate + '%'}}</td>
             
-            <td>{{ (game.hintUsed) + '%'}}</td>
+            <td>{{ quizAttempt.globalStats.hintRate}}</td>
             <td>
-              <a [routerLink]="['/history/details', game.quizId]">Voir Détails</a>
+              <button (click)="goToQuizDetails(quizAttempt.id)" class="details-btn">Détails</button>
             </td>
           </tr>
         </tbody>
