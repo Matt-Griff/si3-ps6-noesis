@@ -5,9 +5,9 @@
             <div class="top-container">
         
             <!-- Difficulty -->
-             <div class="difficulty-container" [ngStyle]="{
+             <!-- <div class="difficulty-container" [ngStyle]="{
                 'background-color' : getColorDifficulty(quiz.questions[questionNumberInt()].difficulty),
-             }">{{  quiz.questions[questionNumberInt()].difficulty }}</div>
+             }">{{  quiz.questions[questionNumberInt()].difficulty }}</div> -->
 
             <!-- Utilisation de question.intitule au lieu de question.label -->
             <div class="question-quiz">{{ quiz.questions[questionNumberInt()].intitule }}</div>
@@ -18,19 +18,18 @@
             <img *ngIf="quiz.questions[questionNumberInt()].img" [src]="quiz.questions[questionNumberInt()].img" alt="Image de la question" class="question-image">
             
             <div class="quiz-header">
-                <div class="hint" *ngIf="hintDisplay">
-                    <app-onglet-indice [question]="quiz.questions[questionNumberInt()]"></app-onglet-indice>
+                <div class="hint" [ngClass]="{ 'hidden': !hintDisplay }">
+                  <app-onglet-indice [question]="quiz.questions[questionNumberInt()]"></app-onglet-indice>
                 </div>
-                <div class="next-button" *ngIf="quiz.questions[questionNumberInt()].showNextButton">
-                    <button class="next-btn" (click)="nextQuestion()">Suivant</button>
+                <div class="quiz-interaction-container" [ngClass]="{ 'hidden': quiz.questions[questionNumberInt()].showNextButton || !displayInteractionReminder }">
+                  <app-interaction-reminder></app-interaction-reminder>
                 </div>
+              </div>              
 
-                <div class="quiz-interaction-container" *ngIf="!quiz.questions[questionNumberInt()].showNextButton && displayInteractionReminder">
-                    <app-interaction-reminder></app-interaction-reminder>
-                </div>
+            <div class="next-button" [ngClass]="{ 'hidden': !quiz.questions[questionNumberInt()].showNextButton }">
+                <button class="next-btn" (click)="nextQuestion()">Suivant</button>
             </div>
-
-            
+              
             <div *ngIf="quiz.questions[questionNumberInt()].showValidationButton && config.confirmationBeforeValidation" class="validation-buttons">
                 <button class="validate-btn" (click)="validateQuestion()">
                     Valider mon choix
@@ -40,16 +39,20 @@
                 </button>
             </div>
 
-            <div *ngIf="quiz.questions[questionNumberInt()].message && !displayAnswer" class="feedback-message" 
-                [class.correct]="quiz.questions[questionNumberInt()].answerChecked && quizLogic.isSelectedOptionCorrect(quiz.id, quiz.questions[questionNumberInt()].id)"
-                [class.wrong]="quiz.questions[questionNumberInt()].answerChecked && !quizLogic.isSelectedOptionCorrect(quiz.id, quiz.questions[questionNumberInt()].id)">
-                {{ quiz.questions[questionNumberInt()].message }}
-            </div>
-
             <div *ngIf="displayAnswer" class="feedback-answer">
                 La reponse était {{ quizLogic.getCorrectAnswers(quiz, quiz.questions[questionNumberInt()].id)}}
             </div>
             
+            <div *ngIf="quiz.questions[questionNumberInt()].message && !displayAnswer" class="feedback-message" 
+                [class.correct]="quiz.questions[questionNumberInt()].answerChecked && quizLogic.isSelectedOptionCorrect(quiz.id, quiz.questions[questionNumberInt()].id)"
+                [class.wrong]="quiz.questions[questionNumberInt()].answerChecked && !quizLogic.isSelectedOptionCorrect(quiz.id, quiz.questions[questionNumberInt()].id)"
+                [ngStyle]="{
+                    'font-size': getFontSize(),
+                }"  
+                >
+                {{ quiz.questions[questionNumberInt()].message }}
+            </div>
+
             <div class="answers-quiz"
                 [ngStyle]="{
                     'grid-template-columns': getGridTemplateColumns()
