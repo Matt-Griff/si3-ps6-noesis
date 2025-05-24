@@ -217,7 +217,7 @@ export const QUESTION_2: Question = {
 };
 
 
-export const QUIZ_LIST: Quiz[] = [
+const QUIZ_LIST: Quiz[] = [
   {
     id: '1',
     name: 'La geographie du monde',

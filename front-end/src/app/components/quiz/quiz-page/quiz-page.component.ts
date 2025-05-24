@@ -47,7 +47,7 @@ export class quizPage {
     const quizId = this.route.snapshot.paramMap.get('id');
 
     this.quizService.quizzes$.subscribe((quizzes: Quiz[]) => {
-      this.quiz = quizzes.find((q) => q.id === quizId)!;
+      this.quiz = quizzes.find((q) => q.id == quizId)!;
 
       if (this.quiz) {
         this.startQuestionTimer();
@@ -173,7 +173,7 @@ export class quizPage {
   }
 
   selectAnswer(answerId : string){
-      this.quizLogic.selectOption(this.quiz.id, this.quiz.questions[this.questionNumberInt()].id, answerId)
+    this.quizLogic.selectOption(this.quiz.id, this.quiz.questions[this.questionNumberInt()].id, answerId)
   }
 
   confirmAnswer(answerId: string){
