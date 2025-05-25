@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Quiz } from 'src/models/quiz.model';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, Observable, of } from 'rxjs';
-import { Answer, Question } from 'src/models/question.model';
+import { BehaviorSubject, Observable, forkJoin, map, of, switchMap } from 'rxjs';
 import { serverUrl } from 'src/config/server.config';
+import { Answer, Question } from 'src/models/question.model';
 
 
 @Injectable({
@@ -32,30 +32,41 @@ export class QuizService {
     this.retrieveQuizzes();
   }
 
-  retrieveQuizzes(): void {
-    this.http.get<Quiz[]>(this.serverUrl).subscribe((quizList) => {
-      for (let i = 0; i < quizList.length; i++) {
-        let id = quizList[i].id;
   
-        this.http.get<Question[]>(this.serverUrl + '/' + id + '/questions').subscribe((questions) => {
-          quizList[i].questions = questions;
-  
-          for (let j = 0; j < questions.length; j++) {
-            let questionId = questions[j].id;
-  
-            this.http.get<Answer[]>(this.serverUrl + '/' + id + '/questions/' + questionId + '/answers').subscribe((answers) => {
-              quizList[i].questions![j].answers = answers;
-  
-            });
-          }
-        });
-      }
-  
-      this.quizzes = quizList;
+retrieveQuizzes(): void {
+  this.http.get<Quiz[]>(this.serverUrl).subscribe((quizList) => {
+    const quizRequests = quizList.map((quiz) =>
+      this.http.get<Question[]>(`${this.serverUrl}/${quiz.id}/questions`).pipe(
+        // Pour chaque question récupérée, on charge ses réponses
+        switchMap((questions) => {
+          const answerRequests = questions.map((question) =>
+            this.http.get<Answer[]>(
+              `${this.serverUrl}/${quiz.id}/questions/${question.id}/answers`
+            ).pipe(
+              map((answers) => {
+                question.answers = answers;
+                return question;
+              })
+            )
+          );
+          return forkJoin(answerRequests).pipe(
+            map((questionsWithAnswers) => {
+              quiz.questions = questionsWithAnswers;
+              return quiz;
+            })
+          );
+        })
+      )
+    );
+
+    // Une fois que tous les quizzes sont complètement remplis
+    forkJoin(quizRequests).subscribe((quizzesWithQuestions) => {
+      this.quizzes = quizzesWithQuestions;
       this.quizzes$.next(this.quizzes);
-      console.log('Quizzes retrieved:', this.quizzes);
+      console.log('✅ Quizzes fully loaded with questions and answers:', this.quizzes);
     });
-  }
+  });
+}
   
   
   addQuiz(quiz: Quiz): void {
@@ -137,38 +148,50 @@ export class QuizService {
     this.quizzes$.next(this.quizzes);
   }
 
-  updateQuiz(quiz: Quiz): void {
-    const { questions, ...quizMetadata } = quiz;
-    this.http.put<Quiz>(this.serverUrl + '/' + quiz.id, quizMetadata).subscribe(() => {
-      console.log('Quiz updated:', quiz);
-    });
 
-    const quizId = quiz.id;
-    for (let i = 0; i < quiz.questions.length; i++) {
-      let question = quiz.questions[i];
-      const { answers, ...questionMetadata } = question;
-      this.http.put<Question>(this.serverUrl + '/' + quizId + '/questions/' + question.id, questionMetadata).subscribe(() => {
-        console.log('Question updated:', question);
-      });
+updateQuiz(quiz: Quiz): Observable<any> {
+  const { questions, ...quizMetadata } = quiz;
+  const quizId = quiz.id;
 
-      const questionId = question.id;
-      for (let j = 0; j < question.answers.length; j++) {
-        let answer = question.answers[j];
-        this.http.put<Answer>(this.serverUrl + '/' + quizId + '/questions/' + questionId + '/answers/' + answer.id, answer).subscribe(() => {
-          console.log('Answer updated:', answer);
-        });
-      }
+  // PUT request for quiz metadata
+  const updateQuiz$ = this.http.put<Quiz>(`${this.serverUrl}/${quizId}`, quizMetadata);
+
+  // Create an array of observables for updating questions and answers
+  const questionAndAnswerUpdates: Observable<any>[] = [];
+
+  for (const question of quiz.questions) {
+    const { answers, ...questionMetadata } = question;
+
+    // PUT request for the question
+    questionMetadata.selectedOptionId = String(questionMetadata.selectedOptionId);
+    
+    const updateQuestion$ = this.http.put<Question>(
+      `${this.serverUrl}/${quizId}/questions/${question.id}`,
+      questionMetadata
+    );
+    questionAndAnswerUpdates.push(updateQuestion$);
+
+    // PUT requests for each answer
+    for (const answer of question.answers) {
+      const updateAnswer$ = this.http.put<Answer>(
+        `${this.serverUrl}/${quizId}/questions/${question.id}/answers/${answer.id}`,
+        answer
+      );
+      questionAndAnswerUpdates.push(updateAnswer$);
     }
-    console.log('Updating quiz:', quiz);
   }
+
+  // Combine all requests into one observable
+  return forkJoin([
+    updateQuiz$,
+    ...questionAndAnswerUpdates
+  ]);
+}
 
   getQuizById(id: string): Observable<Quiz> {
-    const quiz = this.quizzes.find(q => q.id === id);
-    if (!quiz) {
-      throw new Error(`Quiz with id ${id} not found`);
-    }
-    return of(quiz);
+    return this.http.get<Quiz>(`${this.serverUrl}/${id}`);
   }
+
   getAllQuizzes(): Quiz[] {
     return this.quizzes;
   }

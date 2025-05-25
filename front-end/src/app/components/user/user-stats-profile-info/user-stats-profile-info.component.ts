@@ -86,7 +86,7 @@ get displayBirthDate(): string {
       interactionReminderAfterXSeconds: 15,
       RemoveAnswerAfterXFails: 3,
       skipToNextQuestionAfterXFails: 3,
-      confirmationBeforeValidation: false,
+      confirmationBeforeValidation: true,
       maximumOfAnswersPerQuestion: 4
     };
   }
