@@ -11,6 +11,9 @@ export class QuizComponent implements OnInit{
   @Input()
   quiz!: Quiz;
 
+  @Input()
+  clickable: boolean = true;
+
   @Output()
   selected: EventEmitter<Quiz> = new EventEmitter<Quiz>();
   
@@ -22,6 +25,9 @@ export class QuizComponent implements OnInit{
   }
 
   clickSelected(){
+    if(!this.clickable){
+      return;
+    }
     this.selected.emit(this.quiz);
   }
 

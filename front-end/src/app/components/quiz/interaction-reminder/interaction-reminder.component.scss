@@ -4,4 +4,20 @@
     padding: 1rem;
     font-size: 2rem;
     font-weight: bold;
+    display: inline-block;
+    animation: zoom-in-zoom-out 8s ease infinite;
+    width: 80%;
 }
+
+@keyframes zoom-in-zoom-out {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.2);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  

@@ -217,7 +217,7 @@ export const QUESTION_2: Question = {
 };
 
 
-export const QUIZ_LIST: Quiz[] = [
+const QUIZ_LIST: Quiz[] = [
   {
     id: '1',
     name: 'La geographie du monde',
@@ -255,7 +255,7 @@ export const QUIZ_LIST: Quiz[] = [
     image: 'https://dailygeekshow.com/wp-content/uploads/2023/02/une-carte-monde-1024x576.jpg'
   },
   {
-    id: '4',
+    id: '7',
     name: 'Les villes',
     theme: 'Géographie',
     description: 'Testez vos connaissances sur les pays du monde !',
