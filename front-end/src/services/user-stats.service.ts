@@ -22,7 +22,7 @@ export class StatsService {
   private quizAttempts!: QuizAttempt;
   private overAllStats!: QuizAttemptStats;
   private quiz2Results: QuizResult[] = []; 
-  private lastQuestionId = "";
+  private lastRound = "";
 
   constructor(private userService: UserService, private http: HttpClient, private userStatsService: UserStatsService) {
     this.loadSavedResults();
@@ -33,10 +33,10 @@ export class StatsService {
   }
   
   recordAnswer(quizId: string, questionId: string, isCorrect: boolean, responseTime: number, difficulty: Difficulty, hintUsed: boolean): void {
-    if(this.quizId != quizId){
+    if (this.quizId !== quizId) {
       this.quizId = quizId;
       this.quizAttempts = this.createQuizAttempt();
-      this.quiz2Results = []; 
+      this.quiz2Results = [];
       this.overAllStats = {
         avgTimePerQuestion: 0,
         avgNumberOfAttemptsPerQuestion: 0,
@@ -47,15 +47,23 @@ export class StatsService {
         skipRate: 0
       };
     }
-
-    let result2 = null;
-    if(this.lastQuestionId !== questionId) {
-      questionId = this.lastQuestionId; 
-      result2 = this.quiz2Results.find(r => r.userId === userId && r.quizId === quizId && r.questionId === questionId && r.roundId === roundId);
-    }
-
+  
+    const userId = this.getCurrentUserId();
+    const roundId = this.getGamesPlayed(userId);
+  
+    // 🛠 Corrected retrieval of result2
+    let result2 = this.quiz2Results.find(
+      r => r.userId === userId &&
+           r.quizId === quizId &&
+           r.questionId === questionId &&
+           r.roundId === roundId
+    );
+  
     if (result2) {
       result2.attempts += 1;
+      result2.isCorrect = isCorrect;
+      result2.responseTime = responseTime;
+      result2.hintUsed = hintUsed;
     } else {
       result2 = {
         quizId,
@@ -64,32 +72,38 @@ export class StatsService {
         responseTime,
         date: new Date(),
         timestamp: Date.now(),
-        userId: this.getCurrentUserId(),
+        userId,
         attempts: 1,
-        roundId : this.getGamesPlayed(this.getCurrentUserId()),
+        roundId,
         difficulty,
         hintUsed
       };
       this.quiz2Results.push(result2);
     }
-
-    // Mise à jour des statistiques globales
+  
+    console.log('Résultat ajouté:', this.quiz2Results);
+  
+    // Update overall stats
     this.overAllStats.avgTimePerQuestion += responseTime;
-    this.overAllStats.avgNumberOfAttemptsPerQuestion += 1; 
+    this.overAllStats.avgNumberOfAttemptsPerQuestion += 1;
     this.overAllStats.avgInteractionRemindersPerQuestion += hintUsed ? 1 : 0;
-    this.overAllStats.avgRemovedAnswers += 0; 
+    this.overAllStats.avgRemovedAnswers += 0;
     this.overAllStats.hintRate += hintUsed ? 1 : 0;
-    this.overAllStats.skipRate += isCorrect ? 0 : 1; 
-
-    const userId = this.userService.getCurrentUserId();
-    const roundId = this.getGamesPlayed(userId); 
-
-    let result = this.results.find(r => 
-      r.userId === userId && r.quizId === quizId && r.questionId === questionId && r.roundId === roundId
+    this.overAllStats.skipRate += isCorrect ? 0 : 1;
+  
+    // Save to main results array
+    let result = this.results.find(
+      r => r.userId === userId &&
+           r.quizId === quizId &&
+           r.questionId === questionId &&
+           r.roundId === roundId
     );
-    
+  
     if (result) {
       result.attempts += 1;
+      result.isCorrect = isCorrect;
+      result.responseTime = responseTime;
+      result.hintUsed = hintUsed;
     } else {
       result = {
         quizId,
@@ -100,18 +114,16 @@ export class StatsService {
         timestamp: Date.now(),
         userId,
         attempts: 1,
-        roundId ,
+        roundId,
         difficulty,
         hintUsed
       };
       this.results.push(result);
-
     }
-
-    result.isCorrect = isCorrect;
+  
     this.saveResults();
     this.statsUpdated.next();
-}
+  }
 
   
 
@@ -273,6 +285,7 @@ export class StatsService {
     this.makeData(quizId);
     console.log('Quiz Attempts:', this.quizAttempts); // Debug
     this.userStatsService.addQuizAttempt(this.quizAttempts);
+    this.quizId = "";
   }
 
   private makeData(quizId : string){
@@ -284,6 +297,7 @@ export class StatsService {
     this.quizAttempts.date = new Date();
     let currentUserId = this.getCurrentUserId();
     this.quizAttempts.globalStats = this.computeGlobalStats();
+    console.log("User results:", this.quiz2Results); // Debug
     this.quizAttempts.questionStats = this.quiz2Results
       .filter(r => r.userId == currentUserId && r.quizId == quizId)
       .map(r => ({
