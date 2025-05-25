@@ -22,6 +22,7 @@ export class StatsService {
   private quizAttempts!: QuizAttempt;
   private overAllStats!: QuizAttemptStats;
   private quiz2Results: QuizResult[] = []; 
+  private lastQuestionId = "";
 
   constructor(private userService: UserService, private http: HttpClient, private userStatsService: UserStatsService) {
     this.loadSavedResults();
@@ -47,7 +48,12 @@ export class StatsService {
       };
     }
 
-    let result2 = this.quiz2Results.find(r => r.userId === userId && r.quizId === quizId && r.questionId === questionId && r.roundId === roundId);
+    let result2 = null;
+    if(this.lastQuestionId !== questionId) {
+      questionId = this.lastQuestionId; 
+      result2 = this.quiz2Results.find(r => r.userId === userId && r.quizId === quizId && r.questionId === questionId && r.roundId === roundId);
+    }
+
     if (result2) {
       result2.attempts += 1;
     } else {
