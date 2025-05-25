@@ -17,12 +17,27 @@ const createUser = async (req, res) => {
 }
 
 const modifyUser = async (req, res) => {
+    console.log(req.params.id, req.body);
     const user = User.update(req.params.id, req.body);
     if (!user) {
         return res.status(400).json({ error: 'User update failed' });
     }
     return res.status(200).json(user);
 }
+
+const modifyUserConfig = async (req, res) => {
+    const user = User.getById(req.params.id);
+    if (!user) {
+        return res.status(404).json({ error: 'User not found' });
+    }
+    user.configurationProfile = req.body;
+    const updatedUser = User.update(req.params.id, user);
+    if (!updatedUser) {
+        return res.status(400).json({ error: 'User configuration update failed' });
+    }
+    return res.status(200).json(updatedUser);
+}
+
 
 const deleteUser = async (req, res) => {
     const user = User.delete(req.params.id);
@@ -37,5 +52,6 @@ module.exports = {
     getUserById,
     createUser,
     modifyUser,
+    modifyUserConfig,
     deleteUser
 }

@@ -1,6 +1,6 @@
 const { Router } = require("express");
 
-const { getUsers, getUserById, createUser, modifyUser } = require("./manager");
+const { getUsers, getUserById, createUser, modifyUser, modifyUserConfig } = require("./manager");
 const router = new Router();
 
 // GET /api/users
@@ -52,6 +52,18 @@ router.put("/:id", (req, res) => {
     try {
         if(req.params.id !== undefined && req.params.id !== null) {
             return modifyUser(req, res);
+        }
+    } catch (err) {
+        return res.status(500).json({ error: err.message });
+    }
+});
+
+// PUT /api/users/:id/config
+// Va mettre à jour la configuration d'un utilisateur
+router.put("/:id/config", (req, res) => {
+    try {
+        if(req.params.id !== undefined && req.params.id !== null) {
+            return modifyUserConfig(req, res);
         }
     } catch (err) {
         return res.status(500).json({ error: err.message });

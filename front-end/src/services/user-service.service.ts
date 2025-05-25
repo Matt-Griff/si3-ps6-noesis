@@ -1,5 +1,6 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
+import Config from "chart.js/dist/core/core.config";
 import { BehaviorSubject } from "rxjs";
 import { serverUrl } from "src/config/server.config";
 import { MRLIA, USERS } from "src/mocks/user.mock";
@@ -17,18 +18,34 @@ export class UserService {
     defaultUser: User = MRLIA;
     currentUser: User = this.defaultUser;
 
+    private readonly API_URL = serverUrl + "/users";
+
     constructor(private http: HttpClient) {
         this.retrieveUsers();
         this.loadConfigurationFromStorage();
     }
 
     private retrieveUsers(): void {
-        this.http.get<User[]>(serverUrl + "/users").subscribe(
+        this.http.get<User[]>(this.API_URL).subscribe(
             response => {
                 this.users = response;
                 this.users$.next(this.users);
             }
         )
+    }
+
+    updateUserConfiguration(userId: number, updateConfig: ConfigurationProfile): void {
+        console.log("Updating user configuration for user ID:", userId, "with config:", updateConfig);
+
+        this.http.put<User>(`${this.API_URL}/${userId}/config`, updateConfig).subscribe(
+            response => {
+                console.log('User configuration updated successfully:', response);
+                this.retrieveUsers();
+            },
+            error => {
+                console.error('Error updating user configuration:', error);
+            }
+        );
     }
 
     getUsers(): User[] {
