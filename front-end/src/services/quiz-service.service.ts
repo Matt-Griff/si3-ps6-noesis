@@ -163,6 +163,8 @@ updateQuiz(quiz: Quiz): Observable<any> {
     const { answers, ...questionMetadata } = question;
 
     // PUT request for the question
+    questionMetadata.selectedOptionId = String(questionMetadata.selectedOptionId);
+    
     const updateQuestion$ = this.http.put<Question>(
       `${this.serverUrl}/${quizId}/questions/${question.id}`,
       questionMetadata
