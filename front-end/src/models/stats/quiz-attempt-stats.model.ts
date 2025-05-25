@@ -1,6 +1,6 @@
 export interface QuizAttemptStats {
     avgTimePerQuestion: number;
-    avgNumberOfAttempsPerQuestion: number;
+    avgNumberOfAttemptsPerQuestion: number;
     avgInteractionRemindersPerQuestion: number;
     //en %
     avgScore: number;

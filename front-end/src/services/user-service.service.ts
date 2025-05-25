@@ -111,7 +111,7 @@ export class UserService {
     }
 
     getCurrentUserId(): number {
-        return this.defaultUser.id; 
+        return this.currentUser.id; 
     }
 
     getNewUserId(): number {
