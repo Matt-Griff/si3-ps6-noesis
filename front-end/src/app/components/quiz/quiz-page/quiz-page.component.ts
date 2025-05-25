@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { startWith } from 'rxjs';
 import { ConfigurationProfile } from 'src/models/configuration-profile.model';
 import { Answer, Difficulty } from 'src/models/question.model';
 import { Quiz } from 'src/models/quiz.model';
@@ -97,6 +96,7 @@ export class quizPage {
     if(number === -1){
       this.statsService.incrementGamesPlayed(this.userService.getCurrentUserId());
       this.quizFinished = true;
+      this.sendStats();
       // Reload to home page
       // this.router.navigate(['/']).then(() => {
       //   window.location.reload();
@@ -155,7 +155,6 @@ export class quizPage {
       responseTime,
       this.currentDifficulty,
       this.hintDisplay
-
     );
   
     this.statsService.statsUpdated.next(); 
@@ -281,5 +280,9 @@ export class quizPage {
     }
 
     return number;
-}
+  }
+
+  private sendStats() {
+    this.statsService.sendStats(this.quiz.id);
+  }
 }

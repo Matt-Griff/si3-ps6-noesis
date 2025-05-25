@@ -4,6 +4,10 @@ import { UserService } from './user-service.service';
 import { forkJoin, Subject } from 'rxjs';
 import { Observable, of } from 'rxjs';
 import { Difficulty } from 'src/models/question.model';
+import { QuizAttempt } from 'src/models/stats/quiz-attempt.model';
+import { QuizAttemptStats } from 'src/models/stats/quiz-attempt-stats.model';
+import { serverUrl } from 'src/config/server.config';
+import { HttpClient } from '@angular/common/http';
 
 
 @Injectable({
@@ -14,7 +18,12 @@ export class StatsService {
   statsUpdated = new Subject<void>();
   private quizzes: any[] = [];
 
-  constructor(private userService: UserService) {
+  private quizId = "0"; // Variable pour stocker l'ID du quiz en cours
+  private quizAttempts!: QuizAttempt;
+  private overAllStats!: QuizAttemptStats;
+  private serverUrl = serverUrl + '/quiz-attempts';
+
+  constructor(private userService: UserService, private http: HttpClient) {
     this.loadSavedResults();
   }
 
@@ -23,6 +32,19 @@ export class StatsService {
   }
   
   recordAnswer(quizId: string, questionId: string, isCorrect: boolean, responseTime: number, difficulty: Difficulty, hintUsed: boolean): void {
+    if(this.quizId != quizId){
+      this.quizId = quizId;
+      this.overAllStats = {
+        avgTimePerQuestion: 0,
+        avgNumberOfAttempsPerQuestion: 0,
+        avgInteractionRemindersPerQuestion: 0,
+        avgScore: 0,
+        avgRemovedAnswers: 0,
+        hintRate: 0,
+        skipRate: 0
+      };
+    }
+
     const userId = this.userService.getCurrentUserId();
     const roundId = this.getGamesPlayed(userId); 
 
@@ -47,6 +69,15 @@ export class StatsService {
         hintUsed
       };
       this.results.push(result);
+
+      // Mise à jour des statistiques globales
+      this.overAllStats.avgTimePerQuestion += responseTime;
+      this.overAllStats.avgNumberOfAttempsPerQuestion += 1; 
+      this.overAllStats.avgInteractionRemindersPerQuestion += hintUsed ? 1 : 0;
+      this.overAllStats.avgRemovedAnswers += 0; 
+      this.overAllStats.hintRate += hintUsed ? 1 : 0;
+      this.overAllStats.skipRate += isCorrect ? 0 : 1; 
+
     }
 
     result.isCorrect = isCorrect;
@@ -199,16 +230,49 @@ export class StatsService {
   }
   
   
-getDetailedQuizStats(userId: number, quizId: string): Observable<any> {
-  const userResults = this.getUserResults(userId);
-  
-  return forkJoin({
-    details: this.getQuizDetails(userId, quizId),
-    quizStats: of(this.calculateQuizStats(userResults).find(q => q.quizId === quizId)),
-    overallStats: of(this.calculateOverallStats(userResults, userId))
-  });
-}
+  getDetailedQuizStats(userId: number, quizId: string): Observable<any> {
+    const userResults = this.getUserResults(userId);
+    
+    return forkJoin({
+      details: this.getQuizDetails(userId, quizId),
+      quizStats: of(this.calculateQuizStats(userResults).find(q => q.quizId === quizId)),
+      overallStats: of(this.calculateOverallStats(userResults, userId))
+    });
+  }
 
+
+  sendStats(quizId : string): void {
+    this.makeData(quizId);
+    this.http.post<QuizAttempt>(this.serverUrl, this.quizAttempts).subscribe({
+      next: (response) => {
+        console.log('Quiz attempt saved:', response);
+        this.quizAttempts = response; // Update the quizAttempts with the response
+      },
+      error: (error) => {
+        console.error('Error saving quiz attempt:', error);
+      }
+    });
+  }
+
+  private makeData(quizId : string){
+    this.quizAttempts.id = 1;
+    this.quizAttempts.userId = this.getCurrentUserId();
+    this.quizAttempts.quizId = parseInt(quizId);
+    this.quizAttempts.date = new Date();
+    let currentUserId = this.getCurrentUserId();
+    this.quizAttempts.globalStats = this.overAllStats;
+    this.quizAttempts.questionStats = this.results
+      .filter(r => r.userId === currentUserId && r.quizId === quizId)
+      .map(r => ({
+        id: 1, // Changed in the backend
+        questionId: Number(r.questionId),
+        time: r.responseTime,
+        hintUsed: r.hintUsed,
+        interactionReminderUsage: 0,
+        numberOfFails: r.attempts - 1,
+        skip: !r.isCorrect
+      }));
+  }
   
   
 }
