@@ -1,7 +1,8 @@
 <app-navbar-quiz-page></app-navbar-quiz-page>
 <div class="main-container">
-    <div class="quiz-container" *ngIf="!quizFinished">
+    <div class="quiz-container" *ngIf="!quizFinished && quiz && quiz.questions && quiz.questions.length > 0">
         <div class="container-quiz">
+
             <div class="top-container">
         
             <!-- Difficulty -->
@@ -29,15 +30,24 @@
             <div class="next-button" [ngClass]="{ 'hidden': !quiz.questions[questionNumberInt()].showNextButton }">
                 <button class="next-btn" (click)="nextQuestion()">Suivant</button>
             </div>
-              
-            <div *ngIf="quiz.questions[questionNumberInt()].showValidationButton && config.confirmationBeforeValidation" class="validation-buttons">
-                <button class="validate-btn" (click)="validateQuestion()">
-                    Valider mon choix
-                </button>
-                <button class="cancel-btn" (click)="quizLogic.resetSelection(quiz.id, quiz.questions[questionNumberInt()].id)">
-                    Annuler mon choix
-                </button>
+
+            
+            <div *ngIf="quiz.questions[questionNumberInt()].showValidationButton" class="validation-buttons">
+                <button class="validate-btn" (click)="validateQuestion()">Valider mon choix</button>
+                <button class="cancel-btn" (click)="cancelAnswer()">Annuler mon choix</button>
             </div>
+
+
+
+            <div *ngIf="quiz.questions[questionNumberInt()].message && !displayAnswer" class="feedback-message">
+                {{ quiz.questions[questionNumberInt()].message }}
+            </div>
+            
+            <!-- version servicesUpdate --> 
+            <div *ngIf="displayAnswer" class="feedback-answer">
+                La reponse était {{ quizLogic.getCorrectAnswers(quiz, quiz.questions[questionNumberInt()].id)}}
+            </div>              
+
 
             <div *ngIf="displayAnswer" class="feedback-answer">
                 La reponse était {{ quizLogic.getCorrectAnswers(quiz, quiz.questions[questionNumberInt()].id)}}
@@ -52,7 +62,6 @@
                 >
                 {{ quiz.questions[questionNumberInt()].message }}
             </div>
-
             <div class="answers-quiz"
                 [ngStyle]="{
                     'grid-template-columns': getGridTemplateColumns()
@@ -90,5 +99,5 @@
     </div>
     <div *ngIf="quizFinished" class="quiz-finished-container">
         <app-quiz-page-end [quiz]="quiz"></app-quiz-page-end>
-    <div>
+    </div>
 </div>
