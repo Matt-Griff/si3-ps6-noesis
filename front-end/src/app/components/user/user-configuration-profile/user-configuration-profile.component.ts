@@ -36,6 +36,16 @@ export class UserConfigurationProfileComponent implements OnInit {
     event.preventDefault();
     this.userService.updateCurrentUserConfiguration(this.formGroup.value);
     console.log('log config mise à jour:', this.userService.getDefaultUserConfiguration());
+
+    // Save in the api if the user already exists in the database
+
+    const userId = this.userService.getCurrentUser()?.id;
+    if (userId) {
+      console.log('User ID:', userId);
+      this.userService.updateUserConfiguration(userId, this.formGroup.value);
+    } else {
+      console.error('Aucun utilisateur connecté.');
+    }
   }
 
   clear():void{
@@ -46,8 +56,6 @@ export class UserConfigurationProfileComponent implements OnInit {
   isFormModified(): boolean {
     const currentValues = this.formGroup.value;
     const defaultValues = this.userService.getDefaultUserConfiguration();
-    console.log('currentValues:', currentValues);
-    console.log('defaultValues:', defaultValues);
 
     for (const key in currentValues) {
       if (currentValues[key as keyof ConfigurationProfile] !== defaultValues[key as keyof ConfigurationProfile]) {
