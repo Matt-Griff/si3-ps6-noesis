@@ -43,6 +43,7 @@ export class UserCreationConfiguratorComponent implements OnInit, OnDestroy {
             } else {
                 this.user.profilePicture = "./assets/utilisateur.png";
             }
+            this.user.dateOfCreation = new Date();
         });
     }
 

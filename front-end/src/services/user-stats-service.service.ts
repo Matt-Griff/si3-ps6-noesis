@@ -2,21 +2,51 @@ import { Injectable } from '@angular/core';
 import { QUIZ_ATTEMPTS } from 'src/mocks/quiz-attempt.mock';
 import { QuestionStats } from 'src/models/stats/question-stats.model';
 import { QuizAttempt } from 'src/models/stats/quiz-attempt.model';
-
+import { httpOptionsBase, serverUrl } from 'src/config/server.config';
+import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject, Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
 export class UserStatsService {
 
-    private quizAttempts = QUIZ_ATTEMPTS;
-    constructor() {}
+  private quizAttemptsUrl = serverUrl + '/quiz-attempts';
+  private quizAttempts: QuizAttempt[] = [];
+  private httpOptions = httpOptionsBase;
+  private _attempts$ = new BehaviorSubject<QuizAttempt[]>([]);
+  public attempts$ = this._attempts$.asObservable();
 
-  getQuizAttemptsByUserId(userId: number): QuizAttempt[] {
-    return this.quizAttempts.filter(attempt => attempt.userId === userId);
+  constructor(private http: HttpClient) {}
+
+
+
+  getQuizAttemptsByUserId(userId: number){
+  const urlWithUser = this.quizAttemptsUrl + '/user/' + userId;
+  console.log('URL:', urlWithUser);
+  return this.http.get<QuizAttempt[]>(urlWithUser);
+}
+fetchQuizAttempts(userId: number) {
+    this.http.get<QuizAttempt[]>(`/api/quizAttempts/${userId}`)
+      .subscribe(atts => this._attempts$.next(atts));
   }
   
-  getQuizAttemptQuestionsByUserId(userId: number, quizAttemptId: number): QuestionStats[]{
-    return this.quizAttempts.find(attempt => attempt.userId === userId && attempt.id === quizAttemptId)?.questionStats || [];
+  getQuizQuestionsByQuizAttemptId(quizAttemptId: number): Observable<QuestionStats[]> {
+    let list: QuestionStats[]= [];
+    const urlWithId = this.quizAttemptsUrl +'/'+quizAttemptId
+    console.log('URL:', urlWithId);
+    return this.http.get<QuestionStats[]>(urlWithId);
+  }
+
+  addQuizAttempt(quizAttempt: QuizAttempt): void {
+    const urlWithId = this.quizAttemptsUrl+ '/user/' + quizAttempt.userId;
+    this.http.post<QuizAttempt>(urlWithId, quizAttempt, this.httpOptions)
+    .subscribe();
+  }
+
+  deleteQuizAttempts(userId: number): void {
+    const urlWithId = this.quizAttemptsUrl + '/user/' + userId
+    this.http.delete<QuizAttempt[]>(urlWithId, this.httpOptions)
+    .subscribe();
   }
 
 }
