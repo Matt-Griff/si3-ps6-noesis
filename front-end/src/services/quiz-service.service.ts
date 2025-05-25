@@ -195,4 +195,26 @@ updateQuiz(quiz: Quiz): Observable<any> {
   getAllQuizzes(): Quiz[] {
     return this.quizzes;
   }
+
+  resetQuiz(quizId: string): void {
+    const quiz = this.quizzes.find(q => q.id === quizId);
+    if (!quiz) return;
+
+    quiz.questions.forEach(question => {
+      question.answered = false;
+      question.numberOfErrors = 0;
+      question.answerChecked = false;
+      question.selectedOptionId = undefined;
+      question.showValidationButton = false;
+      question.showNextButton = false;
+      question.message = '';
+      question.answers.forEach(answer => {
+        answer.hidden = false;
+      });
+    });
+
+    this.updateQuiz(quiz).subscribe(() => {
+      console.log('Quiz reset successfully:', quizId);
+    });
+  }
 }

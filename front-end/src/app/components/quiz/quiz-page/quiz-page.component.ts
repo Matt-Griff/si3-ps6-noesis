@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ConfigurationProfile } from 'src/models/configuration-profile.model';
 import { Answer, Difficulty } from 'src/models/question.model';
@@ -13,7 +13,7 @@ import { StatsService } from 'src/services/user-stats.service';
   templateUrl: './quiz-page.component.html',
   styleUrls: ['./quiz-page.component.scss']
 })
-export class quizPage {
+export class quizPage implements OnInit, OnDestroy{
   quiz!: Quiz;
   quizList!: Quiz[];
   questionNumber: string = '0';
@@ -50,17 +50,22 @@ export class quizPage {
     }
 
     this.quizService.quizzes$.subscribe((quizzes: Quiz[]) => {
-      // ✅ Comparaison sur .toString() pour matcher un ID string venant de l'URL
       const foundQuiz = quizzes.find(q => q.id.toString() === quizId);
       
-      if (foundQuiz && foundQuiz.questions && foundQuiz.questions.length > 0) {
+      if (foundQuiz && foundQuiz?.questions?.length > 0
+        && foundQuiz.questions.every(q => Array.isArray(q.answers) && q.answers.length > 0)
+      ) {
         this.quiz = foundQuiz;
-        this.startQuestionTimer();
         this.configQuiz();
+        this.startQuestionTimer();
       } else {
         console.error('Quiz introuvable ou vide !');
       }
     });
+  }
+
+  ngOnDestroy(): void {
+    this.quizService.resetQuiz(this.quiz.id);
   }
 
 
@@ -111,8 +116,8 @@ export class quizPage {
     this.displayAnswer = false; 
     this.resetQuestionConfiguration();
 
-    let number = this.getNextQuestionNumber();
-    if(number === -1){
+    let nextIndex = this.getNextQuestionNumber();
+    if(nextIndex === -1){
       this.statsService.incrementGamesPlayed(this.userService.getCurrentUserId());
       this.quizFinished = true;
       this.sendStats();
@@ -122,7 +127,7 @@ export class quizPage {
       // });
       return;
     }  
-    this.questionNumber = number.toString();
+    this.questionNumber = nextIndex.toString();
     this.listAnswers = this.quizLogic.getVisibleOptions(this.quiz.questions[this.questionNumberInt()], this.config.maximumOfAnswersPerQuestion);
     this.startQuestionTimer();
   }
