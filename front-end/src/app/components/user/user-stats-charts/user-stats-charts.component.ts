@@ -45,7 +45,7 @@ export class UserStatsChartsComponent implements OnInit, OnChanges {
   public quizAttemptStatsLabels: { [key in keyof QuizAttemptStats]: string } = {
     avgScore: 'Score',
     avgTimePerQuestion: 'Temps moyen par question',
-    avgNumberOfAttempsPerQuestion: 'Nombre d\'essais moyen par question',
+    avgNumberOfAttemptsPerQuestion: 'Nombre d\'essais moyen par question',
     avgInteractionRemindersPerQuestion: 'Nombre moyen de rappels d\'interaction par question',
     avgRemovedAnswers: 'Nombe moyens de réponses supprimées par question',
     hintRate: 'Taux d’utilisation des indices',

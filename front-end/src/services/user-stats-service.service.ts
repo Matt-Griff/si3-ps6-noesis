@@ -38,7 +38,7 @@ fetchQuizAttempts(userId: number) {
   }
 
   addQuizAttempt(quizAttempt: QuizAttempt): void {
-    const urlWithId = this.quizAttemptsUrl+ '/user/' + quizAttempt.userId;
+    const urlWithId = this.quizAttemptsUrl;
     this.http.post<QuizAttempt>(urlWithId, quizAttempt, this.httpOptions)
     .subscribe();
   }

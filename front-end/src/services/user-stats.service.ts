@@ -6,8 +6,8 @@ import { Observable, of } from 'rxjs';
 import { Difficulty } from 'src/models/question.model';
 import { QuizAttempt } from 'src/models/stats/quiz-attempt.model';
 import { QuizAttemptStats } from 'src/models/stats/quiz-attempt-stats.model';
-import { serverUrl } from 'src/config/server.config';
 import { HttpClient } from '@angular/common/http';
+import { UserStatsService } from 'src/services/user-stats-service.service';
 
 
 @Injectable({
@@ -21,9 +21,9 @@ export class StatsService {
   private quizId = "0"; // Variable pour stocker l'ID du quiz en cours
   private quizAttempts!: QuizAttempt;
   private overAllStats!: QuizAttemptStats;
-  private serverUrl = serverUrl + '/quiz-attempts';
+  private quiz2Results: QuizResult[] = []; 
 
-  constructor(private userService: UserService, private http: HttpClient) {
+  constructor(private userService: UserService, private http: HttpClient, private userStatsService: UserStatsService) {
     this.loadSavedResults();
   }
 
@@ -34,9 +34,11 @@ export class StatsService {
   recordAnswer(quizId: string, questionId: string, isCorrect: boolean, responseTime: number, difficulty: Difficulty, hintUsed: boolean): void {
     if(this.quizId != quizId){
       this.quizId = quizId;
+      this.quizAttempts = this.createQuizAttempt();
+      this.quiz2Results = []; 
       this.overAllStats = {
         avgTimePerQuestion: 0,
-        avgNumberOfAttempsPerQuestion: 0,
+        avgNumberOfAttemptsPerQuestion: 0,
         avgInteractionRemindersPerQuestion: 0,
         avgScore: 0,
         avgRemovedAnswers: 0,
@@ -44,6 +46,34 @@ export class StatsService {
         skipRate: 0
       };
     }
+
+    let result2 = this.quiz2Results.find(r => r.userId === userId && r.quizId === quizId && r.questionId === questionId && r.roundId === roundId);
+    if (result2) {
+      result2.attempts += 1;
+    } else {
+      result2 = {
+        quizId,
+        questionId,
+        isCorrect,
+        responseTime,
+        date: new Date(),
+        timestamp: Date.now(),
+        userId: this.getCurrentUserId(),
+        attempts: 1,
+        roundId : this.getGamesPlayed(this.getCurrentUserId()),
+        difficulty,
+        hintUsed
+      };
+      this.quiz2Results.push(result2);
+    }
+
+    // Mise à jour des statistiques globales
+    this.overAllStats.avgTimePerQuestion += responseTime;
+    this.overAllStats.avgNumberOfAttemptsPerQuestion += 1; 
+    this.overAllStats.avgInteractionRemindersPerQuestion += hintUsed ? 1 : 0;
+    this.overAllStats.avgRemovedAnswers += 0; 
+    this.overAllStats.hintRate += hintUsed ? 1 : 0;
+    this.overAllStats.skipRate += isCorrect ? 0 : 1; 
 
     const userId = this.userService.getCurrentUserId();
     const roundId = this.getGamesPlayed(userId); 
@@ -70,18 +100,9 @@ export class StatsService {
       };
       this.results.push(result);
 
-      // Mise à jour des statistiques globales
-      this.overAllStats.avgTimePerQuestion += responseTime;
-      this.overAllStats.avgNumberOfAttempsPerQuestion += 1; 
-      this.overAllStats.avgInteractionRemindersPerQuestion += hintUsed ? 1 : 0;
-      this.overAllStats.avgRemovedAnswers += 0; 
-      this.overAllStats.hintRate += hintUsed ? 1 : 0;
-      this.overAllStats.skipRate += isCorrect ? 0 : 1; 
-
     }
 
     result.isCorrect = isCorrect;
-
     this.saveResults();
     this.statsUpdated.next();
 }
@@ -242,29 +263,24 @@ export class StatsService {
 
 
   sendStats(quizId : string): void {
+    console.log('Envoi des statistiques pour le quiz ID:', quizId);
     this.makeData(quizId);
-    this.http.post<QuizAttempt>(this.serverUrl, this.quizAttempts).subscribe({
-      next: (response) => {
-        console.log('Quiz attempt saved:', response);
-        this.quizAttempts = response; // Update the quizAttempts with the response
-      },
-      error: (error) => {
-        console.error('Error saving quiz attempt:', error);
-      }
-    });
+    console.log('Quiz Attempts:', this.quizAttempts); // Debug
+    this.userStatsService.addQuizAttempt(this.quizAttempts);
   }
 
   private makeData(quizId : string){
+    this.quizAttempts = this.createQuizAttempt();
+
     this.quizAttempts.id = 1;
     this.quizAttempts.userId = this.getCurrentUserId();
     this.quizAttempts.quizId = parseInt(quizId);
     this.quizAttempts.date = new Date();
     let currentUserId = this.getCurrentUserId();
-    this.quizAttempts.globalStats = this.overAllStats;
-    this.quizAttempts.questionStats = this.results
-      .filter(r => r.userId === currentUserId && r.quizId === quizId)
+    this.quizAttempts.globalStats = this.computeGlobalStats();
+    this.quizAttempts.questionStats = this.quiz2Results
+      .filter(r => r.userId == currentUserId && r.quizId == quizId)
       .map(r => ({
-        id: 1, // Changed in the backend
         questionId: Number(r.questionId),
         time: r.responseTime,
         hintUsed: r.hintUsed,
@@ -273,6 +289,42 @@ export class StatsService {
         skip: !r.isCorrect
       }));
   }
+
+  private computeGlobalStats(): QuizAttemptStats {
+    const totalQuestions = this.quiz2Results.length;
+    const correctAnswers = this.quiz2Results.filter(r => r.isCorrect).length;
+    const totalTime = this.quiz2Results.reduce((sum, r) => sum + r.responseTime, 0);
+    const totalHintsUsed = this.quiz2Results.filter(r => r.hintUsed).length;
+    const totalSkips = this.quiz2Results.filter(r => !r.isCorrect).length;
+
+    return {
+      avgTimePerQuestion: totalQuestions ? totalTime / totalQuestions : 0,
+      avgNumberOfAttemptsPerQuestion: totalQuestions ? this.quiz2Results.reduce((sum, r) => sum + r.attempts, 0) / totalQuestions : 0,
+      avgInteractionRemindersPerQuestion: totalQuestions ? (totalHintsUsed / totalQuestions) : 0,
+      avgScore: totalQuestions ? (correctAnswers / totalQuestions) * 100 : 0,
+      avgRemovedAnswers: 0,
+      hintRate: totalQuestions ? (totalHintsUsed / totalQuestions) * 100 : 0,
+      skipRate: totalQuestions ? (totalSkips / totalQuestions) * 100 : 0
+    };
+  }
   
+  private createQuizAttempt(): QuizAttempt {
+    return {
+      id: 0,
+      userId: 0,
+      quizId: 0,
+      date: new Date(),
+      globalStats: {
+        avgTimePerQuestion: 0,
+        avgNumberOfAttemptsPerQuestion: 0,
+        avgInteractionRemindersPerQuestion: 0,
+        avgScore: 0,
+        avgRemovedAnswers: 0,
+        hintRate: 0,
+        skipRate: 0
+      },
+      questionStats: []
+    };
+  }
   
 }

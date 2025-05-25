@@ -24,7 +24,7 @@ export const QUIZ_ATTEMPT_MRLIA2 : QuizAttempt ={
     date: new Date(2025, 2, 11),
     globalStats: {
         avgTimePerQuestion: 30,
-        avgNumberOfAttempsPerQuestion: 2,
+        avgNumberOfAttemptsPerQuestion: 2,
         avgInteractionRemindersPerQuestion: 1,
         avgScore: 67,
         avgRemovedAnswers: 0.5,
@@ -47,7 +47,7 @@ export const QUIZ_ATTEMPT_MRLIA3 : QuizAttempt ={
     date: new Date(2025, 3, 23),
     globalStats: {
         avgTimePerQuestion: 67,
-        avgNumberOfAttempsPerQuestion: 1.75,
+        avgNumberOfAttemptsPerQuestion: 1.75,
         avgInteractionRemindersPerQuestion: 2.3,
         avgScore: 45,
         avgRemovedAnswers: 0.5,
@@ -71,7 +71,7 @@ export const QUIZ_ATTEMPT_MRLIA4 : QuizAttempt ={
     date: new Date(2024, 4, 23),
     globalStats: {
         avgTimePerQuestion: 87,
-        avgNumberOfAttempsPerQuestion: 4,
+        avgNumberOfAttemptsPerQuestion: 4,
         avgInteractionRemindersPerQuestion: 3,
         avgScore: 18,
         avgRemovedAnswers: 1.5,
