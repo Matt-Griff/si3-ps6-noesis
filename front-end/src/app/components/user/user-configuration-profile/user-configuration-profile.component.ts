@@ -8,7 +8,7 @@ import { FontSize, ImageSize, ConfigurationProfile } from 'src/models/configurat
   templateUrl: './user-configuration-profile.component.html',
   styleUrls: ['./user-configuration-profile.component.scss']
 })
-export class UserConfigurationProfileComponent implements OnInit {
+export class UserConfigurationProfileComponent implements OnInit, OnDestroy {
   private formBuilder = inject(FormBuilder);
   private userService = inject(UserService);
 
@@ -30,6 +30,15 @@ export class UserConfigurationProfileComponent implements OnInit {
       imageSize: [config.imageSize],
       maximumOfAnswersPerQuestion: [config.maximumOfAnswersPerQuestion]
     });
+  }
+
+  ngOnDestroy(): void {
+      if(this.isFormModified()) {
+        const confirmLeave = confirm('Des modifications non enregistrées ont été apportées. Voulez-vous vraiment quitter ?');
+        if (!confirmLeave) {
+          return; 
+        }
+      }
   }
 
   submit(event: Event): void {
@@ -55,7 +64,7 @@ export class UserConfigurationProfileComponent implements OnInit {
 
   isFormModified(): boolean {
     const currentValues = this.formGroup.value;
-    const defaultValues = this.userService.getDefaultUserConfiguration();
+    const defaultValues = this.userService.getCurrentUserConfiguration();
 
     for (const key in currentValues) {
       if (currentValues[key as keyof ConfigurationProfile] !== defaultValues[key as keyof ConfigurationProfile]) {
@@ -66,6 +75,13 @@ export class UserConfigurationProfileComponent implements OnInit {
   }
 
   goBack(): void {
+    // // Confirmation avant de revenir en arrière
+    // if (this.isFormModified()) {
+    //   const confirmLeave = confirm('Des modifications ont été apportées. Voulez-vous vraiment revenir en arrière ?');
+    //   if (!confirmLeave) {
+    //     return; 
+    //   }
+    // }
     window.history.back();
   }
 

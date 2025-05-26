@@ -69,6 +69,29 @@ export class UserStatsChartsComponent implements OnInit, OnChanges {
   
   ngOnInit(): void {
     this.chart = new Chart('performanceChart', this.config);
+    this.quizzes = this.quizService.getAllQuizzes();
+      //On reucupère uniquement les quiz qui ont été tentés par l'utilisateur
+      this.quizzes = this.quizzes.filter(quiz => 
+        this.userQuizAttempts && this.userQuizAttempts.some(
+          attempt => attempt.quizId.toString() === quiz.id.toString())
+      );
+      this.dropdownList = this.quizzes.map(quiz => ({
+        id: quiz.id,
+        itemName: `${quiz.id} - ${quiz.name}`
+      }));
+
+    
+      this.selectedItems = [...this.dropdownList];
+    
+      this.dropdownSettings = { 
+        singleSelection: false, 
+        text: "Sélectionnez des quiz",
+        selectAllText: 'Tout sélectionner',
+        unSelectAllText: 'Tout désélectionner',
+        enableSearchFilter: true,
+        allowSearchFilter: true
+      };
+      this.updateChart();
   }
 
   ngOnChanges(changes: SimpleChanges): void {
