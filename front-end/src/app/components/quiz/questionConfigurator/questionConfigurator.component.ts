@@ -37,7 +37,8 @@ export class QuestionConfiguratorComponent implements OnInit {
         this.formGroup = this.formBuilder.group({
             intitule: [(this.question.intitule.startsWith("default")) ? "" : this.question.intitule],
             correctAnswer: [this.question.answers.findIndex((answer) => answer.isCorrect)],
-            difficulty: [this.question.difficulty || Difficulty.Easy]
+            difficulty: [this.question.difficulty || Difficulty.Easy],
+            hint: [this.question.hint || ""]
         })
 
         this.formGroup.valueChanges.subscribe((value) => {
@@ -48,6 +49,7 @@ export class QuestionConfiguratorComponent implements OnInit {
             });
             this.question.difficulty = value.difficulty;
             this.question.answers = this.answers;
+            this.question.hint = value.hint;
 
         });
     }
