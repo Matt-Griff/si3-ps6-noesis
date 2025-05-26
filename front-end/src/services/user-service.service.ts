@@ -198,4 +198,22 @@ export class UserService {
     isTemporaryUser(userId: number): boolean {
         return this.temporaryUsers.some(user => user.id === userId);
     }
+
+    deleteUser(userId: number): void {
+        const userIndex = this.users.findIndex(user => user.id === userId);
+        if (userIndex !== -1) {
+            this.http.delete(`${this.API_URL}/${userId}`).subscribe(
+                () => {
+                    this.users.splice(userIndex, 1);
+                    this.users$.next(this.users);
+                    console.log(`User with ID ${userId} deleted successfully.`);
+                },
+                error => {
+                    console.error(`Error deleting user with ID ${userId}:`, error);
+                }
+            );
+        } else {
+            console.error(`User with ID ${userId} not found.`);
+        }
+    }
 }

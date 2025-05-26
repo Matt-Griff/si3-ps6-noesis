@@ -21,6 +21,7 @@ export class UserProfileCardComponent {
     ngOnInit(): void {
 
     }
+
     onConnect() {
         localStorage.setItem("isAdmin", "false");
         localStorage.setItem("isLoggedIn", "true");
@@ -38,6 +39,10 @@ export class UserProfileCardComponent {
     onStats() {
         this.userService.setCurrentUser(this.user.id);
         this.userProfileCardRouter.navigate(["/statistiques/accueilli/"+this.user.id]);
+    }
+
+    delete() {
+        this.userService.deleteUser(this.user.id);
     }
 
 }

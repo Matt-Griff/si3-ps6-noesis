@@ -40,11 +40,8 @@ const modifyUserConfig = async (req, res) => {
 
 
 const deleteUser = async (req, res) => {
-    const user = User.delete(req.params.id);
-    if (!user) {
-        return res.status(400).json({ error: 'User deletion failed' });
-    }
-    return res.status(200).json(user);
+    User.delete(req.params.id);
+    return res.status(204).send();
 }
 
 module.exports = {
