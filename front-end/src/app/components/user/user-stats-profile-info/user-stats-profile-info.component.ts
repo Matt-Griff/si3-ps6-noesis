@@ -75,19 +75,6 @@ get displayBirthDate(): string {
     };
   }
 
-  private getDefaultUser(): User {
-    return {
-      id: 0,
-      firstName: '',
-      surname: '',
-      gender: Gender.Male,
-      dateOfBirth: new Date(),
-      profilePicture: './assets/default-profile.png',
-      // disorders: [],
-      configurationProfile: this.getDefaultConfig()
-    };
-  }
-
   private getDefaultConfig(): ConfigurationProfile {
     return {
       fontSize: FontSize.Medium,
