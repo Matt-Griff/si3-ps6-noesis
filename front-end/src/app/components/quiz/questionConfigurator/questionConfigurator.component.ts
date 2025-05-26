@@ -1,7 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup } from "@angular/forms";
 import { Router } from "@angular/router";
-import { Answer, Question } from "src/models/question.model";
+import { Answer, Difficulty, Question } from "src/models/question.model";
 import { Quiz } from "src/models/quiz.model";
 import { QuizCreationService } from "src/services/quiz-creation.service";
 
@@ -37,6 +37,7 @@ export class QuestionConfiguratorComponent implements OnInit {
         this.formGroup = this.formBuilder.group({
             intitule: [(this.question.intitule.startsWith("default")) ? "" : this.question.intitule],
             correctAnswer: [this.question.answers.findIndex((answer) => answer.isCorrect)],
+            difficulty: [this.question.difficulty || Difficulty.Easy]
         })
 
         this.formGroup.valueChanges.subscribe((value) => {
@@ -45,7 +46,7 @@ export class QuestionConfiguratorComponent implements OnInit {
             this.answers.forEach((answer, index) => {
                 answer.isCorrect = index === value.correctAnswer;
             });
-
+            this.question.difficulty = value.difficulty;
             this.question.answers = this.answers;
 
         });
