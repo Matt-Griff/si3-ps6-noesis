@@ -24,7 +24,7 @@ export class QuizPage2 {
 
     this.quizService.quizzes$.subscribe((quizzes: Quiz[]) => {
       console.log('Quizzes loaded:', quizzes); // Debug 2
-      this.quiz = quizzes.find((q) => q.id === quizId)!;
+      this.quiz = quizzes.find((q) => q.id.toString() === quizId?.toString())!;
       console.log('Selected quiz:', this.quiz); // Debug 3
 
       if (!this.quiz) {

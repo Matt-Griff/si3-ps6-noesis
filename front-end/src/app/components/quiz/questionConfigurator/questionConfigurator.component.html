@@ -16,6 +16,11 @@
             </select>
         </div>
 
+        <div class="quiz-hint form-group">
+            <label for="hint">Indice :</label>
+            <input type="text" class="answer-input" placeholder="Entrez un indice pour la question" formControlName="hint">
+        </div>
+
         <div class="answers">
             <label for="answers">Réponses :</label>
             <div class="answer" *ngFor="let answer of answers; let i = index">

@@ -75,8 +75,7 @@ li:hover {
   border-radius: 10px;
   box-sizing: content-box;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  font-size: 3rem;
-  margin-top: 20px;
+  font-size: 3rem;  margin-top: 5px;
   padding: 5px;
   color: black;
   font-weight: bold;
@@ -115,7 +114,6 @@ li:hover {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 20px;
 }
 
 .next-button {
@@ -168,7 +166,7 @@ li:hover {
   display: grid;
   position: absolute;
   bottom: 0;
-  height: 40vh;
+  height: 30vh;
   width: calc(100vw - 75px);
   gap: 1.2rem;
   padding: 1rem;
@@ -279,13 +277,12 @@ li:hover {
   display: flex;
   gap: 20px;
   justify-content: center;
-  margin: 20px 0;
   position: absolute;
   width: calc(100% - 20px);
   bottom: 47vh;
 
   button {
-    padding: 12px 24px;
+    padding: 2px 24px;
     border-radius: 25px;
     font-size: 1.2rem;
     font-weight: bold;
@@ -329,7 +326,7 @@ li:hover {
   padding-top: 0.5rem !important;
   padding-bottom: 1rem !important;
   position: absolute;
-  bottom: 42vh;
+  bottom: 38vh;
   display: flex;
   width: calc(100% - 20px);
   justify-content: center;
@@ -402,14 +399,14 @@ li:hover {
 .quiz-interaction-container {
   position: relative;
   max-width: calc(50vw);
-  max-height: calc(20vh);
+  max-height: 10vh;
   overflow: hidden; 
   animation: slideIn 1s forwards;
 }
 
 .top-container{
   display: flex;
-  margin-bottom: 20px;
+  margin-bottom: 5px;
   align-items: center;
   width: 100%;
   justify-content: center;

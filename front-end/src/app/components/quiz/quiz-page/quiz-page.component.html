@@ -22,14 +22,15 @@
                 <div class="hint" [ngClass]="{ 'hidden': !hintDisplay }">
                   <app-onglet-indice [question]="quiz.questions[questionNumberInt()]"></app-onglet-indice>
                 </div>
+                <div class="next-button" [ngClass]="{ 'hidden': !quiz.questions[questionNumberInt()].showNextButton }">
+                    <button class="next-btn" (click)="nextQuestion()">Suivant</button>
+                </div>
                 <div class="quiz-interaction-container" [ngClass]="{ 'hidden': quiz.questions[questionNumberInt()].showNextButton || !displayInteractionReminder }">
                   <app-interaction-reminder></app-interaction-reminder>
                 </div>
               </div>              
 
-            <div class="next-button" [ngClass]="{ 'hidden': !quiz.questions[questionNumberInt()].showNextButton }">
-                <button class="next-btn" (click)="nextQuestion()">Suivant</button>
-            </div>
+     
 
             
             <div *ngIf="quiz.questions[questionNumberInt()].showValidationButton" class="validation-buttons">
@@ -38,10 +39,6 @@
             </div>
 
 
-
-            <div *ngIf="quiz.questions[questionNumberInt()].message && !displayAnswer" class="feedback-message">
-                {{ quiz.questions[questionNumberInt()].message }}
-            </div>
             
             <!-- version servicesUpdate --> 
             <div *ngIf="displayAnswer" class="feedback-answer">
@@ -57,7 +54,7 @@
                 [class.correct]="quiz.questions[questionNumberInt()].answerChecked && quizLogic.isSelectedOptionCorrect(quiz.id, quiz.questions[questionNumberInt()].id)"
                 [class.wrong]="quiz.questions[questionNumberInt()].answerChecked && !quizLogic.isSelectedOptionCorrect(quiz.id, quiz.questions[questionNumberInt()].id)"
                 [ngStyle]="{
-                    'font-size': getFontSize(),
+                    'font-size': '2rem',
                 }"  
                 >
                 {{ quiz.questions[questionNumberInt()].message }}
