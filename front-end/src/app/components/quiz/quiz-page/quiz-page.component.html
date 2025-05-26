@@ -22,14 +22,15 @@
                 <div class="hint" [ngClass]="{ 'hidden': !hintDisplay }">
                   <app-onglet-indice [question]="quiz.questions[questionNumberInt()]"></app-onglet-indice>
                 </div>
+                <div class="next-button" [ngClass]="{ 'hidden': !quiz.questions[questionNumberInt()].showNextButton }">
+                    <button class="next-btn" (click)="nextQuestion()">Suivant</button>
+                </div>
                 <div class="quiz-interaction-container" [ngClass]="{ 'hidden': quiz.questions[questionNumberInt()].showNextButton || !displayInteractionReminder }">
                   <app-interaction-reminder></app-interaction-reminder>
                 </div>
               </div>              
 
-            <div class="next-button" [ngClass]="{ 'hidden': !quiz.questions[questionNumberInt()].showNextButton }">
-                <button class="next-btn" (click)="nextQuestion()">Suivant</button>
-            </div>
+     
 
             
             <div *ngIf="quiz.questions[questionNumberInt()].showValidationButton" class="validation-buttons">
