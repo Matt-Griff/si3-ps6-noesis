@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, SimpleChanges } from '@angular/core';
 import { User, Gender } from 'src/models/user.model';
 import { UserStats } from 'src/models/user-stats.model';
 import { UserStatsDisplay } from 'src/models/user-stats.model';
@@ -10,11 +10,21 @@ import { ConfigurationProfile, FontSize, ImageSize } from 'src/models/configurat
     styleUrls: ['./user-stats-profile-info.component.scss'],
 })
 export class UserStatsProfileInfoComponent {
-  @Input() user!: User;
+  @Input() user: User | null = null;
   @Input() stats: UserStats | null = null;
   @Input() userStats: any;
+  public configProfile: ConfigurationProfile = this.getDefaultConfig();
   
   @Output() statsReset = new EventEmitter<void>();
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['user']) {
+      const user = changes['user'].currentValue as User | null;
+      this.configProfile = user?.configurationProfile || this.getDefaultConfig();
+
+      console.log('Configuration Profile:', this.configProfile);
+    }
+  }
 
   get displayStats(): UserStatsDisplay {
     return this.stats ? this.transformStats(this.stats) : this.getDefaultStats();

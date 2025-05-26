@@ -1,7 +1,7 @@
 <app-user-stats-layout-container>
   <div class="profile-container">
     <div class="profile-header">
-      <img id="profil_img" src="{{ user.profilePicture }}" alt="avatar" />
+      <img id="profil_img" src="{{ user?.profilePicture }}" alt="avatar" />
       <div class="profile-info">
         <p>{{ displayName }}</p>
         <p>{{ displayGender }}</p>
@@ -9,6 +9,45 @@
       </div>
       <!-- <button class="profile-edit-btn">Gérer le profil</button> -->
     </div>
+    <div class="profile-details config-grid" *ngIf="configProfile">
+    <h3>Paramètres de configuration</h3>
+
+    <div class="config-item">
+      <label>Délai avant indice (s)</label>
+      <span>{{ configProfile.hintAfterXSeconds }}</span>
+    </div>
+    <div class="config-item">
+      <label>Rappel d’interaction (s)</label>
+      <span>{{ configProfile.interactionReminderAfterXSeconds }}</span>
+    </div>
+
+    <div class="config-item">
+      <label>Échecs avant suppression</label>
+      <span>{{ configProfile.RemoveAnswerAfterXFails }}</span>
+    </div>
+    <div class="config-item">
+      <label>Échecs avant question suivante</label>
+      <span>{{ configProfile.skipToNextQuestionAfterXFails }}</span>
+    </div>
+
+    <div class="config-item">
+      <label>Confirmation avant validation</label>
+      <span>{{ configProfile.confirmationBeforeValidation ? 'Oui' : 'Non' }}</span>
+    </div>
+    <div class="config-item">
+      <label>Max. réponses par question</label>
+      <span>{{ configProfile.maximumOfAnswersPerQuestion }}</span>
+    </div>
+
+    <div class="config-item">
+      <label>Taille de la police</label>
+      <span>{{ configProfile.fontSize }}</span>
+    </div>
+    <div class="config-item">
+      <label>Taille des images</label>
+      <span>{{ configProfile.imageSize }}</span>
+    </div>
+  </div>
   </div>
   <ng-content ></ng-content>
 </app-user-stats-layout-container>

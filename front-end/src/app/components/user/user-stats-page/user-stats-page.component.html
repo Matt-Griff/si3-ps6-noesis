@@ -1,17 +1,17 @@
 <app-navbar-quiz-page></app-navbar-quiz-page>
-<app-user-stats-profile-info
-  id="info"
-  [user]="currentUser!"
-  [userStats]="userStats"
->
-  <ng-container *ngIf="quizAttempts$ | async as quizAttempts">
+<ng-container *ngIf="quizAttempts$ | async as quizAttempts">
+  <app-user-stats-profile-info
+    id="info"
+    [user]="currentUser!"
+    [userStats]="userStats"
+  >
     <app-user-stats-charts
       id="charts"
       [userQuizAttempts]="quizAttempts"
       [user]="currentUser!"
     ></app-user-stats-charts>
-  </ng-container>
-</app-user-stats-profile-info>
+  </app-user-stats-profile-info>
+</ng-container>
 
 <ng-container *ngIf="quizAttempts$ | async as quizAttempts">
   <app-user-stats-history
