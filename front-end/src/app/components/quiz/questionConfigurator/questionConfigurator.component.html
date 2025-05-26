@@ -7,6 +7,15 @@
             <input type="text" class="answer-input" placeholder="Entrez le titre de la question" formControlName="intitule" required>
         </div>
 
+        <div class="difficuulty">
+            <label for="difficulty">Difficulté : </label>
+            <select class="difficulty-select" formControlName="difficulty" required>
+                <option value="easy" selected>Facile</option>
+                <option value="medium">Moyen</option>
+                <option value="hard">Difficile</option>
+            </select>
+        </div>
+
         <div class="answers">
             <label for="answers">Réponses :</label>
             <div class="answer" *ngFor="let answer of answers; let i = index">

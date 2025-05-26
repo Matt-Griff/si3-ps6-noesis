@@ -1,6 +1,6 @@
 const { Router } = require("express");
 
-const { getUsers, getUserById, createUser, modifyUser, modifyUserConfig } = require("./manager");
+const { getUsers, getUserById, createUser, modifyUser, modifyUserConfig, deleteUser } = require("./manager");
 const router = new Router();
 
 // GET /api/users
@@ -76,7 +76,8 @@ router.put("/:id/config", (req, res) => {
 router.delete("/:id", (req, res) => {
     try {
         if(req.params.id !== undefined && req.params.id !== null) {
-            return modifyUser(req, res);
+            console.log(`Deleting user with ID: ${req.params.id}`);
+            return deleteUser(req, res);
         }
     } catch (err) {
         return res.status(500).json({ error: err.message });

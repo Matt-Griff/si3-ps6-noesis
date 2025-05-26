@@ -8,7 +8,4 @@ export interface QuizAttempt {
     date: Date;
     globalStats: QuizAttemptStats;
     questionStats : QuestionStats[];//utile pr l'affichage détaillé pour chaque question
-
-
-
 }

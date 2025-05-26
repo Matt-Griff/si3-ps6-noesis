@@ -18,14 +18,12 @@ export class QuizPageEndComponent {
   constructor(private router: Router) {}
 
   returnHome() {
-    this.router.navigate(['/']).then(() => {
-      window.location.reload();
-    });
+    this.router.navigate(['/']);
   }
 
   returnToQuiz() {
-    this.router.navigate(['/quizPage', this.quiz?.id]).then(() => {
-      window.location.reload();
-    });
-  }
+    this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+    this.router.navigate(['/quizPage', this.quiz?.id]);
+  });
+}
 }

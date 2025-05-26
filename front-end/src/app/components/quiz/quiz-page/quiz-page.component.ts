@@ -1,6 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { startWith } from 'rxjs';
 import { ConfigurationProfile } from 'src/models/configuration-profile.model';
 import { Answer, Difficulty } from 'src/models/question.model';
 import { Quiz } from 'src/models/quiz.model';
@@ -14,7 +13,7 @@ import { StatsService } from 'src/services/user-stats.service';
   templateUrl: './quiz-page.component.html',
   styleUrls: ['./quiz-page.component.scss']
 })
-export class quizPage {
+export class quizPage implements OnInit, OnDestroy{
   quiz!: Quiz;
   quizList!: Quiz[];
   questionNumber: string = '0';
@@ -45,33 +44,57 @@ export class quizPage {
 
   ngOnInit(): void {
     const quizId = this.route.snapshot.paramMap.get('id');
+    if (!quizId) {
+      console.error('Quiz ID non trouvé dans l’URL.');
+      return;
+    }
 
     this.quizService.quizzes$.subscribe((quizzes: Quiz[]) => {
-      this.quiz = quizzes.find((q) => q.id == quizId)!;
-
-      if (this.quiz) {
+      const foundQuiz = quizzes.find(q => q.id.toString() === quizId);
+      
+      if (foundQuiz && foundQuiz?.questions?.length > 0
+        && foundQuiz.questions.every(q => Array.isArray(q.answers) && q.answers.length > 0)
+      ) {
+        this.quiz = foundQuiz;
+        this.configQuiz();
         this.startQuestionTimer();
       } else {
-        console.error('Quiz introuvable !');
+        console.error('Quiz introuvable ou vide !');
       }
     });
-
-    this.configQuiz();
   }
+
+  ngOnDestroy(): void {
+    this.quizService.resetQuiz(this.quiz.id);
+  }
+
+
 
   configQuiz() {
     this.config = this.userService.getCurrentUserConfiguration();
-    if(this.config.hintAfterXSeconds > 0){
-      this.hintTimer = this.config.hintAfterXSeconds * 1000; 
+
+    if (!this.quiz || !this.quiz.questions || this.quiz.questions.length === 0) {
+      console.error('Quiz ou questions non chargés');
+      return;
+    }
+
+    if (this.config.hintAfterXSeconds > 0) {
+      this.hintTimer = this.config.hintAfterXSeconds * 1000;
       this.activateHint();
     }
-    if(this.config.interactionReminderAfterXSeconds > 0){
+
+    if (this.config.interactionReminderAfterXSeconds > 0) {
       this.activateReminder();
     }
+
     this.numberOfErrorsThreshold = this.config.skipToNextQuestionAfterXFails;
     this.answerClickedThreshold = this.config.RemoveAnswerAfterXFails;
-    this.listAnswers = this.quizLogic.getVisibleOptions(this.quiz.questions[this.questionNumberInt()], this.config.maximumOfAnswersPerQuestion);
+
+    const currentQuestion = this.quiz.questions[this.questionNumberInt()];
+    this.listAnswers = this.quizLogic.getVisibleOptions(currentQuestion, this.config.maximumOfAnswersPerQuestion);
   }
+
+
 
   activateReminder() {
     this.displayInteractionReminder = false;
@@ -93,17 +116,18 @@ export class quizPage {
     this.displayAnswer = false; 
     this.resetQuestionConfiguration();
 
-    let number = this.getNextQuestionNumber();
-    if(number === -1){
+    let nextIndex = this.getNextQuestionNumber();
+    if(nextIndex === -1){
       this.statsService.incrementGamesPlayed(this.userService.getCurrentUserId());
       this.quizFinished = true;
+      this.sendStats();
       // Reload to home page
       // this.router.navigate(['/']).then(() => {
       //   window.location.reload();
       // });
       return;
     }  
-    this.questionNumber = number.toString();
+    this.questionNumber = nextIndex.toString();
     this.listAnswers = this.quizLogic.getVisibleOptions(this.quiz.questions[this.questionNumberInt()], this.config.maximumOfAnswersPerQuestion);
     this.startQuestionTimer();
   }
@@ -116,8 +140,12 @@ export class quizPage {
 
  
 
-  questionNumberInt(){
-    return parseInt(this.questionNumber);
+  questionNumberInt() {
+    const num = parseInt(this.questionNumber);
+    if (!this.quiz || !this.quiz.questions || isNaN(num) || num >= this.quiz.questions.length) {
+      return 0;
+    }
+    return num;
   }
 
   getIdofCurrentQuestion(){
@@ -141,45 +169,71 @@ export class quizPage {
   }
   
   validateQuestion() {
-    
-    const isCorrect = this.quizLogic.validateAnswer(this.quiz.id, this.quiz.questions[this.questionNumberInt()].id, this.answerClickedThreshold);
-    if(isCorrect){
-      this.currentStreak++;
-    }
-    const responseTime = (Date.now() - this.questionStartTime) / 1000;
-    
-    this.statsService.recordAnswer(
-      this.quiz.id,
-      this.getIdofCurrentQuestion(),
-      isCorrect,
-      responseTime,
-      this.currentDifficulty,
-      this.hintDisplay
+    console.log('validateQuestion() called');
+    console.log("quiz.id →", this.quiz.id);
+    console.log("question.id →", this.getIdofCurrentQuestion());
 
-    );
-  
-    this.statsService.statsUpdated.next(); 
-  
-    if(this.quiz.questions[this.questionNumberInt()].numberOfErrors >= this.numberOfErrorsThreshold){
-      this.displayAnswer = true;
-      this.answerDisabled = true;
-      if(this.currentStreak > 0){
-        this.currentStreak--; // Reset the streak
-      }
-      setTimeout(() => {
-        this.nextQuestion();   
-      }, this.answerTimer);  
-    }
+    this.quizLogic
+      .validateAnswer(this.quiz.id, this.getIdofCurrentQuestion(), this.answerClickedThreshold)
+      .subscribe((isCorrect: boolean) => {
+        console.log(`Résultat validation : ${isCorrect ? 'Correct' : 'Incorrect'}`);
+        if (isCorrect) {
+          this.currentStreak++;
+        }
+
+        const responseTime = (Date.now() - this.questionStartTime) / 1000;
+
+        this.statsService.recordAnswer(
+          this.quiz.id,
+          this.getIdofCurrentQuestion(),
+          isCorrect,
+          responseTime,
+          this.currentDifficulty,
+          this.hintDisplay
+        );
+
+        this.statsService.statsUpdated.next();
+
+        if (this.quiz.questions[this.questionNumberInt()].numberOfErrors >= this.numberOfErrorsThreshold) {
+          this.displayAnswer = true;
+          this.answerDisabled = true;
+
+          if (this.currentStreak > 0) {
+            this.currentStreak--;
+          }
+
+          setTimeout(() => {
+            this.nextQuestion();
+          }, this.answerTimer);
+        }
+      });
   }
 
-  selectAnswer(answerId : string){
-    this.quizLogic.selectOption(this.quiz.id, this.quiz.questions[this.questionNumberInt()].id, answerId)
-  }
 
-  confirmAnswer(answerId: string){
-    this.selectAnswer(answerId);
+  /*selectAnswer(answerId: string) {
+    const question = this.quiz.questions[this.questionNumberInt()];
+
+    // ✅ Mise à jour locale — Angular le voit !
+    question.selectedOptionId = answerId;
+    question.answerChecked = false;
+    question.showValidationButton = true;
+    question.message = 'Cliquez sur Valider pour confirmer votre réponse';
+
+    // ✅ Envoi au backend via le service, mais affichage géré localement
+    this.quizLogic.selectOption(this.quiz.id, question.id, answerId).subscribe(() => {
+      console.log('Réponse sélectionnée enregistrée côté backend');
+    });
+  }*/
+
+
+
+
+  confirmAnswer(answerId: string, questionId: string) {
+    console.log('confirmAnswer() called');
+    this.clickAnswer(questionId, answerId);
     this.validateQuestion();
   }
+
 
   getLetterForQuestion(number: number): string {
     const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -187,10 +241,35 @@ export class quizPage {
   }
 
   clickAnswer(questionId: string, answerId: string) {
-    if(!this.answerDisabled){
-      this.config.confirmationBeforeValidation ? this.selectAnswer(answerId) : this.confirmAnswer(answerId)
+    console.log(`clickAnswer() → questionId: ${questionId}, answerId: ${answerId}`);
+    if (!this.answerDisabled) {
+      const question = this.quiz.questions[this.questionNumberInt()];
+      question.selectedOptionId = answerId;
+      question.answerChecked = false;
+
+      question.showValidationButton = true;
+      question.message = 'Cliquez sur Valider pour confirmer votre réponse';
+
+      console.log('→ showValidationButton:', question.showValidationButton);
+      console.log('→ message:', question.message);
+
+      // ✅ Appel service
+      this.quizLogic.selectOption(this.quiz.id, questionId, answerId).subscribe(() => {
+        console.log('Option sélectionnée mise à jour sur le backend');
+      });
+
+      // ✅ Ne valide pas automatiquement même si confirmationBeforeValidation = false
+      // (pour test : laisse ce bloc commenté)
+      /*
+      if (!this.config.confirmationBeforeValidation) {
+        this.validateQuestion();
+      }
+      */
     }
   }
+
+
+
 
   getFontSize(): string {
     switch (this.config.fontSize) {
@@ -281,5 +360,27 @@ export class quizPage {
     }
 
     return number;
+  }
+
+  private sendStats() {
+    this.statsService.sendStats(this.quiz.id);
+  }
+
+
+
+
+  cancelAnswer() {
+    const question = this.quiz.questions[this.questionNumberInt()];
+    question.selectedOptionId = undefined;
+    question.showValidationButton = false;
+    question.message = '';
+    question.answerChecked = false;
+
+    this.quizLogic.resetSelection(this.quiz.id, question.id).subscribe(() => {
+      console.log("Réponse annulée côté backend");
+    });
+  }
+
+
 }
-}
+
