@@ -38,10 +38,6 @@
             </div>
 
 
-
-            <div *ngIf="quiz.questions[questionNumberInt()].message && !displayAnswer" class="feedback-message">
-                {{ quiz.questions[questionNumberInt()].message }}
-            </div>
             
             <!-- version servicesUpdate --> 
             <div *ngIf="displayAnswer" class="feedback-answer">
@@ -57,7 +53,7 @@
                 [class.correct]="quiz.questions[questionNumberInt()].answerChecked && quizLogic.isSelectedOptionCorrect(quiz.id, quiz.questions[questionNumberInt()].id)"
                 [class.wrong]="quiz.questions[questionNumberInt()].answerChecked && !quizLogic.isSelectedOptionCorrect(quiz.id, quiz.questions[questionNumberInt()].id)"
                 [ngStyle]="{
-                    'font-size': getFontSize(),
+                    'font-size': '2rem',
                 }"  
                 >
                 {{ quiz.questions[questionNumberInt()].message }}
