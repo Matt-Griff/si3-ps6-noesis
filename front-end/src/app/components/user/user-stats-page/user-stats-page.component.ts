@@ -24,7 +24,6 @@ import { Subject } from 'rxjs';
 })
 export class UserStatsPageComponent implements OnInit, OnDestroy {
   private userStatsService = inject(UserStatsService);
-  private userService = inject(UserService);
   // private userService = inject(UserService);
   private route = inject(ActivatedRoute);
   private router = inject(Router); //todo btn retour
@@ -41,7 +40,11 @@ export class UserStatsPageComponent implements OnInit, OnDestroy {
   selectedItems: { id: number; itemName: string }[] = [];
   dropdownSettings = {};
 
-  constructor() {}
+  constructor(
+    private statsService: StatsService,
+    private userService: UserService,
+    private cdRef: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
     this.routeSubsciption = this.route.params.subscribe((params) => {

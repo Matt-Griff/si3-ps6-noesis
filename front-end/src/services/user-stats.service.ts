@@ -320,7 +320,7 @@ export class StatsService {
     return {
       avgTimePerQuestion: totalQuestions ? totalTime / totalQuestions : 0,
       avgNumberOfAttemptsPerQuestion: totalQuestions ? this.quiz2Results.reduce((sum, r) => sum + r.attempts, 0) / totalQuestions : 0,
-      avgInteractionRemindersPerQuestion: totalQuestions ? (totalHintsUsed / totalQuestions) : 0,
+      avgInteractionRemindersPerQuestion: totalQuestions ? (totalHintsUsed / totalQuestions)*100 : 0,
       avgScore: totalQuestions ? (correctAnswers / totalQuestions) * 100 : 0,
       avgRemovedAnswers: 0,
       hintRate: totalQuestions ? (totalHintsUsed / totalQuestions) * 100 : 0,
