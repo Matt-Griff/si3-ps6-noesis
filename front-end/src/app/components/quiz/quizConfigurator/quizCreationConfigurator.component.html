@@ -1,35 +1,61 @@
 <div id="quiz-configurator">
-    <h1 class="centered_h1">Configuration du quiz</h1>
+  <h1 class="centered_h1">Configuration du quiz</h1>
 
-    <form id="quiz-config-form" [formGroup]="formGroup" method="POST">
+  <form id="quiz-config-form" [formGroup]="formGroup" method="POST">
+    <!-- Deux colonnes -->
+    <div class="form-columns">
+      <!-- Colonne gauche : infos quiz -->
+      <div class="left-column">
         <div class="form-group">
-            <label for="quiz-name">Nom du quiz:</label>
-            <input type="text" class="form-input" placeholder="Entrez le nom du quiz" required formControlName="name">
+          <label for="quiz-name">Nom du quiz:</label>
+          <input
+            type="text"
+            class="form-input"
+            placeholder="Entrez le nom du quiz"
+            required
+            formControlName="name"
+          />
         </div>
 
         <div class="form-group">
-            <label for="quiz-tags">Thème:</label>
-            <select class="form-select" required formControlName="theme">
-                <option value="" disabled selected>Choisissez un thème</option>
-                <option value="Histoire">Histoire</option>
-                <option value="Littérature">Littérature</option>
-                <option value="Sciences">Sciences</option>
-                <option value="Géographie">Géographie</option>
-                <option value="Animaux">Animaux</option>
-            </select>
+          <label for="quiz-tags">Thème:</label>
+          <select class="form-select" required formControlName="theme">
+            <option value="" disabled selected>Choisissez un thème</option>
+            <option value="Histoire">Histoire</option>
+            <option value="Littérature">Littérature</option>
+            <option value="Sciences">Sciences</option>
+            <option value="Géographie">Géographie</option>
+            <option value="Animaux">Animaux</option>
+          </select>
         </div>
 
         <div class="form-group">
-            <label for="quiz-images">Avec images ?</label>
-            <input type="radio" [value]="true" formControlName="withImage" required> Oui
-            <input type="radio" [value]="false" formControlName="withImage" required> Non
+          <label for="quiz-images">Avec images ?</label>
+          <input type="radio" [value]="true" formControlName="withImage" required /> Oui
+          <input type="radio" [value]="false" formControlName="withImage" required /> Non
         </div>
 
         <div class="form-group">
-            <label for="quiz-description">Description:</label>
-            <textarea class="form-input" placeholder="Entrez une description du quiz" required formControlName="description"></textarea>
-        </div>  
+          <label for="quiz-description">Description:</label>
+          <textarea
+            class="form-input"
+            placeholder="Entrez une description du quiz"
+            required
+            formControlName="description"
+          ></textarea>
+        </div>
+      </div>
 
+      <!-- Colonne droite : questions -->
+      <div class="right-column">
         <app-questions-container [quiz]="quiz"></app-questions-container>
-    </form>
+      </div>
+    </div>
+
+    <!-- Boutons bas -->
+    <div class="form-buttons">
+      <button type="submit" class="submit-button">Enregistrer le quiz</button>
+      <button type="button" class="cancel-button">Annuler</button>
+    </div>
+  </form>
 </div>

@@ -33,10 +33,11 @@
      
 
             
-            <div *ngIf="quiz.questions[questionNumberInt()].showValidationButton" class="validation-buttons">
+            <div *ngIf="config?.confirmationBeforeValidation && quiz.questions[questionNumberInt()].showValidationButton" class="validation-buttons">
                 <button class="validate-btn" (click)="validateQuestion()">Valider mon choix</button>
                 <button class="cancel-btn" (click)="cancelAnswer()">Annuler mon choix</button>
             </div>
+
 
 
             
@@ -51,8 +52,8 @@
             </div>
             
             <div *ngIf="quiz.questions[questionNumberInt()].message && !displayAnswer" class="feedback-message" 
-                [class.correct]="quiz.questions[questionNumberInt()].answerChecked && quizLogic.isSelectedOptionCorrect(quiz.id, quiz.questions[questionNumberInt()].id)"
-                [class.wrong]="quiz.questions[questionNumberInt()].answerChecked && !quizLogic.isSelectedOptionCorrect(quiz.id, quiz.questions[questionNumberInt()].id)"
+                [class.correct]="quiz.questions[questionNumberInt()].showNextButton"
+                [class.wrong]="!quiz.questions[questionNumberInt()].showNextButton"
                 [ngStyle]="{
                     'font-size': '2rem',
                 }"  
@@ -75,11 +76,12 @@
                 (click)="clickAnswer(quiz.questions[questionNumberInt()].id, answer.id)"
                 [disabled]="quiz.questions[questionNumberInt()].answerChecked && answer.isCorrect">
 
-                <img *ngIf="answer.image" [src]="answer.image" [alt]="answer.text" class="answer-img" 
-                [ngStyle]="{
-                    'width': getImageSize(),
-                }"
-                >
+                <img *ngIf="quiz.withImage && answer.image"
+                    [src]="answer.image"
+                    [alt]="answer.text"
+                    class="answer-img"
+                    [ngStyle]="{ 'width': getImageSize() }">
+
 
                 <div class="caption-wrapper">
                     <div class="caption"
