@@ -1,4 +1,3 @@
-<app-user-stats-layout-container>
   <div id="historyContainer" class="history">
     <h2>Historique des parties</h2>
 
@@ -17,15 +16,15 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let quizAttempt of this.userQuizAttempts()" class="game-entry" >
-            <td>{{ quizAttempt.quizId }}</td>
-            <td>{{ quizAttempt.date }}</td>
+          <tr *ngFor="let quizAttempt of this.attemptsWithQuizName" class="game-entry" >
+            <td>{{ quizAttempt.quizName }}</td>
+            <td>{{ quizAttempt.date | date:'yyyy-MM-dd' }}</td>
             <td>{{ quizAttempt.globalStats.avgScore| number:'1.0-0' }}%</td>
             <td>{{ quizAttempt.globalStats.avgTimePerQuestion }} secondes</td>
             <td>{{ quizAttempt.globalStats.avgNumberOfAttemptsPerQuestion }}</td>
             <td>{{ quizAttempt.globalStats.skipRate + '%'}}</td>
             
-            <td>{{ quizAttempt.globalStats.hintRate}}</td>
+            <td>{{ quizAttempt.globalStats.hintRate + '%'}}</td>
             <td>
               <button (click)="goToQuizDetails(quizAttempt.quizId, quizAttempt.id)" class="details-btn">Détails</button>
             </td>
@@ -34,4 +33,3 @@
       </table>
     </div>
   </div>
-</app-user-stats-layout-container>

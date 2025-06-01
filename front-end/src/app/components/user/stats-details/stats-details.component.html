@@ -14,7 +14,7 @@
           <th>Réponse</th>
           <th>Tentatives</th>
           <th>Temps</th>
-          <th>Difficulté</th>
+          <!-- <th>Difficulté</th> -->
           <th>Indice</th>
         </tr>
       </thead>
@@ -34,7 +34,7 @@
                 : (question.time / 60 | number: '1.0-0') + ' min ' + (question.time % 60 | number: '1.0-0') + ' sec'
             }}
           </td>
-          <td>Récupérer la difficulité</td>
+          <!-- <td>Récupérer la difficulité</td> -->
           <td>{{ question.hintUsed ? '✓' : '✗' }}</td>
         </tr>
       </tbody>

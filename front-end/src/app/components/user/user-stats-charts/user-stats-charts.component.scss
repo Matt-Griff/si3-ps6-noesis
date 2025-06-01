@@ -1,90 +1,100 @@
 .chart-container {
-    background-color: #fff;
-    padding: 35px;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    margin-top: 20px;
-    // width: 60%;
-    flex:1;
-  }
-  
-  .filters {
-    display: flex;
-    flex-wrap: wrap;  
-    gap: 20px; 
-    margin-bottom: 20px;
-  }
-  
-  /* Style des labels */
-  .filters label {
-    font-size: 14px;
-    font-weight: bold;
-    color: #333;
-  }
-  
-  .filters select {
-    padding: 8px 12px;
-    font-size: 14px;
-    border-radius: 4px;
-    border: 1px solid #ddd;
-    background-color: #f9f9f9;
-    width: 200px;
-    transition: border 0.3s ease-in-out;
-  }
-  
-  .filters select:focus {
-    border: 1px solid #007bff;
-    outline: none;
-    background-color: #fff;
-  }
-  
- 
+  background-color: #fff;
+  padding: 35px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  // width: 60%;
+  flex: 1;
+}
 
-  .c-btn{
-    background: #fff;
-    border: 1px solid #ccc;
-    color: #333;
-  }
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
 
-  .filters {
-    display: flex;
-    flex-wrap: wrap;  
-    gap: 20px; 
-    margin-bottom: 20px;
-  }
-  
-  .filters div {
-    display: flex;
-    flex-direction: column; 
-    gap: 5px; 
-  }
-  
-  .filters label {
-    font-size: 14px;
-    font-weight: bold;
-    color: #333;
-  }
-  
-  .filters select {
-    padding: 8px 12px;
-    font-size: 14px;
-    border-radius: 4px;
-    border: 1px solid #ddd;
-    background-color: #f9f9f9;
-    width: 200px;
-    transition: border 0.3s ease-in-out;
-  }
-  
-  .filters select:focus {
-    border: 1px solid #007bff;
-    outline: none;
-    background-color: #fff;
+/* Style des labels */
+.filters label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+}
+
+.filters select {
+  padding: 8px 12px;
+  font-size: 14px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  background-color: #f9f9f9;
+  width: 80%;
+  height: 80%;
+  transition: border 0.3s ease-in-out;
+}
+
+.filters select:focus {
+  border: 1px solid #007bff;
+  outline: none;
+  background-color: #fff;
+}
+
+.c-btn {
+  background: #fff;
+  border: 1px solid #ccc;
+  color: #333;
+}
+
+.filters div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.filters label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+}
+
+.filters select:focus {
+  border: 1px solid #007bff;
+  outline: none;
+  background-color: #fff;
+}
+
+.filters div {
+  flex: 1;
+}
+.filters #quiz-select-container {
+  flex: 2;
+}
+
+:host {
+  ::ng-deep angular2-multiselect .selected-list .c-list {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    max-height: 40px !important;
+    white-space: nowrap !important;
+    width: 85%;
   }
 
-  .filters div {
-    flex: 1; /* Permet au conteneur de s'étendre */
+  ::ng-deep angular2-multiselect .selected-list .c-list .c-token {
+    flex: 0 0 auto !important;
+    margin-right: 6px !important;
+    white-space: nowrap !important;
   }
-  .filters #quiz-select-container {
-    flex:2;
+  ::ng-deep angular2-multiselect .c-btn {
+    width: 80% !important;
   }
 
+  #quiz-select-container {
+    max-width: 300px !important;
+    min-width: 150px !important;
+  }
+
+  ::ng-deep angular2-multiselect .dropdown-list {
+    max-height: 180px !important;
+    overflow-y: auto !important;
+  }
+}

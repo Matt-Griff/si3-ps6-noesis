@@ -77,7 +77,7 @@ export class UserStatsChartsComponent implements OnInit, OnChanges {
       );
       this.dropdownList = this.quizzes.map(quiz => ({
         id: quiz.id,
-        itemName: `${quiz.id} - ${quiz.name}`
+        itemName: `${quiz.name}`
       }));
 
     
@@ -105,7 +105,7 @@ export class UserStatsChartsComponent implements OnInit, OnChanges {
       );
       this.dropdownList = this.quizzes.map(quiz => ({
         id: quiz.id,
-        itemName: `${quiz.id} - ${quiz.name}`
+        itemName: `${quiz.name}`
       }));
 
     
