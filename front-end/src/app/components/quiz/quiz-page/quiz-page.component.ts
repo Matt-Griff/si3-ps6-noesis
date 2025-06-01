@@ -206,6 +206,8 @@ export class quizPage implements OnInit, OnDestroy{
             this.nextQuestion();
           }, this.answerTimer);
         }
+
+
       });
   }
 
@@ -241,14 +243,25 @@ export class quizPage implements OnInit, OnDestroy{
   }
 
   clickAnswer(questionId: string, answerId: string) {
+    if (!this.config) {
+      console.warn('⚠️ config non chargée au moment de clickAnswer()');
+      return;
+    }
+
     console.log(`clickAnswer() → questionId: ${questionId}, answerId: ${answerId}`);
     if (!this.answerDisabled) {
       const question = this.quiz.questions[this.questionNumberInt()];
       question.selectedOptionId = answerId;
       question.answerChecked = false;
 
-      question.showValidationButton = true;
-      question.message = 'Cliquez sur Valider pour confirmer votre réponse';
+      if (this.config.confirmationBeforeValidation){
+        question.showValidationButton = true;
+        question.message = 'Cliquez sur Valider pour confirmer votre réponse';
+      } else {
+        this.validateQuestion();
+        this.quizLogic.resetSelection(this.quiz.id, questionId);
+      }
+
 
       console.log('→ showValidationButton:', question.showValidationButton);
       console.log('→ message:', question.message);
