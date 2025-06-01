@@ -3,15 +3,28 @@
   height: calc(100vh - 100px);
 }
 
-#configContainer1 {
+/*#configContainer1 {
   grid-column: 1;
   grid-row: 1 / 3;
+}*/
+
+form {
+  display: grid;
+  column-gap: 30px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  row-gap: 20px;
+  background: linear-gradient(to right, white 49%, white 51%);
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  margin: 0 auto;
 }
 
-#configContainer13 {
+
+/*#configContainer13 {
   grid-column: 1;
-  grid-row: 3 / 5;
-}
+  grid-row: 3 / 5;}*/
 
 .configProfileSelect {
   width: 100%;
@@ -48,10 +61,10 @@
   margin: 0 auto;
 }
 
-#configContainer2 {
+/*#configContainer2 {
   grid-column: 1;
   grid-row: 5 / 10;
-}
+}*/
 
 .quizNumberConfig > div {
   padding: 10px;
@@ -65,15 +78,28 @@ form > div {
   box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.2);
   background: #d6e6f2;
   margin-bottom: 10px;
-  padding: 10px;
-  width: 90%;
+  padding: 15px;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 8px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+  border-right: 2px solid white;
 }
 
-form{
+form > div:nth-child(odd) {
+  margin-right: 15px;
+}
+
+form > div:nth-child(even) {
+  margin-left: 15px;
+}
+
+
+/*form{
   display: flex;
   flex-direction: column;
   align-items: center;
-}
+}*/
 
 .configSettings {
   width: 100%;
@@ -83,12 +109,124 @@ form{
   flex-direction: column;
 }
 
+#configContainer12 {
+  grid-column: 1 / -1; /* 👈 s'étend sur les 2 colonnes */
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.buttonContainer {
+  display: flex;
+  justify-content: center; /* 👈 centre horizontalement les boutons */
+  gap: 30px;                /* 👈 espace entre les boutons */
+  width: auto;
+}
+
+.buttonContainer > button {
+  padding: 10px 20px;
+  font-size: 18px;
+  min-width: 140px;
+}
+
+.range-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.range-wrapper .range-min,
+.range-wrapper .range-max {
+  width: 40px;
+  text-align: center;
+  font-size: 0.9em;
+}
+
+.large-slider {
+  flex: 1;
+}
+
+.configContainerParamWithValue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 4px; 
+}
+
+
+.range-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+}
+
+.range-value {
+  text-align: center;
+  margin-top: -5px; 
+  font-weight: bold;
+  font-size: 0.95em;
+  line-height: 1;
+}
+
+
+.info-icon-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-left: 6px;
+}
+
+.info-icon {
+  background-color: #007bff;
+  color: white;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  font-size: 12px;
+  text-align: center;
+  line-height: 16px;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  width: 220px;
+  background-color: #333;
+  color: #fff;
+  text-align: left;
+  padding: 8px;
+  border-radius: 6px;
+  position: absolute;
+  z-index: 10;
+  font-size: medium;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.info-icon-wrapper:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+
+
+
 .configSettingsParam {
   display: flex;
   flex-direction: row;
   justify-content: space-evenly;
   width: 100%;
 }
+
+/*#configContainer12 {
+  grid-column: 1 / -1;
+}*/
+
 
 .configSettingsDescription {
   display: flex;
@@ -106,10 +244,10 @@ form{
   font-size: 25px;
 }
 
-#configContainer3 {
+/*#configContainer3 {
   grid-column: 1;
   grid-row: 10 / 15;
-}
+}*/
 
 .configAide {
   width: 100%;
@@ -163,15 +301,15 @@ form{
   margin-left: 10px;
 }
 
-#configContainer4 {
+/*#configContainer4 {
   grid-column: 1;
   grid-row: 15 / 18;
-}
+}*/
 
-#configContainer12 {
+/*#configContainer12 {
   grid-column: 1;
   grid-row: 18 / 20;
-}
+}*/
 
 .configTailleTexte {
   width: calc(100% - 10px);
@@ -183,35 +321,35 @@ form{
   padding-left: 10px;
 }
 
-#configContainer5 {
+/*#configContainer5 {
   grid-column: 1;
   grid-row: 14 / 20;
-}
+}*/
 
-#configContainer6 {
+/*#configContainer6 {
   grid-column: 2;
   grid-row: 1 / 4;
-}
+}*/
 
-#configContainer7 {
+/*#configContainer7 {
   grid-column: 2;
   grid-row: 4 / 8;
-}
+}*/
 
-#configContainer8 {
+/*#configContainer8 {
   grid-column: 2;
   grid-row: 8 / 12;
-}
+}*/
 
-#configContainer9 {
+/*#configContainer9 {
   grid-column: 2;
   grid-row: 12 / 16;
-}
+}/*
 
-#configContainer10 {
+/*#configContainer10 {
   grid-column: 2;
   grid-row: 16 / 20;
-}
+}*/
 
 .config1 {
   height: 100%;

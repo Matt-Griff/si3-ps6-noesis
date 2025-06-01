@@ -23,20 +23,19 @@
           </div>
         </div>
         <div class="configContainerParam">
-          <label for="hintAfterXSeconds">
-            Temps avant affichage des indices :</label
-          >
-          <input
-            id="hintAfterXSeconds"
-            type="range"
-            class="large-slider"
-            formControlName="hintAfterXSeconds"
-            min="0"
-            max="120"
-            step="10"
-            list="ticks-hintAfterXSeconds"
-          />
-          <!-- graduations -->
+            <span class="range-min">0s</span>
+            <input
+              id="hintAfterXSeconds"
+              type="range"
+              class="large-slider"
+              formControlName="hintAfterXSeconds"
+              min="0"
+              max="120"
+              step="10"
+              list="ticks-hintAfterXSeconds"
+            />
+            <span class="range-max">120s</span>
+            <!-- graduations -->
           <datalist id="ticks-hintAfterXSeconds">
             <option value="0"></option>
             <option value="10"></option>
@@ -52,8 +51,10 @@
             <option value="110"></option>
             <option value="120"></option>
           </datalist>
-          <span>{{ formGroup.get("hintAfterXSeconds")?.value }} secondes</span>
         </div>
+      </div>
+      <div class="range-value">
+        {{ formGroup.get("hintAfterXSeconds")?.value }} secondes
       </div>
     </div>
 
@@ -63,12 +64,16 @@
         <div class="configSettingsTitle">
           <div class="configContainerTitle">
             Rappel d'interaction (secondes)
+            <span class="info-icon-wrapper">
+              <span class="info-icon">i</span>
+              <span class="tooltip-text">
+                En cas d’inattention de l’accueilli, un rappel contextuel s’affiche pour lui rappeler l’activité en cours.
+              </span>
+            </span>
           </div>
         </div>
         <div class="configContainerParam">
-          <label for="interactionReminderAfterXSeconds">
-            Rappel d'interaction :</label
-          >
+          <span class="range-min">0s</span>
           <input
             id="interactionReminderAfterXSeconds"
             type="range"
@@ -79,6 +84,7 @@
             step="5"
             list="ticks-interactionReminderAfterXSeconds"
           />
+          <span class="range-max">60s</span>
           <datalist id="ticks-interactionReminderAfterXSeconds">
             <option value="0"></option>
             <option value="5"></option>
@@ -94,13 +100,13 @@
             <option value="55"></option>
             <option value="60"></option>
           </datalist>
-          <span>
-            {{
-              formGroup.get("interactionReminderAfterXSeconds")?.value
-            }}
-            secondes
-          </span>
         </div>
+      </div>
+      <div class="range-value">
+        {{
+                formGroup.get("interactionReminderAfterXSeconds")?.value
+              }}
+              secondes
       </div>
     </div>
 
@@ -113,9 +119,7 @@
           </div>
         </div>
         <div class="configContainerParam">
-          <label for="RemoveAnswerAfterXFails">
-            Suppression de réponse après X échecs :</label
-          >
+          <span class="range-min">1 échec</span>
           <input
             id="RemoveAnswerAfterXFails"
             type="range"
@@ -126,6 +130,7 @@
             step="1"
             list="ticks-RemoveAnswerAfterXFails"
           />
+          <span class="range-max">5 échecs</span>
           <datalist id="ticks-RemoveAnswerAfterXFails">
             <option value="0" disabled></option>
             <option value="1"></option>
@@ -134,11 +139,9 @@
             <option value="4"></option>
             <option value="5"></option>
           </datalist>
-          <span
-            >{{ formGroup.get("RemoveAnswerAfterXFails")?.value }} échecs</span
-          >
         </div>
       </div>
+      <div class="range-value">{{ formGroup.get("RemoveAnswerAfterXFails")?.value }} échecs</div>
     </div>
 
     <!--Passer à la question suivante après X échecs -->
@@ -150,9 +153,7 @@
           </div>
         </div>
         <div class="configContainerParam">
-          <label for="skipToNextQuestionAfterXFails">
-            Passer à la question suivante après X échecs :</label
-          >
+          <span class="range-min">1 échec</span>
           <input
             id="skipToNextQuestionAfterXFails"
             type="range"
@@ -163,6 +164,7 @@
             step="1"
             list="ticks-skipToNextQuestionAfterXFails"
           />
+          <span class="range-max">5 échecs</span>
           <datalist id="ticks-skipToNextQuestionAfterXFails">
             <option value="0"></option>
             <option value="1"></option>
@@ -171,11 +173,9 @@
             <option value="4"></option>
             <option value="5"></option>
           </datalist>
-          <span>
-            {{ formGroup.get("skipToNextQuestionAfterXFails")?.value }} échecs
-          </span>
         </div>
       </div>
+      <div class="range-value">{{ formGroup.get("skipToNextQuestionAfterXFails")?.value }} échecs</div>
     </div>
 
     <!-- modale de confirmation avant validation -->
@@ -183,10 +183,16 @@
     <div id="configContainer6">
       <div class="configSettings">
         <div class="configSettingsTitle">
-          <div class="configContainerTitle">Confirmation avant validation</div>
+          <div class="configContainerTitle">Confirmation avant validation
+            <span class="info-icon-wrapper">
+              <span class="info-icon">i</span>
+              <span class="tooltip-text">
+                Permet de demander à l’accueilli de confirmer son choix de réponse avant de le valider.
+              </span>
+            </span>
+          </div>
         </div>
         <div class="configContainerParam">
-          <label>Confirmation avant validation :</label>
           <div>
             <input
               type="radio"
@@ -216,7 +222,6 @@
           <div class="configContainerTitle">Taille de la police</div>
         </div>
         <div class="configContainerParam">
-          <label for="fontSize">Taille de la police :</label>
           <select id="fontSize" class="large-select" formControlName="fontSize">
             <option *ngFor="let fontSize of fontSizes" [value]="fontSize">
               {{ fontSize }}
@@ -237,7 +242,7 @@
           <div class="configContainerTitle">Taille des images</div>
         </div>
         <div class="configContainerParam">
-          <label for="imageSize">Taille des images :</label>
+          
           <select
             id="imageSize"
             class="large-select"
@@ -260,9 +265,7 @@
           </div>
         </div>
         <div class="configContainerParam">
-          <label for="maximumOfAnswersPerQuestion">
-            Nombre maximum de réponses par question :</label
-          >
+          <span class="range-min">2</span>
           <input
             id="maximumOfAnswersPerQuestion"
             type="range"
@@ -273,19 +276,18 @@
             step="1"
             list="ticks-maximumOfAnswersPerQuestion"
           />
+          <span class="range-max">4</span>
           <datalist id="ticks-maximumOfAnswersPerQuestion">
             <option value="2"></option>
             <option value="3"></option>
             <option value="4"></option>
           </datalist>
-          <span
-            >{{
-              formGroup.get("maximumOfAnswersPerQuestion")?.value
-            }}
-            réponses</span
-          >
         </div>
       </div>
+      <div class="range-value">{{
+              formGroup.get("maximumOfAnswersPerQuestion")?.value
+            }}
+            réponses</div>
     </div>
 
     <div id="configContainer12">

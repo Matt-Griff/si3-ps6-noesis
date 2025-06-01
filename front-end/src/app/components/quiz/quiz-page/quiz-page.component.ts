@@ -112,8 +112,10 @@ export class quizPage implements OnInit, OnDestroy{
   
   nextQuestion(){
     this.answerDisabled = false;
+    this.hintDisplay = false;
 
     this.displayAnswer = false; 
+
     this.resetQuestionConfiguration();
 
     let nextIndex = this.getNextQuestionNumber();
