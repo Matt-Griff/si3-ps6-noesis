@@ -7,6 +7,9 @@ import { QuizLogicService } from 'src/services/quiz-logic.service';
 import { QuizService } from 'src/services/quiz-service.service';
 import { UserService } from 'src/services/user-service.service';
 import { StatsService } from 'src/services/user-stats.service';
+import { ViewChild } from '@angular/core';
+import { ongletIndice } from '../ongletIndice/ongletIndice.component';
+
 
 @Component({
   selector: 'app-quiz-page',
@@ -32,6 +35,7 @@ export class quizPage implements OnInit, OnDestroy{
   difficultyThreshold: number = 1; // Number of correct answers to increase or decrease difficulty
   quizFinished: boolean = false;
   answerClickedThreshold: number = 3; // Number of times the answer has been clicked before it is hidden
+  @ViewChild(ongletIndice) ongletIndiceComponent!: ongletIndice;
 
   constructor(
     private route: ActivatedRoute, 
@@ -115,6 +119,9 @@ export class quizPage implements OnInit, OnDestroy{
     this.hintDisplay = false;
 
     this.displayAnswer = false; 
+    if (this.ongletIndiceComponent) {
+      this.ongletIndiceComponent.resetIndiceToggle();
+    }
 
     this.resetQuestionConfiguration();
 
@@ -214,24 +221,6 @@ export class quizPage implements OnInit, OnDestroy{
   }
 
 
-  /*selectAnswer(answerId: string) {
-    const question = this.quiz.questions[this.questionNumberInt()];
-
-    // ✅ Mise à jour locale — Angular le voit !
-    question.selectedOptionId = answerId;
-    question.answerChecked = false;
-    question.showValidationButton = true;
-    question.message = 'Cliquez sur Valider pour confirmer votre réponse';
-
-    // ✅ Envoi au backend via le service, mais affichage géré localement
-    this.quizLogic.selectOption(this.quiz.id, question.id, answerId).subscribe(() => {
-      console.log('Réponse sélectionnée enregistrée côté backend');
-    });
-  }*/
-
-
-
-
   confirmAnswer(answerId: string, questionId: string) {
     console.log('confirmAnswer() called');
     this.clickAnswer(questionId, answerId);
@@ -268,18 +257,6 @@ export class quizPage implements OnInit, OnDestroy{
       console.log('→ showValidationButton:', question.showValidationButton);
       console.log('→ message:', question.message);
 
-      // ✅ Appel service
-      this.quizLogic.selectOption(this.quiz.id, questionId, answerId).subscribe(() => {
-        console.log('Option sélectionnée mise à jour sur le backend');
-      });
-
-      // ✅ Ne valide pas automatiquement même si confirmationBeforeValidation = false
-      // (pour test : laisse ce bloc commenté)
-      /*
-      if (!this.config.confirmationBeforeValidation) {
-        this.validateQuestion();
-      }
-      */
     }
   }
 

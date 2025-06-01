@@ -52,8 +52,8 @@
             </div>
             
             <div *ngIf="quiz.questions[questionNumberInt()].message && !displayAnswer" class="feedback-message" 
-                [class.correct]="quiz.questions[questionNumberInt()].answerChecked && quizLogic.isSelectedOptionCorrect(quiz.id, quiz.questions[questionNumberInt()].id)"
-                [class.wrong]="quiz.questions[questionNumberInt()].answerChecked && !quizLogic.isSelectedOptionCorrect(quiz.id, quiz.questions[questionNumberInt()].id)"
+                [class.correct]="quiz.questions[questionNumberInt()].showNextButton"
+                [class.wrong]="!quiz.questions[questionNumberInt()].showNextButton"
                 [ngStyle]="{
                     'font-size': '2rem',
                 }"  
