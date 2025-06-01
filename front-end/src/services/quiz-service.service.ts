@@ -217,4 +217,17 @@ updateQuiz(quiz: Quiz): Observable<any> {
       console.log('Quiz reset successfully:', quizId);
     });
   }
+
+  getQuestionsByQuizId(quizId: number): Observable<Question[]> {
+    return this.http.get<Question[]>(`${this.serverUrl}/${quizId}/questions`).pipe(
+      map(questions => {
+        return questions.map(question => {
+          return {
+            ...question,
+            answers: question.answers || []
+          };
+        });
+      })
+    );
+  }
 }

@@ -7,7 +7,7 @@
     Aucune donnée disponible pour ce quiz.
   </div>
 
-    <table class="quiz-details-table">
+    <table class="quiz-details-table" *ngIf="questions.length >0">
       <thead>
         <tr>
           <th>Question ID</th>
@@ -24,7 +24,9 @@
             [class.incorrect]="question.skip"
             [class.hint-used]="question.hintUsed"
             [class.hint-not-used]="!question.hintUsed">
-          <td>{{ question.questionId }}</td>
+            <!-- Display name of the question-->
+          <td>{{ getQuestionLabel(question.questionId) }}</td>
+          
           <td>{{ !question.skip ? '✓' : '✗' }}</td>
           <td>{{ question.numberOfFails }}</td>
           <td>
