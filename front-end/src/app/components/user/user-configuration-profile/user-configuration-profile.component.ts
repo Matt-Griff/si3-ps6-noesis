@@ -23,13 +23,18 @@ export class UserConfigurationProfileComponent implements OnInit, OnDestroy {
     this.formGroup = this.formBuilder.group({
       hintAfterXSeconds: [config.hintAfterXSeconds],
       interactionReminderAfterXSeconds: [config.interactionReminderAfterXSeconds],
-      RemoveAnswerAfterXFails: [config.RemoveAnswerAfterXFails],
-      skipToNextQuestionAfterXFails: [config.skipToNextQuestionAfterXFails],
+      RemoveAnswerAfterXFails: [Math.max(1, config.RemoveAnswerAfterXFails)],
+      skipToNextQuestionAfterXFails: [Math.max(1, config.skipToNextQuestionAfterXFails)],
       confirmationBeforeValidation: [config.confirmationBeforeValidation],
       fontSize: [config.fontSize],
       imageSize: [config.imageSize],
       maximumOfAnswersPerQuestion: [config.maximumOfAnswersPerQuestion]
     });
+    this.formGroup.get('RemoveAnswerAfterXFails')?.valueChanges.subscribe(val => {
+    if (val < 1) {
+      this.formGroup.get('RemoveAnswerAfterXFails')?.setValue(1, { emitEvent: false });
+    }
+  });
   }
 
   ngOnDestroy(): void {

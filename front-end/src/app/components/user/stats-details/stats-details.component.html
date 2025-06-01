@@ -1,12 +1,8 @@
 <app-navbar-quiz-page></app-navbar-quiz-page>
 
 <div class="details-container">
-  <h3>Détails du quiz (groupés par round)</h3>
+  <h3>Détails du quiz (groupés par partie jouée)</h3>
   
-  <div *ngIf="isLoading" class="loading-message">
-    Chargement des données...
-  </div>
-
   <div *ngIf="!isLoading && roundsList.length === 0" class="no-data-message">
     Aucune donnée disponible pour ce quiz.
   </div>
@@ -17,7 +13,7 @@
           <th>Question ID</th>
           <th>Réponse</th>
           <th>Tentatives</th>
-          <th>Temps (s)</th>
+          <th>Temps</th>
           <th>Difficulté</th>
           <th>Indice</th>
         </tr>
@@ -31,7 +27,13 @@
           <td>{{ question.questionId }}</td>
           <td>{{ !question.skip ? '✓' : '✗' }}</td>
           <td>{{ question.numberOfFails }}</td>
-          <td>{{ question.time.toFixed(2) }}</td>
+          <td>
+            {{
+              question.time < 60
+                ? (question.time | number: '1.0-0') + ' sec'
+                : (question.time / 60 | number: '1.0-0') + ' min ' + (question.time % 60 | number: '1.0-0') + ' sec'
+            }}
+          </td>
           <td>Récupérer la difficulité</td>
           <td>{{ question.hintUsed ? '✓' : '✗' }}</td>
         </tr>

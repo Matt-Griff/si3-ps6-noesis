@@ -13,50 +13,58 @@ export class QuizLogicService {
   constructor(private http: HttpClient, private quizService: QuizService) {}
 
   validateAnswer(quizId: string, questionId: string, triedThreshold: number): Observable<boolean> {
-    return this.getQuiz(quizId).pipe(
-      map((quiz: Quiz | undefined) => {
-        if (!quiz || !quiz.questions || quiz.questions.length === 0) {
-          console.error('❌ validateAnswer → quiz introuvable ou vide pour ID:', quizId);
-          return false;
-        }
+  return this.getQuiz(quizId).pipe(
+    map((quiz: Quiz | undefined) => {
+      if (!quiz || !quiz.questions || quiz.questions.length === 0) {
+        console.error('❌ validateAnswer → quiz introuvable ou vide pour ID:', quizId);
+        return false;
+      }
 
+      const question = quiz.questions.find(q => q.id === questionId);
+      if (!question) {
+        console.error("Question introuvable");
+        return false;
+      }
 
-        const question = quiz.questions.find(q => q.id === questionId);
-        if (!question) {
-          console.error("Question introuvable");
-          return false;
-        }
+      const selectedOptionId = question.selectedOptionId;
+      const selectedOption = question.answers.find(a => a.id === selectedOptionId);
+      if (!selectedOption) return false;
 
-        const selectedOption = question.answers.find(a => a.id === question.selectedOptionId);
-        if (!selectedOption) return false;
+      selectedOption.nbClicked++;
+      question.answerChecked = true;
 
-        question.answerChecked = true;
-        selectedOption.nbClicked++;
+      if (selectedOption.isCorrect) {
+        question.message = "✅ Bravo, bonne réponse !";
+        question.showValidationButton = false;
+        question.showNextButton = true;
 
-        if (selectedOption.isCorrect) {
-          question.message = "✅ Bravo, bonne réponse !";
-          question.showValidationButton = false;
-          question.showNextButton = true;
-          this.quizService.updateQuiz(quiz).subscribe();
-          return true;
-        } else {
-          question.numberOfErrors++;
-          question.message = "Vous y êtes presque! Essayez encore.";
+        this.quizService.updateQuiz(quiz).subscribe();
+        return true;
+      } else {
+        question.numberOfErrors++;
+        question.message = "❌ Vous y êtes presque! Essayez encore.";
+        question.showValidationButton = false;
 
-          if (question.numberOfErrors >= triedThreshold) {
-            selectedOption.hidden = true;
+        setTimeout(() => {
+          const toHide = question.answers.find(a => a.id === selectedOptionId);
+          if (toHide && question.numberOfErrors >= triedThreshold) {
+            toHide.hidden = true;
           }
 
-          question.answerChecked = false;
           question.selectedOptionId = undefined;
-          question.showValidationButton = false;
-
+          question.answerChecked = false;
+          question.message = '';
           this.quizService.updateQuiz(quiz).subscribe();
-          return false;
-        }
-      })
-    );
-  }
+        }, 1000);
+
+        return false;
+      }
+    })
+  );
+}
+
+
+
 
   isSelectedOptionCorrect(quizId: string, questionId: string): Observable<boolean> {
     return this.getQuiz(quizId).pipe(
