@@ -15,7 +15,11 @@ export class HomepageComponent {
   }
 
   ngOnInit() {
-    this.isAdmin = this.UserService.getCurrentUser().id == 1; 
+    if(localStorage.getItem("isAdmin") === "true") {
+      this.isAdmin = true;
+    } else {
+      this.isAdmin = false;
+    }
   }
 
 
