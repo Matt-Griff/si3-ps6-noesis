@@ -16,11 +16,15 @@ export class UserConfigurationProfileComponent implements OnInit, OnDestroy {
 
   fontSizes = Object.values(FontSize);
   imageSizes = Object.values(ImageSize);
+  previousValues: { [key: string]: number } = {};
 
   ngOnInit(): void {
     const config = this.userService.getCurrentUserConfiguration();
     //valeurs par defaut
     this.formGroup = this.formBuilder.group({
+      RemoveAnswerAfterXFails_enabled: [true],
+      interactionReminderAfterXSeconds_enabled: [true],
+      skipToNextQuestionAfterXFails_enabled: [true],
       hintAfterXSeconds: [config.hintAfterXSeconds],
       interactionReminderAfterXSeconds: [config.interactionReminderAfterXSeconds],
       RemoveAnswerAfterXFails: [Math.max(1, config.RemoveAnswerAfterXFails)],
@@ -34,7 +38,30 @@ export class UserConfigurationProfileComponent implements OnInit, OnDestroy {
     if (val < 1) {
       this.formGroup.get('RemoveAnswerAfterXFails')?.setValue(1, { emitEvent: false });
     }
-  });
+    }); this.formGroup.get('RemoveAnswerAfterXFails')?.valueChanges.subscribe(val => {
+    if (val < 1){
+      this.formGroup.get('skipToNextQuestionAfterXFails')?.setValue(1,{ emitEvent: false});
+    }
+    });
+
+    const autoCheckDisable = (field: string) => {
+    const control = this.formGroup.get(field);
+    if (control?.value === 999) {
+      this.previousValues[field] = 1; // Valeur par défaut de secours
+      this.formGroup.get(`${field}_enabled`)?.setValue(false, { emitEvent: false });
+    } else {
+      this.previousValues[field] = control?.value;
+    }
+  };
+
+  autoCheckDisable('RemoveAnswerAfterXFails');
+  autoCheckDisable('interactionReminderAfterXSeconds');
+  autoCheckDisable('skipToNextQuestionAfterXFails');
+
+  }
+  onToggleConfirmationBeforeValidation(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.formGroup.get('confirmationBeforeValidation')?.setValue(input.checked);
   }
 
   ngOnDestroy(): void {
@@ -45,6 +72,26 @@ export class UserConfigurationProfileComponent implements OnInit, OnDestroy {
         }
       }
   }
+
+  toggleActivation(field: string, event: Event) {
+    const isEnabled = (event.target as HTMLInputElement).checked;
+    const control = this.formGroup.get(field);
+
+    this.formGroup.get(`${field}_enabled`)?.setValue(isEnabled);
+
+    if (!isEnabled) {
+      // Sauvegarde de la vraie valeur
+      this.previousValues[field] = control?.value ?? 0;
+      control?.setValue(999); // Valeur fictive pour désactivation
+    } else {
+      // Restauration de la vraie valeur si disponible
+      const prev = this.previousValues[field] ?? 0;
+      control?.setValue(prev);
+    }
+  }
+
+
+
 
   submit(event: Event): void {
     event.preventDefault();
