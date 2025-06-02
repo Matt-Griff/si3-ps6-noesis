@@ -1,11 +1,10 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import Config from "chart.js/dist/core/core.config";
 import { BehaviorSubject } from "rxjs";
 import { serverUrl } from "src/config/server.config";
-import { MRLIA, USERS } from "src/mocks/user.mock";
+import { MRLIA } from "src/mocks/user.mock";
 import { ConfigurationProfile, FontSize, ImageSize } from "src/models/configuration-profile.model";
-import { Gender, User } from "src/models/user.model";
+import { User } from "src/models/user.model";
 
 @Injectable({
     providedIn: 'root'

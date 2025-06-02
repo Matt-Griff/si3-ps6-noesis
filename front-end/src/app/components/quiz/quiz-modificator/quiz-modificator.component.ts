@@ -57,4 +57,8 @@ export class QuizModificatorComponent implements OnInit {
   public gotoModifyQuiz(quizId: string): void {
     this.router.navigate(['/quiz-configuration', quizId], { state: { quizId: quizId } });
   }
+
+  public playQuiz(quizId: string) {
+    this.router.navigate(["/quizPage", quizId], { state: { quizId: quizId } });
+  }
 }

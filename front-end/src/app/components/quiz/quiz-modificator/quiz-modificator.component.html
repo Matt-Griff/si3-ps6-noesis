@@ -1,7 +1,5 @@
 <app-navbar-quiz-page></app-navbar-quiz-page>
 
-<div class="title">Modification des quizs</div>
-
 <div class="quiz-container">
   <div *ngFor="let entry of quizMap | keyvalue">
     <h2 class="quiz-title">{{ entry.key }}</h2>
@@ -12,6 +10,7 @@
           <div class="quiz-modificator">
             <button (click)="gotoModifyQuiz(quiz.id)" class="modify-button">Modifier</button>
             <button (click)="activateValidation(quiz.id)" class="delete-button">Supprimer</button>
+            <button (click)="playQuiz(quiz.id)" class="play-button">Tester</button>
           </div>
         </div>
       </div>

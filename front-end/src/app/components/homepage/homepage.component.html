@@ -1,0 +1,7 @@
+
+<div *ngIf="isAdmin">
+    <app-quiz-modificator></app-quiz-modificator>
+</div>
+<div *ngIf="!isAdmin">
+    <app-quiz-list></app-quiz-list>
+</div>

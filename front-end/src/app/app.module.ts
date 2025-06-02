@@ -35,12 +35,14 @@ import { UserCreationPageComponent } from './components/user/user-creation-page/
 import { UserCreationConfiguratorComponent } from './components/user/user-creation-configurator/user-creation-configurator.component';
 import { AngularMultiSelectModule } from 'angular2-multiselect-dropdown';
 import { QuizModificatorComponent } from './components/quiz/quiz-modificator/quiz-modificator.component';
+import { HomepageComponent } from './components/homepage/homepage.component'; 
 
 
 
 @NgModule({
   declarations: [
     AppComponent,
+    HomepageComponent,
     QuizListComponent,
     InteractionReminderComponent,
     ongletIndice,

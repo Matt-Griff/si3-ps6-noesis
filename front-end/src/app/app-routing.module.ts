@@ -12,10 +12,11 @@ import { UserStatsHistoryComponent } from './components/user/user-stats-history/
 import { StatsDetailsComponent } from './components/user/stats-details/stats-details.component';
 import { UserCreationPageComponent } from './components/user/user-creation-page/user-creation-page.component';
 import { QuizModificatorComponent } from './components/quiz/quiz-modificator/quiz-modificator.component';
+import { HomepageComponent } from './components/homepage/homepage.component';
 
 const routes: Routes = [
   {path: '', redirectTo: '/homepage', pathMatch: 'full' },
-  {path: 'homepage', component: QuizListComponent},
+  {path: 'homepage', component: HomepageComponent},
   {path: 'quizPage', component: quizPage},
   {path: 'quizPage2', component: QuizPage2},
   {path: 'quizList', component: QuizListComponent},
