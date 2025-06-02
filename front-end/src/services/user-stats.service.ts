@@ -51,7 +51,6 @@ export class StatsService {
     const userId = this.getCurrentUserId();
     const roundId = this.getGamesPlayed(userId);
   
-    // 🛠 Corrected retrieval of result2
     let result2 = this.quiz2Results.find(
       r => r.userId === userId &&
            r.quizId === quizId &&
