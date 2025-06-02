@@ -61,26 +61,4 @@ export class QuestionsContainerComponent implements OnInit {
         this.questions$.next(this.questions);
         this.quizCreationService.updateQuizQuestions(this.quiz.id, this.questions);
     }
-
-    public saveQuiz(): void {
-        const validation = isQuizVerificationValid(this.quiz);
-        if (!validation.isPassed) {     
-            this.warningMessage = validation.message;
-            return;       
-        }
-
-        if(!this.quizCreationService.isNewQuiz(this.quiz.id)) {   
-            this.quizCreationService.updateQuiz(this.quiz);
-        }else{
-            this.quizCreationService.addQuiz(this.quiz);
-        }
-        this.router.navigate(['/homepage']);
-    }
-
-    public cancelQuiz(): void {
-        if(this.quizCreationService.isNewQuiz(this.quiz.id)) {
-            this.quizCreationService.deleteQuiz(this.quiz.id);
-        }
-        this.router.navigate(['/homepage']);       
-    }
 }

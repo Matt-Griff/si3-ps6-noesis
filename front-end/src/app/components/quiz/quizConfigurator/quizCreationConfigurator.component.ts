@@ -1,7 +1,9 @@
 import { Component, Input, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { Router } from "@angular/router";
 import { Question } from "src/models/question.model";
 import { Quiz } from "src/models/quiz.model";
+import { QuizCreationService } from "src/services/quiz-creation.service";
 import { isQuizVerificationValid } from "src/utils/quiz-verfication";
 
 @Component({
@@ -17,7 +19,9 @@ export class QuizCreationConfigurator implements OnInit {
 
     public formGroup!: FormGroup;
 
-    constructor(private formBuilder: FormBuilder) {
+    public warningMessage: string = "";
+
+    constructor(private formBuilder: FormBuilder, private quizCreationService: QuizCreationService, private router: Router) {
         
     }
 
@@ -36,6 +40,28 @@ export class QuizCreationConfigurator implements OnInit {
             this.quiz.withImage = value.withImage;
 
         });
+    }
+
+      public saveQuiz(): void {
+        const validation = isQuizVerificationValid(this.quiz);
+        if (!validation.isPassed) {     
+            this.warningMessage = validation.message;
+            return;       
+        }
+
+        if(!this.quizCreationService.isNewQuiz(this.quiz.id)) {   
+            this.quizCreationService.updateQuiz(this.quiz);
+        }else{
+            this.quizCreationService.addQuiz(this.quiz);
+        }
+        this.router.navigate(['/homepage']);
+    }
+
+    public cancelQuiz(): void {
+        if(this.quizCreationService.isNewQuiz(this.quiz.id)) {
+            this.quizCreationService.deleteQuiz(this.quiz.id);
+        }
+        this.router.navigate(['/homepage']);       
     }
 
 
