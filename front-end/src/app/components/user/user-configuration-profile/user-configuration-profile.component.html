@@ -73,7 +73,7 @@
       </div>
       <div class="configToggle with-icon-aligned">
         <span class="toggle-icon left"
-              [class.active]="!formGroup.get('interactionReminderAfterXSeconds_enabled')?.value">Désactiver</span>
+              [class.active]="!formGroup.get('interactionReminderAfterXSeconds_enabled')?.value">Désactivé</span>
 
         <label class="switch">
           <input
@@ -84,7 +84,7 @@
         </label>
 
         <span class="toggle-icon right"
-              [class.active]="formGroup.get('interactionReminderAfterXSeconds_enabled')?.value">Activer</span>
+              [class.active]="formGroup.get('interactionReminderAfterXSeconds_enabled')?.value">Activé</span>
       </div>
     </div>
     <div class="configToggleContent"
@@ -124,7 +124,7 @@
       <div class="configContainerTitle">Suppression de réponse après X échecs</div>
       <div class="configToggle with-icon-aligned">
         <span class="toggle-icon left"
-              [class.active]="!formGroup.get('RemoveAnswerAfterXFails_enabled')?.value">Désactiver</span>
+              [class.active]="!formGroup.get('RemoveAnswerAfterXFails_enabled')?.value">Désactivé</span>
 
         <label class="switch">
           <input type="checkbox"
@@ -134,7 +134,7 @@
         </label>
 
         <span class="toggle-icon right"
-              [class.active]="formGroup.get('RemoveAnswerAfterXFails_enabled')?.value">Activer</span>
+              [class.active]="formGroup.get('RemoveAnswerAfterXFails_enabled')?.value">Activé</span>
       </div>
     </div>
     <div class="configToggleContent"
@@ -175,7 +175,7 @@
       <div class="configContainerTitle">Passer à la question suivante après X échecs</div>
       <div class="configToggle with-icon-aligned">
         <span class="toggle-icon left"
-              [class.active]="!formGroup.get('skipToNextQuestionAfterXFails_enabled')?.value">Désactiver</span>
+              [class.active]="!formGroup.get('skipToNextQuestionAfterXFails_enabled')?.value">Désactivé</span>
 
         <label class="switch">
           <input type="checkbox"
@@ -185,7 +185,7 @@
         </label>
 
         <span class="toggle-icon right"
-              [class.active]="formGroup.get('skipToNextQuestionAfterXFails_enabled')?.value">Activée</span>
+              [class.active]="formGroup.get('skipToNextQuestionAfterXFails_enabled')?.value">Activé</span>
       </div>
     </div>
     <div class="configToggleContent"
@@ -232,7 +232,7 @@
       </div>
       <div class="configToggle with-icon-aligned">
         <span class="toggle-icon left"
-              [class.active]="!formGroup.get('confirmationBeforeValidation')?.value">Désactiver</span>
+              [class.active]="!formGroup.get('confirmationBeforeValidation')?.value">Désactivé</span>
 
         <label class="switch">
           <input
@@ -243,7 +243,7 @@
         </label>
 
         <span class="toggle-icon right"
-              [class.active]="formGroup.get('confirmationBeforeValidation')?.value">Activer</span>
+              [class.active]="formGroup.get('confirmationBeforeValidation')?.value">Activé</span>
       </div>
     </div>
   </div>
@@ -337,9 +337,6 @@
       <div class="buttonContainer">
         <button id="saveButton" type="submit" [disabled]="!isFormModified()">
           Sauvegarder
-        </button>
-        <button id="backButton" type="button" (click)="clear()">
-          Rénitialiser
         </button>
       </div>
     </div>

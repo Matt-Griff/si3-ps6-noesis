@@ -43,6 +43,21 @@ export class UserConfigurationProfileComponent implements OnInit, OnDestroy {
       this.formGroup.get('skipToNextQuestionAfterXFails')?.setValue(1,{ emitEvent: false});
     }
     });
+
+    const autoCheckDisable = (field: string) => {
+    const control = this.formGroup.get(field);
+    if (control?.value === 999) {
+      this.previousValues[field] = 1; // Valeur par défaut de secours
+      this.formGroup.get(`${field}_enabled`)?.setValue(false, { emitEvent: false });
+    } else {
+      this.previousValues[field] = control?.value;
+    }
+  };
+
+  autoCheckDisable('RemoveAnswerAfterXFails');
+  autoCheckDisable('interactionReminderAfterXSeconds');
+  autoCheckDisable('skipToNextQuestionAfterXFails');
+
   }
   onToggleConfirmationBeforeValidation(event: Event): void {
     const input = event.target as HTMLInputElement;
