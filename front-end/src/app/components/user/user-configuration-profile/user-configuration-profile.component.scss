@@ -170,6 +170,69 @@ form > div:nth-child(even) {
   line-height: 1;
 }
 
+/* Switch iOS-style */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 28px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 28px;
+}
+
+.slider::before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #30a4f7; /* iOS green */
+}
+
+input:checked + .slider::before {
+  transform: translateX(22px);
+}
+
+.range-value {
+  min-height: 1.5em;
+}
+
+
+/* Placement du toggle */
+.configToggle {
+  display: flex;
+  justify-content: center;
+  margin-top: 5px;
+}
+
+/* Griser le bloc */
+.disabled-config {
+  opacity: 0.5;
+  pointer-events: none;
+  filter: grayscale(100%);
+}
+
+
 
 .info-icon-wrapper {
   position: relative;
@@ -177,9 +240,69 @@ form > div:nth-child(even) {
   margin-left: 6px;
 }
 
+.configToggle.with-icon {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toggle-status-icon {
+  margin-bottom: 10px;
+  font-weight: bold;
+  text-align: center;
+  
+  color: #00008b;
+  padding: 5px 20px 5px 20px;
+  font-size: 13px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 10px 0;
+  padding-left: 10px;
+}
+
+
+.configToggle.with-icon-aligned {
+  display: flex;
+  align-items: center;     /* 🔥 aligne verticalement tout */
+  justify-content: center;
+  gap: 10px;
+}
+
+.toggle-icon {
+  font-size: 20px;
+  opacity: 0.4;
+  transition: 0.2s;
+  user-select: none;
+}
+
+.toggle-icon.active {
+  opacity: 1;
+  font-weight: bold;
+}
+
+.toggle-icon.left.active {
+  color: #c62828; /* rouge pour ✗ */
+}
+
+.toggle-icon.right.active {
+  color: #2e7d32;
+  font-weight: bold; /* vert pour ✓ */
+}
+
+
+.configToggle.with-icon .toggle-status-icon::before {
+  content: '';
+}
+
+.configToggle.with-icon input:not(:checked) + .slider ~ .toggle-status-icon {
+  color: #c62828; /* rouge désactivé */
+}
+
+
 .info-icon {
-  background-color: #007bff;
-  color: white;
+  background-color: #30a4f7;
+  color: rgb(255, 255, 255);
   border-radius: 50%;
   width: 16px;
   height: 16px;

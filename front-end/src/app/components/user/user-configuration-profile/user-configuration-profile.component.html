@@ -60,159 +60,234 @@
 
     <!--rappel d'interaction -->
     <div id="configContainer3">
-      <div class="configSettings">
-        <div class="configSettingsTitle">
-          <div class="configContainerTitle">
-            Rappel d'interaction (secondes)
-            <span class="info-icon-wrapper">
-              <span class="info-icon">i</span>
-              <span class="tooltip-text">
-                En cas d’inattention de l’accueilli, un rappel contextuel s’affiche pour lui rappeler l’activité en cours.
-              </span>
-            </span>
-          </div>
-        </div>
-        <div class="configContainerParam">
-          <span class="range-min">0s</span>
+  <div class="configSettings">
+    <div class="configSettingsTitle">
+      <div class="configContainerTitle">
+        Rappel d'interaction (secondes)
+        <span class="info-icon-wrapper">
+          <span class="info-icon">i</span>
+          <span class="tooltip-text">
+            En cas d’inattention de l’accueilli, un rappel contextuel s’affiche pour lui rappeler l’activité en cours.
+          </span>
+        </span>
+      </div>
+      <div class="configToggle with-icon-aligned">
+        <span class="toggle-icon left"
+              [class.active]="!formGroup.get('interactionReminderAfterXSeconds_enabled')?.value">Désactiver</span>
+
+        <label class="switch">
           <input
-            id="interactionReminderAfterXSeconds"
-            type="range"
-            class="large-slider"
-            formControlName="interactionReminderAfterXSeconds"
-            min="0"
-            max="60"
-            step="5"
-            list="ticks-interactionReminderAfterXSeconds"
-          />
-          <span class="range-max">60s</span>
-          <datalist id="ticks-interactionReminderAfterXSeconds">
-            <option value="0"></option>
-            <option value="5"></option>
-            <option value="10"></option>
-            <option value="15"></option>
-            <option value="20"></option>
-            <option value="25"></option>
-            <option value="30"></option>
-            <option value="35"></option>
-            <option value="40"></option>
-            <option value="45"></option>
-            <option value="50"></option>
-            <option value="55"></option>
-            <option value="60"></option>
-          </datalist>
-        </div>
+            type="checkbox"
+            [checked]="formGroup.get('interactionReminderAfterXSeconds_enabled')?.value"
+            (change)="toggleActivation('interactionReminderAfterXSeconds', $event)" />
+          <span class="slider round"></span>
+        </label>
+
+        <span class="toggle-icon right"
+              [class.active]="formGroup.get('interactionReminderAfterXSeconds_enabled')?.value">Activer</span>
+      </div>
+    </div>
+    <div class="configToggleContent"
+         [ngClass]="{'disabled-config': !formGroup.get('interactionReminderAfterXSeconds_enabled')?.value}">
+      <div class="configContainerParam">
+        <span class="range-min">0s</span>
+        <input
+          id="interactionReminderAfterXSeconds"
+          type="range"
+          class="large-slider"
+          formControlName="interactionReminderAfterXSeconds"
+          min="0"
+          max="60"
+          step="5"
+          list="ticks-interactionReminderAfterXSeconds"
+        />
+        <span class="range-max">60s</span>
       </div>
       <div class="range-value">
         {{
-                formGroup.get("interactionReminderAfterXSeconds")?.value
-              }}
-              secondes
+          formGroup.get('interactionReminderAfterXSeconds_enabled')?.value
+            ? formGroup.get("interactionReminderAfterXSeconds")?.value
+            : previousValues['interactionReminderAfterXSeconds']
+        }} secondes
       </div>
+
     </div>
+  </div>
+</div>
+
+
 
     <!-- Suppression de réponse après X échecs -->
     <div id="configContainer4">
-      <div class="configSettings">
-        <div class="configSettingsTitle">
-          <div class="configContainerTitle">
-            Suppression de réponse après X échecs
-          </div>
-        </div>
-        <div class="configContainerParam">
-          <span class="range-min">1 échec</span>
-          <input
-            id="RemoveAnswerAfterXFails"
-            type="range"
-            class="large-slider"
-            formControlName="RemoveAnswerAfterXFails"
-            min="0"
-            max="5"
-            step="1"
-            list="ticks-RemoveAnswerAfterXFails"
-          />
-          <span class="range-max">5 échecs</span>
-          <datalist id="ticks-RemoveAnswerAfterXFails">
-            <option value="0" disabled></option>
-            <option value="1"></option>
-            <option value="2"></option>
-            <option value="3"></option>
-            <option value="4"></option>
-            <option value="5"></option>
-          </datalist>
-        </div>
+  <div class="configSettings">
+    <div class="configSettingsTitle">
+      <div class="configContainerTitle">Suppression de réponse après X échecs</div>
+      <div class="configToggle with-icon-aligned">
+        <span class="toggle-icon left"
+              [class.active]="!formGroup.get('RemoveAnswerAfterXFails_enabled')?.value">Désactiver</span>
+
+        <label class="switch">
+          <input type="checkbox"
+                 [checked]="formGroup.get('RemoveAnswerAfterXFails_enabled')?.value"
+                 (change)="toggleActivation('RemoveAnswerAfterXFails', $event)" />
+          <span class="slider round"></span>
+        </label>
+
+        <span class="toggle-icon right"
+              [class.active]="formGroup.get('RemoveAnswerAfterXFails_enabled')?.value">Activer</span>
       </div>
-      <div class="range-value">{{ formGroup.get("RemoveAnswerAfterXFails")?.value }} échecs</div>
     </div>
+    <div class="configToggleContent"
+         [ngClass]="{'disabled-config': !formGroup.get('RemoveAnswerAfterXFails_enabled')?.value}">
+      <div class="configContainerParam">
+        <span class="range-min">1 échec</span>
+        <input
+          id="RemoveAnswerAfterXFails"
+          type="range"
+          class="large-slider"
+          formControlName="RemoveAnswerAfterXFails"
+          min="0"
+          max="5"
+          step="1"
+          list="ticks-RemoveAnswerAfterXFails"
+        />
+        <span class="range-max">5 échecs</span>
+      </div>
+      <div class="range-value">
+        {{
+          formGroup.get('RemoveAnswerAfterXFails_enabled')?.value
+            ? formGroup.get("RemoveAnswerAfterXFails")?.value
+            : previousValues['RemoveAnswerAfterXFails']
+        }} échecs
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
 
     <!--Passer à la question suivante après X échecs -->
     <div id="configContainer5">
-      <div class="configSettings">
-        <div class="configSettingsTitle">
-          <div class="configContainerTitle">
-            Passer à la question suivante après X échecs
-          </div>
-        </div>
-        <div class="configContainerParam">
-          <span class="range-min">1 échec</span>
-          <input
-            id="skipToNextQuestionAfterXFails"
-            type="range"
-            class="large-slider"
-            formControlName="skipToNextQuestionAfterXFails"
-            min="0"
-            max="5"
-            step="1"
-            list="ticks-skipToNextQuestionAfterXFails"
-          />
-          <span class="range-max">5 échecs</span>
-          <datalist id="ticks-skipToNextQuestionAfterXFails">
-            <option value="0"></option>
-            <option value="1"></option>
-            <option value="2"></option>
-            <option value="3"></option>
-            <option value="4"></option>
-            <option value="5"></option>
-          </datalist>
-        </div>
+  <div class="configSettings">
+    <div class="configSettingsTitle">
+      <div class="configContainerTitle">Passer à la question suivante après X échecs</div>
+      <div class="configToggle with-icon-aligned">
+        <span class="toggle-icon left"
+              [class.active]="!formGroup.get('skipToNextQuestionAfterXFails_enabled')?.value">Désactiver</span>
+
+        <label class="switch">
+          <input type="checkbox"
+                 [checked]="formGroup.get('skipToNextQuestionAfterXFails_enabled')?.value"
+                 (change)="toggleActivation('skipToNextQuestionAfterXFails', $event)" />
+          <span class="slider round"></span>
+        </label>
+
+        <span class="toggle-icon right"
+              [class.active]="formGroup.get('skipToNextQuestionAfterXFails_enabled')?.value">Activée</span>
       </div>
-      <div class="range-value">{{ formGroup.get("skipToNextQuestionAfterXFails")?.value }} échecs</div>
     </div>
+    <div class="configToggleContent"
+         [ngClass]="{'disabled-config': !formGroup.get('skipToNextQuestionAfterXFails_enabled')?.value}">
+      <div class="configContainerParam">
+        <span class="range-min">1 échec</span>
+        <input
+          id="skipToNextQuestionAfterXFails"
+          type="range"
+          class="large-slider"
+          formControlName="skipToNextQuestionAfterXFails"
+          min="1"
+          max="5"
+          step="1"
+          list="ticks-skipToNextQuestionAfterXFails"
+        />
+        <span class="range-max">5 échecs</span>
+      </div>
+      <div class="range-value">
+        {{
+          formGroup.get('skipToNextQuestionAfterXFails_enabled')?.value
+            ? formGroup.get("skipToNextQuestionAfterXFails")?.value
+            : previousValues['skipToNextQuestionAfterXFails']
+        }} échecs
+      </div>
+
+    </div>
+  </div>
+</div>
+
 
     <!-- modale de confirmation avant validation -->
 
     <div id="configContainer6">
+  <div class="configSettings">
+    <div class="configSettingsTitle">
+      <div class="configContainerTitle">Confirmation avant validation
+        <span class="info-icon-wrapper">
+          <span class="info-icon">i</span>
+          <span class="tooltip-text">
+            Permet de demander à l’accueilli de confirmer son choix de réponse avant de le valider.
+          </span>
+        </span>
+      </div>
+      <div class="configToggle with-icon-aligned">
+        <span class="toggle-icon left"
+              [class.active]="!formGroup.get('confirmationBeforeValidation')?.value">Désactiver</span>
+
+        <label class="switch">
+          <input
+            type="checkbox"
+            [checked]="formGroup.get('confirmationBeforeValidation')?.value"
+            (change)="onToggleConfirmationBeforeValidation($event)" />
+          <span class="slider round"></span>
+        </label>
+
+        <span class="toggle-icon right"
+              [class.active]="formGroup.get('confirmationBeforeValidation')?.value">Activer</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <!-- Nombre maximum de réponses par question -->
+    <div id="configContainer9">
       <div class="configSettings">
         <div class="configSettingsTitle">
-          <div class="configContainerTitle">Confirmation avant validation
+          <div class="configContainerTitle">
+            Nombre maximum d'options par question
             <span class="info-icon-wrapper">
               <span class="info-icon">i</span>
               <span class="tooltip-text">
-                Permet de demander à l’accueilli de confirmer son choix de réponse avant de le valider.
+                C'est le nombre maximal de choix de réponses par question
               </span>
             </span>
           </div>
         </div>
         <div class="configContainerParam">
-          <div>
-            <input
-              type="radio"
-              id="confirmationYes"
-              formControlName="confirmationBeforeValidation"
-              [value]="true"
-            />
-            <label for="confirmationYes">Oui</label>
-          </div>
-          <div>
-            <input
-              type="radio"
-              id="confirmationNo"
-              formControlName="confirmationBeforeValidation"
-              [value]="false"
-            />
-            <label for="confirmationNo">Non</label>
-          </div>
+          <span class="range-min">2</span>
+          <input
+            id="maximumOfAnswersPerQuestion"
+            type="range"
+            class="large-slider"
+            formControlName="maximumOfAnswersPerQuestion"
+            min="2"
+            max="4"
+            step="1"
+            list="ticks-maximumOfAnswersPerQuestion"
+          />
+          <span class="range-max">4</span>
+          <datalist id="ticks-maximumOfAnswersPerQuestion">
+            <option value="2"></option>
+            <option value="3"></option>
+            <option value="4"></option>
+          </datalist>
         </div>
       </div>
+      <div class="range-value">{{
+              formGroup.get("maximumOfAnswersPerQuestion")?.value
+            }}
+            réponses</div>
     </div>
 
     <!-- Taille police -->
@@ -256,39 +331,7 @@
       </div>
     </div>
 
-    <!-- Nombre maximum de réponses par question -->
-    <div id="configContainer9">
-      <div class="configSettings">
-        <div class="configSettingsTitle">
-          <div class="configContainerTitle">
-            Nombre maximum de réponses par question :
-          </div>
-        </div>
-        <div class="configContainerParam">
-          <span class="range-min">2</span>
-          <input
-            id="maximumOfAnswersPerQuestion"
-            type="range"
-            class="large-slider"
-            formControlName="maximumOfAnswersPerQuestion"
-            min="2"
-            max="4"
-            step="1"
-            list="ticks-maximumOfAnswersPerQuestion"
-          />
-          <span class="range-max">4</span>
-          <datalist id="ticks-maximumOfAnswersPerQuestion">
-            <option value="2"></option>
-            <option value="3"></option>
-            <option value="4"></option>
-          </datalist>
-        </div>
-      </div>
-      <div class="range-value">{{
-              formGroup.get("maximumOfAnswersPerQuestion")?.value
-            }}
-            réponses</div>
-    </div>
+    
 
     <div id="configContainer12">
       <div class="buttonContainer">
