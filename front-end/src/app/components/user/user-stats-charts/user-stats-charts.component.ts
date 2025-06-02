@@ -77,7 +77,7 @@ export class UserStatsChartsComponent implements OnInit, OnChanges {
       );
       this.dropdownList = this.quizzes.map(quiz => ({
         id: quiz.id,
-        itemName: `${quiz.id} - ${quiz.name}`
+        itemName: `${quiz.name}`
       }));
 
     
@@ -92,6 +92,7 @@ export class UserStatsChartsComponent implements OnInit, OnChanges {
         allowSearchFilter: true
       };
       this.updateChart();
+
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -104,7 +105,7 @@ export class UserStatsChartsComponent implements OnInit, OnChanges {
       );
       this.dropdownList = this.quizzes.map(quiz => ({
         id: quiz.id,
-        itemName: `${quiz.id} - ${quiz.name}`
+        itemName: `${quiz.name}`
       }));
 
     
@@ -147,19 +148,42 @@ export class UserStatsChartsComponent implements OnInit, OnChanges {
   }
 
   private getChartData(data: QuizAttempt[]): {labels: string[], values: number[], tooltips: string[] } {
+
+    const meanStatsPerDay = this.getMeanStatsPerDay(data);
     return {
-      labels: data.map(quizAttempt=>{
-        const quizDate = new Date(quizAttempt.date).toLocaleDateString();
-        return `${quizDate}`;
-      }),
-      values: data.map(quizAttempt => quizAttempt.globalStats[this.selectedMetric as keyof QuizAttemptStats]),
-      tooltips: data.map(quizAttempt => {
-        const quiz = this.quizzes.find(q =>q.id === quizAttempt.quizId.toString());
-        return quiz?quiz.name : `Quiz ${quizAttempt.quizId}`;
-      })
+      labels: meanStatsPerDay.map(stat =>stat.date),
+      values: meanStatsPerDay.map(stat =>stat.meansStats[this.selectedMetric]),
+      tooltips: meanStatsPerDay.map(dayStat => `Moyenne du ${dayStat.date}`)
     };
   }
 
+  //methode qui renvoie les moyennes des données par quiz attempt fait le meme jour
+  private getMeanStatsPerDay(data :QuizAttempt[]): {
+    date: string,
+    meansStats: { [K in keyof QuizAttemptStats]: number}
+  }[] {
+    //quiz attempt regroupés par jour
+    const quizAttemptGrouped : { [date:string]: QuizAttempt[] } ={};
+    data.forEach(attempt => {
+      //recupere les 10premiers char donc YYYY-MM--DD
+      const day=new Date(attempt.date).toISOString().slice(0,10);
+      if(!quizAttemptGrouped[day]) quizAttemptGrouped[day] = [];
+      quizAttemptGrouped[day].push(attempt);
+    });
+
+    //moyenne des stats
+    const statKeys = Object.keys(this.quizAttemptStatsLabels) as (keyof QuizAttemptStats) [];
+    return Object.entries(quizAttemptGrouped).map(([date,attempts]) => {
+      const meansStats: any = {};
+      statKeys.forEach(stat => {
+        const values = attempts
+        .map(attempt => attempt.globalStats[stat])
+        .filter(v=> typeof v ==='number' &&!isNaN(v));
+        meansStats[stat] = values.length ? Number((values.reduce((sum, v) => sum + (v as number), 0) / values.length).toFixed(2)) : 0;
+      });
+      return {date, meansStats};
+    }) ;
+  }
   public updateChart(){
     if (!this.chart) return;
     const filteredByMonths = this.filterByMonths(this.userQuizAttempts ?? [], this.selectedMonths);

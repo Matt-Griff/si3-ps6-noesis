@@ -5,13 +5,13 @@ main {
 }
 
 #info {
-  flex: 0.5;
+  flex: 0.33;
 }
 #charts {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  // display: flex;
+  // flex-direction: column;
+  // align-items: center;
 }
 #history {
   flex: 1;
