@@ -52,6 +52,10 @@
       </div>
     </div>
 
+    <p class="warning-message" *ngIf="warningMessage">
+      {{ warningMessage }}
+    </p>
+
     <!-- Boutons bas -->
     <div class="form-buttons">
       <button type="submit" class="submit-button" (click)="saveQuiz()">Enregistrer le quiz</button>
