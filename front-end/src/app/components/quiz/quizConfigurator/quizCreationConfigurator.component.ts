@@ -18,6 +18,7 @@ export class QuizCreationConfigurator implements OnInit {
     public quiz: Quiz = {} as Quiz;
 
     public formGroup!: FormGroup;
+    private initialFormValues: any = {};
 
     public warningMessage: string = "";
 
@@ -33,6 +34,8 @@ export class QuizCreationConfigurator implements OnInit {
             withImage: [this.quiz.withImage, Validators.required],
         });
 
+        this.initialFormValues = { ...this.formGroup.value};
+
         this.formGroup.valueChanges.subscribe((value) => {
             this.quiz.name = value.name;
             this.quiz.theme = value.theme;
@@ -42,7 +45,7 @@ export class QuizCreationConfigurator implements OnInit {
         });
     }
 
-      public saveQuiz(): void {
+    public saveQuiz(): void {
         const validation = isQuizVerificationValid(this.quiz);
         if (!validation.isPassed) {     
             this.warningMessage = validation.message;
@@ -62,6 +65,13 @@ export class QuizCreationConfigurator implements OnInit {
             this.quizCreationService.deleteQuiz(this.quiz.id);
         }
         this.router.navigate(['/homepage']);       
+    }
+
+    public isFormModified(): boolean {
+        const currentValues = this.formGroup.value;
+        return Object.keys(currentValues).some(key => {
+            return currentValues[key] !== this.initialFormValues[key];
+        });
     }
 
 

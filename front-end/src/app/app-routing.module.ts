@@ -13,7 +13,7 @@ import { StatsDetailsComponent } from './components/user/stats-details/stats-det
 import { UserCreationPageComponent } from './components/user/user-creation-page/user-creation-page.component';
 import { QuizModificatorComponent } from './components/quiz/quiz-modificator/quiz-modificator.component';
 import { HomepageComponent } from './components/homepage/homepage.component';
-import { canDeactivateUserCreation } from 'src/guards/PendingChangesGuard.guard';
+import { canDeactivateQuizCreation, canDeactivateUserCreation } from 'src/guards/PendingChangesGuard.guard';
 import { UserCreationConfiguratorComponent } from './components/user/user-creation-configurator/user-creation-configurator.component';
 
 const routes: Routes = [
@@ -25,7 +25,7 @@ const routes: Routes = [
   {path: 'statistiques/accueilli/:id', component: UserStatsPageComponent},
   {path: 'quizPage/:id', component: quizPage},
   {path: 'quizPage2/:id', component: QuizPage2},
-  {path: 'quiz-creation', component: QuizCreationPage},
+  {path: 'quiz-creation', component: QuizCreationPage, canDeactivate: [canDeactivateQuizCreation]},
   {path: 'question-config', component: QuestionConfiguratorComponent},
   {path: 'profile-configuration/:id', component: ConfigurationProfilePageComponent},
   {path: 'profile-selection', component: UserProfileSelectionPageComponent},

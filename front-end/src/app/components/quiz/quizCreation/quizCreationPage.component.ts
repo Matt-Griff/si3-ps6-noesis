@@ -1,10 +1,11 @@
-import { Component, Input, OnDestroy, OnInit } from "@angular/core";
+import { Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { Router } from "@angular/router";
 import { BehaviorSubject } from "rxjs";
 import { Question } from "src/models/question.model";
 import { Quiz } from "src/models/quiz.model";
 import { QuizCreationService } from "src/services/quiz-creation.service";
 import { ActivatedRoute } from "@angular/router";
+import { QuizCreationConfigurator } from "../quizConfigurator/quizCreationConfigurator.component";
 
 @Component({
     selector: 'app-quiz-creation-page',
@@ -20,6 +21,9 @@ export class QuizCreationPage implements OnInit, OnDestroy{
     public questions: Question[] = [];
     private quizCreationService: QuizCreationService;
     private isUpdating: boolean = false;
+
+    @ViewChild(QuizCreationConfigurator)
+    configuratorComponent!: QuizCreationConfigurator;
     
     constructor(quizCreationService: QuizCreationService, private router: Router, private route: ActivatedRoute) {
         this.quizCreationService = quizCreationService;
@@ -80,6 +84,10 @@ export class QuizCreationPage implements OnInit, OnDestroy{
         this.quiz.name = name;
         this.quiz.theme = theme;
         this.quiz.description = description;
+    }
+
+    public isFormModified(): boolean {
+        return this.configuratorComponent.isFormModified();
     }
 
 }
