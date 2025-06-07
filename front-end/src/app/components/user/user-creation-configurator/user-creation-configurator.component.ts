@@ -19,6 +19,8 @@ export class UserCreationConfiguratorComponent implements OnInit, OnDestroy {
     formGroup!: FormGroup
 
     public warningMessage: string = "";
+    private formValues: any;
+    private initialFormValues: any = {};
 
     constructor(private userService: UserService, private formBuilder: FormBuilder, private router: Router) {
         
@@ -33,6 +35,11 @@ export class UserCreationConfiguratorComponent implements OnInit, OnDestroy {
             profilePictureUrl: [this.user.profilePicture === "./assets/utilisateur.png" ? "" : this.user.profilePicture],
         });
 
+        // Stocke les valeurs initiales
+        this.initialFormValues = { ...this.formGroup.value };
+
+
+
         this.formGroup.valueChanges.subscribe((value) => {
             this.user.surname = value.surname;
             this.user.firstName = value.firstName;
@@ -44,6 +51,7 @@ export class UserCreationConfiguratorComponent implements OnInit, OnDestroy {
                 this.user.profilePicture = "./assets/utilisateur.png";
             }
             this.user.dateOfCreation = new Date();
+            this.formValues = value;
         });
     }
 
@@ -54,7 +62,16 @@ export class UserCreationConfiguratorComponent implements OnInit, OnDestroy {
         if (!targetUrl?.includes('/profile-configuration')) {
             this.userService.removeTemporaryUser(this.user.id)
         }
+
     }
+
+    public isFormModified(): boolean {
+        const currentValues = this.formGroup.value;
+        return Object.keys(currentValues).some(key => {
+            return currentValues[key] !== this.initialFormValues[key];
+        });
+    }
+    
 
     navigateToProfileConfig() {
         const url = "/profile-configuration/" + this.user.id;

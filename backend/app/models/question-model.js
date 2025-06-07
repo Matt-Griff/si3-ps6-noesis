@@ -12,7 +12,7 @@ module.exports = new BaseModel('Question', {
   showValidationButton: Joi.boolean().required(),
   showNextButton: Joi.boolean().required(),
   numberOfErrors: Joi.number().integer().required(),
-  hint: Joi.string().optional(),
+  hint: Joi.string().allow("").optional(),
   difficulty: Joi.string().valid('easy', 'medium', 'hard').required(),
   answered: Joi.boolean().required(),
 });

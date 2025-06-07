@@ -8,7 +8,7 @@ import { FontSize, ImageSize, ConfigurationProfile } from 'src/models/configurat
   templateUrl: './user-configuration-profile.component.html',
   styleUrls: ['./user-configuration-profile.component.scss']
 })
-export class UserConfigurationProfileComponent implements OnInit, OnDestroy {
+export class UserConfigurationProfileComponent implements OnInit {
   private formBuilder = inject(FormBuilder);
   private userService = inject(UserService);
 
@@ -64,14 +64,14 @@ export class UserConfigurationProfileComponent implements OnInit, OnDestroy {
     this.formGroup.get('confirmationBeforeValidation')?.setValue(input.checked);
   }
 
-  ngOnDestroy(): void {
-      if(this.isFormModified()) {
-        const confirmLeave = confirm('Des modifications non enregistrées ont été apportées. Voulez-vous vraiment quitter ?');
-        if (!confirmLeave) {
-          return; 
-        }
-      }
-  }
+  // ngOnDestroy(): void {
+  //     if(this.isFormModified()) {
+  //       const confirmLeave = confirm('Des modifications non enregistrées ont été apportées. Voulez-vous vraiment quitter ?');
+  //       if (!confirmLeave) {
+  //         return; 
+  //       }
+  //     }
+  // }
 
   toggleActivation(field: string, event: Event) {
     const isEnabled = (event.target as HTMLInputElement).checked;

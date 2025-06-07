@@ -1,6 +1,7 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, EventEmitter, OnInit, ViewChild } from "@angular/core";
 import { User } from "src/models/user.model";
 import { UserService } from "src/services/user-service.service";
+import { UserCreationConfiguratorComponent } from "../user-creation-configurator/user-creation-configurator.component";
 
 @Component({
     selector: 'app-user-creation-page',
@@ -11,6 +12,8 @@ import { UserService } from "src/services/user-service.service";
 export class UserCreationPageComponent implements OnInit {
 
     public user!: User;
+    @ViewChild(UserCreationConfiguratorComponent)
+    configuratorComponent!: UserCreationConfiguratorComponent;
 
     constructor(private readonly userService: UserService) {
     }
@@ -29,7 +32,11 @@ export class UserCreationPageComponent implements OnInit {
                 this.userService.addTemporaryUser(this.user);
             }
         }
+        
            
     }
 
+    isFormModified(): boolean {
+        return this.configuratorComponent.isFormModified();
+    }
 }
