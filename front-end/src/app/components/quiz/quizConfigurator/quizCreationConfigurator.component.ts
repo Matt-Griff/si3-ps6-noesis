@@ -21,6 +21,7 @@ export class QuizCreationConfigurator implements OnInit {
     private initialFormValues: any = {};
 
     public warningMessage: string = "";
+    private disableGuard: boolean = false;
 
     constructor(private formBuilder: FormBuilder, private quizCreationService: QuizCreationService, private router: Router) {
         
@@ -51,8 +52,8 @@ export class QuizCreationConfigurator implements OnInit {
             this.warningMessage = validation.message;
             return;       
         }
-
-        if(!this.quizCreationService.isNewQuiz(this.quiz.id)) {  
+        this.disableGuard = true;
+        if(!this.quizCreationService.isNewQuiz(this.quiz.id)) {   
             this.quizCreationService.updateQuiz(this.quiz);
         }else{
             this.quizCreationService.addQuiz(this.quiz);
@@ -72,6 +73,16 @@ export class QuizCreationConfigurator implements OnInit {
         return Object.keys(currentValues).some(key => {
             return currentValues[key] !== this.initialFormValues[key];
         });
+    }
+
+    public isGoingToQuestionConfig(): boolean {
+        const currentNavigation = this.router.getCurrentNavigation();
+        const targetUrl = currentNavigation?.finalUrl?.toString();
+        return targetUrl?.includes('/question-config') as boolean;
+    }
+
+    public disableGuardFn(): boolean {
+        return this.disableGuard;
     }
 
 
