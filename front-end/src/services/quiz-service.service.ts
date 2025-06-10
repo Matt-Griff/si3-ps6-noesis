@@ -149,44 +149,30 @@ retrieveQuizzes(): void {
   }
 
 
-updateQuiz(quiz: Quiz): Observable<any> {
-  const { questions, ...quizMetadata } = quiz;
-  const quizId = quiz.id;
+  updateQuiz(quiz: Quiz): void {
+    const { questions, ...quizMetadata } = quiz;
+    this.http.put<Quiz>(this.serverUrl + '/' + quiz.id, quizMetadata).subscribe(() => {
+      console.log('Quiz updated:', quiz);
+    });
 
-  // PUT request for quiz metadata
-  const updateQuiz$ = this.http.put<Quiz>(`${this.serverUrl}/${quizId}`, quizMetadata);
+    const quizId = quiz.id;
+    for (let i = 0; i < quiz.questions.length; i++) {
+      let question = quiz.questions[i];
+      const { answers, ...questionMetadata } = question;
+      this.http.put<Question>(this.serverUrl + '/' + quizId + '/questions/' + question.id, questionMetadata).subscribe(() => {
+        console.log('Question updated:', question);
+      });
 
-  // Create an array of observables for updating questions and answers
-  const questionAndAnswerUpdates: Observable<any>[] = [];
-
-  for (const question of quiz.questions) {
-    const { answers, ...questionMetadata } = question;
-
-    // PUT request for the question
-    questionMetadata.selectedOptionId = String(questionMetadata.selectedOptionId);
-    
-    const updateQuestion$ = this.http.put<Question>(
-      `${this.serverUrl}/${quizId}/questions/${question.id}`,
-      questionMetadata
-    );
-    questionAndAnswerUpdates.push(updateQuestion$);
-
-    // PUT requests for each answer
-    for (const answer of question.answers) {
-      const updateAnswer$ = this.http.put<Answer>(
-        `${this.serverUrl}/${quizId}/questions/${question.id}/answers/${answer.id}`,
-        answer
-      );
-      questionAndAnswerUpdates.push(updateAnswer$);
+      const questionId = question.id;
+      for (let j = 0; j < question.answers.length; j++) {
+        let answer = question.answers[j];
+        this.http.put<Answer>(this.serverUrl + '/' + quizId + '/questions/' + questionId + '/answers/' + answer.id, answer).subscribe(() => {
+          console.log('Answer updated:', answer);
+        });
+      }
     }
+    console.log('Updating quiz:', quiz);
   }
-
-  // Combine all requests into one observable
-  return forkJoin([
-    updateQuiz$,
-    ...questionAndAnswerUpdates
-  ]);
-}
 
   getQuizById(id: string): Observable<Quiz> {
     return this.http.get<Quiz>(`${this.serverUrl}/${id}`);
@@ -213,9 +199,6 @@ updateQuiz(quiz: Quiz): Observable<any> {
       });
     });
 
-    this.updateQuiz(quiz).subscribe(() => {
-      console.log('Quiz reset successfully:', quizId);
-    });
   }
 
   getQuestionsByQuizId(quizId: number): Observable<Question[]> {

@@ -52,7 +52,7 @@ export class QuizCreationConfigurator implements OnInit {
             return;       
         }
 
-        if(!this.quizCreationService.isNewQuiz(this.quiz.id)) {   
+        if(!this.quizCreationService.isNewQuiz(this.quiz.id)) {  
             this.quizCreationService.updateQuiz(this.quiz);
         }else{
             this.quizCreationService.addQuiz(this.quiz);
