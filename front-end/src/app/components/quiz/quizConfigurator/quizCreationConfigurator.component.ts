@@ -52,7 +52,7 @@ export class QuizCreationConfigurator implements OnInit {
             this.warningMessage = validation.message;
             return;       
         }
-
+        this.disableGuard = true;
         if(!this.quizCreationService.isNewQuiz(this.quiz.id)) {   
             this.quizCreationService.updateQuiz(this.quiz);
         }else{
