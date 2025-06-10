@@ -31,12 +31,13 @@
                 }"
                 *ngFor="let answer of answers; let i = index"
             >
-                <app-answer class="answer-component" [formGroup]="formGroup" [answer]="answer" [imgAllowed]="quiz.withImage"></app-answer>
-                <button type="button" class="remove-answer-button" (click)="removeAnswer(i)">❌ Supprimer</button>
-                
-                <label for="correctAnswer" class="correctAnswer">Correcte
-                    <input type="radio" [formControlName]="'correctAnswer'" [value]="i" class="correct-answer-radio" [checked]="answer.isCorrect" required>
-                </label>
+            <app-answer class="answer-component" [formGroup]="formGroup" [answer]="answer" [imgAllowed]="quiz.withImage"></app-answer>
+            <button type="button" class="remove-answer-button" (click)="removeAnswer(i)">❌ Supprimer</button>
+
+            <label class="correctAnswer">
+                <input type="radio" [formControlName]="'correctAnswer'" [value]="i" class="correct-answer-radio" [checked]="answer.isCorrect" required>
+                <span>Correcte</span>
+            </label>
             </div>
     
             <div class="add-answer">
