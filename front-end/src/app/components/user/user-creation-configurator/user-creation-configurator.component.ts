@@ -71,6 +71,12 @@ export class UserCreationConfiguratorComponent implements OnInit, OnDestroy {
             return currentValues[key] !== this.initialFormValues[key];
         });
     }
+
+    public isGoingToProfilConfig(): boolean {
+        const currentNavigation = this.router.getCurrentNavigation();
+        const targetUrl = currentNavigation?.finalUrl?.toString();
+        return targetUrl?.includes('/profile-configuration') as boolean;
+    }
     
 
     navigateToProfileConfig() {

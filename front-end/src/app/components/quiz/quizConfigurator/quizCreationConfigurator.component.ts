@@ -74,5 +74,11 @@ export class QuizCreationConfigurator implements OnInit {
         });
     }
 
+    public isGoingToQuestionConfig(): boolean {
+        const currentNavigation = this.router.getCurrentNavigation();
+        const targetUrl = currentNavigation?.finalUrl?.toString();
+        return targetUrl?.includes('/question-config') as boolean;
+    }
+
 
 }

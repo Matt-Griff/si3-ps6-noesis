@@ -90,4 +90,8 @@ export class QuizCreationPage implements OnInit, OnDestroy{
         return this.configuratorComponent.isFormModified();
     }
 
+    public isGoingToQuestionConfig(): boolean {
+        return this.configuratorComponent.isGoingToQuestionConfig();
+    }
+
 }
