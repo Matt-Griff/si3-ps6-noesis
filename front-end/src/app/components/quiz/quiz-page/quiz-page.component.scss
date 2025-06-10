@@ -117,8 +117,11 @@ li:hover {
 }
 
 .next-button {
+  position: absolute;
   display: flex;
   justify-content: center;
+  left: 40vw;
+  top: 25vh;
 }
 
 .next-btn {
@@ -126,7 +129,7 @@ li:hover {
   position: relative;
   right: 0;
   color: white;
-  font-size: 2vw;
+  font-size: 4vw;
   font-weight: bold;
   align-items: center;
   gap: 10px;
@@ -313,6 +316,7 @@ li:hover {
 }
 
 .feedback-message {
+  margin-left: 5px;
   border-radius: 8px;
   font-weight: bold;
   text-align: center;
