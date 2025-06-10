@@ -46,11 +46,6 @@
             <div *ngIf="displayAnswer" class="feedback-answer">
                 La reponse était {{ quizLogic.getCorrectAnswers(quiz, quiz.questions[questionNumberInt()].id)}}
             </div>              
-
-
-            <div *ngIf="displayAnswer" class="feedback-answer">
-                La reponse était {{ quizLogic.getCorrectAnswers(quiz, quiz.questions[questionNumberInt()].id)}}
-            </div>
             
             <div *ngIf="quiz.questions[questionNumberInt()].message && !displayAnswer" class="feedback-message" 
                 [class.correct]="quiz.questions[questionNumberInt()].showNextButton"
