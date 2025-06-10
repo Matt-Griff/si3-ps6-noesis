@@ -125,6 +125,7 @@ li:hover {
 }
 
 .next-btn {
+  z-index: 99;
   display: flex;
   position: relative;
   right: 0;
