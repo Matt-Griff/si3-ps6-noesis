@@ -94,4 +94,8 @@ export class QuizCreationPage implements OnInit, OnDestroy{
         return this.configuratorComponent.isGoingToQuestionConfig();
     }
 
+    public disableGuardFn(): boolean {
+        return this.configuratorComponent.disableGuardFn();
+    }
+
 }

@@ -43,4 +43,8 @@ export class UserCreationPageComponent implements OnInit {
     isGoingToProfilConfig(): boolean {
         return this.configuratorComponent.isGoingToProfilConfig();
     }
+
+    disableGuardFn(): boolean {
+        return this.configuratorComponent.disableGuardFn();
+    }
 }

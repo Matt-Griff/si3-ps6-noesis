@@ -102,7 +102,11 @@ export class UserConfigurationProfileComponent implements OnInit {
 
     const userId = this.userService.getCurrentUser()?.id;
     if (userId) {
-      console.log('User ID:', userId);
+      console.log('User ID:', userId)
+      if(this.userService.isTemporaryUser(userId)){
+        console.warn('L\'utilisateur est temporaire, la configuration ne sera pas sauvegardée dans la base de données.');
+        return;
+      }
       this.userService.updateUserConfiguration(userId, this.formGroup.value);
     } else {
       console.error('Aucun utilisateur connecté.');

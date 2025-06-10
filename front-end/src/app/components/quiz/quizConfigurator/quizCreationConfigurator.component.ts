@@ -21,6 +21,7 @@ export class QuizCreationConfigurator implements OnInit {
     private initialFormValues: any = {};
 
     public warningMessage: string = "";
+    private disableGuard: boolean = false;
 
     constructor(private formBuilder: FormBuilder, private quizCreationService: QuizCreationService, private router: Router) {
         
@@ -78,6 +79,10 @@ export class QuizCreationConfigurator implements OnInit {
         const currentNavigation = this.router.getCurrentNavigation();
         const targetUrl = currentNavigation?.finalUrl?.toString();
         return targetUrl?.includes('/question-config') as boolean;
+    }
+
+    public disableGuardFn(): boolean {
+        return this.disableGuard;
     }
 
 
