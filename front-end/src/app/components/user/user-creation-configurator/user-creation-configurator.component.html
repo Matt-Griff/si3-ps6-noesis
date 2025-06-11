@@ -32,7 +32,7 @@
         </div>
 
         <div class="profile-picture-preview">
-            <img *ngIf="formGroup.get('profilePictureUrl')?.value" [src]="formGroup.get('profilePictureUrl')?.value" alt="Aperçu de la photo de profil" class="profile-picture-preview-img">
+            <img *ngIf="formGroup.get('profilePictureUrl')?.value" [ngSrc]="formGroup.get('profilePictureUrl')?.value" alt="Aperçu de la photo de profil" class="profile-picture-preview-img">
         </div>
 
         <!-- <div class="form-group">

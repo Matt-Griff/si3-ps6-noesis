@@ -23,7 +23,7 @@ import { ConfigurationProfilePageComponent } from './components/user/configurati
 import { UserProfileSelectionPageComponent } from './components/user/user-profile-selection-page/user-profile-selection-page.component';
 import { UserProfileCardComponent } from './components/user/user-profile-card/user-profil-card.component';
 import { InteractionReminderComponent } from './components/quiz/interaction-reminder/interaction-reminder.component';
-import { CommonModule, DatePipe } from '@angular/common';
+import { CommonModule, DatePipe, NgOptimizedImage } from '@angular/common';
 import { UserStatsHistoryComponent } from './components/user/user-stats-history/user-stats-history.component';
 import { StatsDetailsComponent } from './components/user/stats-details/stats-details.component';
 import { RouterModule } from '@angular/router';
@@ -80,8 +80,8 @@ import { HomepageComponent } from './components/homepage/homepage.component';
     ReactiveFormsModule,
     QuizPageEndComponent,
     AngularMultiSelectModule,
-    FormsModule
-    
+    FormsModule,
+    NgOptimizedImage
 
 ],
 
