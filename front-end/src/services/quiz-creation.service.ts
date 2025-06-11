@@ -42,7 +42,7 @@ export class QuizCreationService {
             name: "default name",
             theme: "default theme",
             description: "default description",
-            withImage: false,
+            withImage: true,
             questions: [],
             image: "./assets/g.jpg",
         }

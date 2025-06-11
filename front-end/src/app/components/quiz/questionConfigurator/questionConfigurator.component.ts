@@ -64,11 +64,21 @@ export class QuestionConfiguratorComponent implements OnInit {
         this.question.answers = this.answers;
     }
 
-    public removeAnswer(index: number) : void {
-        this.answers.splice(index, 1);
-        this.question.answers = this.answers;
+    public removeAnswer(index: number): void {
+        const confirmation = window.confirm('Êtes-vous sûr de vouloir supprimer cette réponse ?');
+        
+        if (confirmation) {
+            this.answers.splice(index, 1);
+            this.question.answers = this.answers;
+            
+            const currentCorrectIndex = this.formGroup.get('correctAnswer')?.value;
+            if (currentCorrectIndex === index) {
+            this.formGroup.get('correctAnswer')?.setValue(null);
+            } else if (currentCorrectIndex > index) {
+            this.formGroup.get('correctAnswer')?.setValue(currentCorrectIndex - 1);
+            }
+        }
     }
-
     public isCorrectAnswerMissing() : boolean {
         return this.answers.filter((answer) => answer.isCorrect).length === 0;
     }

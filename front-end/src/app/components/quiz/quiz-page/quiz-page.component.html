@@ -18,12 +18,13 @@
             
             <img *ngIf="quiz.questions[questionNumberInt()].img" ngSrc="quiz.questions[questionNumberInt()].img" alt="Image de la question" class="question-image">
             
+            <div class="next-button" [ngClass]="{ 'hidden': !quiz.questions[questionNumberInt()].showNextButton }">
+                <button class="next-btn" (click)="nextQuestion()">Suivant</button>
+            </div>
+
             <div class="quiz-header">
                 <div class="hint" [ngClass]="{ 'hidden': !hintDisplay }">
                   <app-onglet-indice [question]="quiz.questions[questionNumberInt()]"></app-onglet-indice>
-                </div>
-                <div class="next-button" [ngClass]="{ 'hidden': !quiz.questions[questionNumberInt()].showNextButton }">
-                    <button class="next-btn" (click)="nextQuestion()">Suivant</button>
                 </div>
                 <div class="quiz-interaction-container" [ngClass]="{ 'hidden': quiz.questions[questionNumberInt()].showNextButton || !displayInteractionReminder }">
                   <app-interaction-reminder></app-interaction-reminder>
@@ -45,11 +46,6 @@
             <div *ngIf="displayAnswer" class="feedback-answer">
                 La reponse était {{ quizLogic.getCorrectAnswers(quiz, quiz.questions[questionNumberInt()].id)}}
             </div>              
-
-
-            <div *ngIf="displayAnswer" class="feedback-answer">
-                La reponse était {{ quizLogic.getCorrectAnswers(quiz, quiz.questions[questionNumberInt()].id)}}
-            </div>
             
             <div *ngIf="quiz.questions[questionNumberInt()].message && !displayAnswer" class="feedback-message" 
                 [class.correct]="quiz.questions[questionNumberInt()].showNextButton"

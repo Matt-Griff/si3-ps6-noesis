@@ -18,6 +18,7 @@ export class NavbarQuizPage implements OnInit{
     public profilePicture: string = "";
     private navbarRouter: Router;
     private quizCreationService: QuizCreationService;
+    public user: User | null = null;
 
     constructor(private router: Router, private creationService: QuizCreationService, private userService: UserService) {
         this.navbarRouter = router;
@@ -28,6 +29,7 @@ export class NavbarQuizPage implements OnInit{
         this.isAdmin = localStorage.getItem('isAdmin') === 'true';
         this.isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
         this.profilePicture = localStorage.getItem('profilePicture') ?? './assets/utilisateur.png';
+        this.user = this.userService.getCurrentUser()
     }
 
     logout() {
@@ -39,7 +41,7 @@ export class NavbarQuizPage implements OnInit{
         //localStorage.setItem('isLoggedIn', 'false');
         localStorage.removeItem('userId');
         localStorage.removeItem('profilePicture');
-        
+        this.user = this.userService.getCurrentUser()
         this.navbarRouter.navigate(['/homepage']).then(() => {
             window.location.reload();
         });

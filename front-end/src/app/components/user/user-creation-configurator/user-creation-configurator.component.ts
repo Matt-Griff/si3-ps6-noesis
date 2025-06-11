@@ -21,6 +21,7 @@ export class UserCreationConfiguratorComponent implements OnInit, OnDestroy {
     public warningMessage: string = "";
     private formValues: any;
     private initialFormValues: any = {};
+    private disableGuard: boolean = false;
 
     constructor(private userService: UserService, private formBuilder: FormBuilder, private router: Router) {
         
@@ -71,6 +72,12 @@ export class UserCreationConfiguratorComponent implements OnInit, OnDestroy {
             return currentValues[key] !== this.initialFormValues[key];
         });
     }
+
+    public isGoingToProfilConfig(): boolean {
+        const currentNavigation = this.router.getCurrentNavigation();
+        const targetUrl = currentNavigation?.finalUrl?.toString();
+        return targetUrl?.includes('/profile-configuration') as boolean;
+    }
     
 
     navigateToProfileConfig() {
@@ -95,6 +102,7 @@ export class UserCreationConfiguratorComponent implements OnInit, OnDestroy {
             this.warningMessage = validation.message;
             return;       
         }
+        this.disableGuard = true;
         this.userService.addNewUser(this.user);
         this.router.navigate(['/homepage']);
         
@@ -113,6 +121,10 @@ export class UserCreationConfiguratorComponent implements OnInit, OnDestroy {
 
     trackByIndex(index: number, _: any): number {
         return index;
+    }
+
+    public disableGuardFn(): boolean {
+        return this.disableGuard;
     }
 
 

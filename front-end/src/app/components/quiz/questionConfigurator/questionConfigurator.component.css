@@ -19,8 +19,6 @@
 
 .answers label {
     font-weight: bold;
-    margin-bottom: 5px;
-    color: #333;
 }
 
 .answer-input {
@@ -112,6 +110,8 @@ display: flex;
   border: 1px solid #b02a37;
   transition: background-color 0.2s ease;
   white-space: nowrap;
+  height: 34px;
+  font-weight: bold;
 }
 
 .remove-answer-button:hover {

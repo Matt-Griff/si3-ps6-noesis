@@ -39,4 +39,12 @@ export class UserCreationPageComponent implements OnInit {
     isFormModified(): boolean {
         return this.configuratorComponent.isFormModified();
     }
+
+    isGoingToProfilConfig(): boolean {
+        return this.configuratorComponent.isGoingToProfilConfig();
+    }
+
+    disableGuardFn(): boolean {
+        return this.configuratorComponent.disableGuardFn();
+    }
 }

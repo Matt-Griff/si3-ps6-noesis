@@ -38,7 +38,6 @@ export class QuizLogicService {
         question.showValidationButton = false;
         question.showNextButton = true;
 
-        this.quizService.updateQuiz(quiz).subscribe();
         return true;
       } else {
         question.numberOfErrors++;
@@ -54,7 +53,6 @@ export class QuizLogicService {
           question.selectedOptionId = undefined;
           question.answerChecked = false;
           question.message = '';
-          this.quizService.updateQuiz(quiz).subscribe();
         }, 1000);
 
         return false;
@@ -86,7 +84,6 @@ export class QuizLogicService {
 
         question.selectedOptionId = optionId;
 
-        this.quizService.updateQuiz(quiz).subscribe();
       })
     );
   }
@@ -104,7 +101,6 @@ export class QuizLogicService {
         question.showValidationButton = false;
         question.message = '';
 
-        this.quizService.updateQuiz(quiz).subscribe();
       })
     );
   }
