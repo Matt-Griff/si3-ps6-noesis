@@ -1,5 +1,4 @@
 <div class="navbar">
-    <img id="logo" class="nav-icon" src="./assets/logo.svg" alt="neosis-logo">
     <div id="buttons">
         <div class="nav-element" (click)="goToHome()">
             <img class="nav-icon" src="./assets/home.svg" alt="Home">
@@ -31,5 +30,12 @@
         <span>Gestion des quizs</span> -->
         
     </div>
-    <img *ngIf="isLoggedIn" id="gear" class="nav-icon" [ngSrc]="profilePicture" alt="profilePicture" width="40" height="40">
+    <div class="connection" [ngStyle]="{
+            'background-color' : isAdmin ? '#d9534f' : 'green' }">
+        <div class="text">
+            <span>Connecté en tant que </span>
+            <span class="username">{{ isAdmin ? "Admin" : user?.firstName }}</span>
+        </div>
+        <img *ngIf="isLoggedIn" id="gear" class="nav-icon" [ngSrc]="profilePicture" alt="profilePicture" width="40" height="40">
+    </div>
 </div>

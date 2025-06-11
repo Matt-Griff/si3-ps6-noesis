@@ -29,7 +29,7 @@
           </select>
         </div>
 
-        <div class="form-group">
+        <div class="form-group" [ngStyle]="{ display: 'none' }">
           <label for="quiz-images">Avec images ?</label>
           <input type="radio" [value]="true" formControlName="withImage" required /> Oui
           <input type="radio" [value]="false" formControlName="withImage" required /> Non
