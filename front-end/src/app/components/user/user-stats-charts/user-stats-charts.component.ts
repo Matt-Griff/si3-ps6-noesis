@@ -22,10 +22,8 @@ import { QuizService } from 'src/services/quiz-service.service';
 import { User } from 'src/models/user.model';
 import 'chartjs-adapter-date-fns';
 import { fr } from 'date-fns/locale';
-import { callback } from 'chart.js/dist/helpers/helpers.core';
 
 Chart.register(...registerables);
-Chart.defaults.locale = 'fr-FR';
 
 @Component({
   selector: 'app-user-stats-charts',
@@ -105,9 +103,10 @@ export class UserStatsChartsComponent implements OnInit {
 
   ngOnInit(): void {
     _adapters._date.override({ locale: fr } as any);
-
+    
     this.chart = new Chart('performanceChart', this.config);
-    // this.quizzes = this.quizService.getAllQuizzes();
+    
+
     this.quizService.quizzes$.subscribe((quizzes: Quiz[]) => {
       this.quizzes = quizzes;
 
@@ -260,14 +259,16 @@ export class UserStatsChartsComponent implements OnInit {
       maxRotation: 0,
       callback: (value: number | string) => {
         const date = new Date(value);
-        return date.toLocaleDateString('fr-FR', {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-        });
+        return date.toLocaleDateString(
+          'fr-FR',
+          unit === 'day'
+            ? { day: '2-digit', month: 'short', year: 'numeric' }
+            : { month: 'short', year: 'numeric' }
+        );
       },
     };
 
+    //bla
     this.chart.update();
   }
 
@@ -341,6 +342,7 @@ export class UserStatsChartsComponent implements OnInit {
 
   public onDateChange(event: any) {
     this.selectedMonths = event.target.value;
+    localStorage.setItem('selectedMonths', this.selectedMonths); 
     this.updateChart();
   }
 }
