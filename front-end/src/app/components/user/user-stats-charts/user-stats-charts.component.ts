@@ -1,51 +1,72 @@
-import { Component, inject, input, InputSignal, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { Chart, registerables, Tooltip } from 'chart.js';
+import {
+  Component,
+  inject,
+  input,
+  InputSignal,
+  OnInit,
+  Input,
+  OnChanges,
+  SimpleChanges,
+} from '@angular/core';
+import {
+  _adapters,
+  Chart,
+  DateAdapter,
+  registerables,
+  Tooltip,
+} from 'chart.js';
 import { Quiz } from 'src/models/quiz.model';
 import { QuizAttemptStats } from 'src/models/stats/quiz-attempt-stats.model';
 import { QuizAttempt } from 'src/models/stats/quiz-attempt.model';
 import { QuizService } from 'src/services/quiz-service.service';
 import { User } from 'src/models/user.model';
 import 'chartjs-adapter-date-fns';
-Chart.register(...registerables); 
+import { fr } from 'date-fns/locale';
+import { callback } from 'chart.js/dist/helpers/helpers.core';
+
+Chart.register(...registerables);
+Chart.defaults.locale = 'fr-FR';
+
 @Component({
   selector: 'app-user-stats-charts',
   templateUrl: './user-stats-charts.component.html',
   styleUrls: ['./user-stats-charts.component.scss'],
-  
 })
 export class UserStatsChartsComponent implements OnInit {
-  
   @Input()
-  public userQuizAttempts : QuizAttempt[] |null = null;
-  public selectedMetric: keyof QuizAttemptStats= 'avgScore';
-  public selectedMonths: string = "30";
+  public userQuizAttempts: QuizAttempt[] | null = null;
+  public selectedMetric: keyof QuizAttemptStats = 'avgScore';
+  public selectedMonths: string = '30';
   public config: any = {
     type: 'line',
     data: {
       labels: [],
-      datasets: [{
-        label: '',
-        data: [],
-        backgroundColor: 'rgba(54, 162, 235, 0.5)',
-        borderColor: 'rgba(54, 162, 235, 1)',
-        borderWidth: 1
-      }]
+      datasets: [
+        {
+          label: '',
+          data: [],
+          backgroundColor: 'rgba(54, 162, 235, 0.5)',
+          borderColor: 'rgba(54, 162, 235, 1)',
+          borderWidth: 1,
+        },
+      ],
     },
     options: {
-      responsive: true, 
+      responsive: true,
       scales: {
         x: {
           type: 'time',
           distribution: 'linear',
           time: {
             unit: 'day',
-            tooltipFormat: 'dd-MM-yyyy'
+            tooltipFormat: 'dd-MM-yyyy',
+            displayFormats: {
+              day: 'dd MMM',
+              month: 'MMM yyyy',
+              semester: 'MMM yyyy',
+              year: 'yyyy',
+            },
           },
-          ticks: {
-            source: 'auto',
-            autoSkip: true,
-            maxRotation: 0
-          }
         },
         y: {
           beginAtZero: true,
@@ -58,57 +79,65 @@ export class UserStatsChartsComponent implements OnInit {
   public quizAttemptStatsLabels: { [key in keyof QuizAttemptStats]: string } = {
     avgScore: 'Score',
     avgTimePerQuestion: 'Temps moyen par question',
-    avgNumberOfAttemptsPerQuestion: 'Nombre d\'essais moyen par question',
-    avgInteractionRemindersPerQuestion: 'Nombre moyen de rappels d\'interaction par question',
+    avgNumberOfAttemptsPerQuestion: "Nombre d'essais moyen par question",
+    avgInteractionRemindersPerQuestion:
+      "Nombre moyen de rappels d'interaction par question",
     avgRemovedAnswers: 'Nombe moyens de réponses supprimées par question',
     hintRate: 'Taux d’utilisation des indices',
-    skipRate: 'Taux de questions passées'
+    skipRate: 'Taux de questions passées',
   };
   public quizAttemptStats: (keyof QuizAttemptStats)[];
   private quizService = inject(QuizService);
   public quizzes: Quiz[] = [];
-  public quizList: { item_id: number; item_text: string }[] = []; 
-  public selectedQuizzes: { item_id: number; item_text: string }[] = []; 
+  public quizList: { item_id: number; item_text: string }[] = [];
+  public selectedQuizzes: { item_id: number; item_text: string }[] = [];
   dropdownList: { id: string; itemName: string }[] = [];
   selectedItems: { id: string; itemName: string }[] = [];
   dropdownSettings = {};
 
   public user: InputSignal<User> = input.required<User>();
 
-  constructor(){
-    this.quizAttemptStats = Object.keys(this.quizAttemptStatsLabels) as (keyof QuizAttemptStats)[];
-   
+  constructor() {
+    this.quizAttemptStats = Object.keys(
+      this.quizAttemptStatsLabels
+    ) as (keyof QuizAttemptStats)[];
   }
-  
+
   ngOnInit(): void {
+    _adapters._date.override({ locale: fr } as any);
+
     this.chart = new Chart('performanceChart', this.config);
-    this.quizzes = this.quizService.getAllQuizzes();
+    // this.quizzes = this.quizService.getAllQuizzes();
+    this.quizService.quizzes$.subscribe((quizzes: Quiz[]) => {
+      this.quizzes = quizzes;
+
+      console.log('Quizzes:', this.quizzes);
       //On reucupère uniquement les quiz qui ont été tentés par l'utilisateur
-      this.quizzes = this.quizzes.filter(quiz => 
-        this.userQuizAttempts && this.userQuizAttempts.some(
-          attempt => attempt.quizId.toString() === quiz.id.toString())
+      this.quizzes = this.quizzes.filter(
+        (quiz) =>
+          this.userQuizAttempts &&
+          this.userQuizAttempts.some(
+            (attempt) => attempt.quizId.toString() === quiz.id.toString()
+          )
       );
-      this.dropdownList = this.quizzes.map(quiz => ({
+      this.dropdownList = this.quizzes.map((quiz) => ({
         id: quiz.id,
-        itemName: `${quiz.name}`
+        itemName: `${quiz.name}`,
       }));
 
-    
       this.selectedItems = [...this.dropdownList];
-    
-      this.dropdownSettings = { 
-        singleSelection: false, 
-        text: "Sélectionnez des quiz",
+
+      this.dropdownSettings = {
+        singleSelection: false,
+        text: 'Sélectionnez des quiz',
         selectAllText: 'Tout sélectionner',
         unSelectAllText: 'Tout désélectionner',
         enableSearchFilter: true,
-        allowSearchFilter: true
+        allowSearchFilter: true,
       };
       this.updateChart();
-
+    });
   }
-
-  
 
   ngOnDestroy(): void {
     if (this.chart) {
@@ -116,240 +145,202 @@ export class UserStatsChartsComponent implements OnInit {
     }
   }
 
-  private filterByMonths(data: QuizAttempt[], period: string): QuizAttempt[]{
-    const now =new Date();
+  private filterByMonths(data: QuizAttempt[], period: string): QuizAttempt[] {
+    const now = new Date();
     const dateLimit = new Date(now);
-      if (period === 'allTime'){
+    if (period === 'allTime') {
       let userDate = this.user().dateOfCreation;
       if (userDate) {
-         userDate = new Date(userDate);
-        dateLimit.setFullYear(userDate.getFullYear(), userDate.getMonth(), userDate.getDate());
+        userDate = new Date(userDate);
+        dateLimit.setFullYear(
+          userDate.getFullYear(),
+          userDate.getMonth(),
+          userDate.getDate()
+        );
       }
-    }else{
+    } else {
       const days = parseInt(period, 10);
-      dateLimit.setDate(now.getDate()-days);
+      dateLimit.setDate(now.getDate() - days);
     }
-    
-    const filteredData= data.filter(quizAttempt => new Date(quizAttempt.date)>=dateLimit);
-    return filteredData.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+
+    const filteredData = data.filter(
+      (quizAttempt) => new Date(quizAttempt.date) >= dateLimit
+    );
+    return filteredData.sort(
+      (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
+    );
   }
 
-  private getChartData(data: QuizAttempt[]): {labels: string[], values: number[], tooltips: string[] } {
+  private getGranularity(): 'day' | 'month' | 'semester' {
+    if (this.selectedMonths === 'allTime') {
+      const now = Date.now();
+      const created = new Date(this.user().dateOfCreation || now).getTime();
+      const accountAgeDays = Math.ceil((now - created) / (1000 * 60 * 60 * 24));
+      return accountAgeDays > 730 ? 'semester' : 'month';
+    }
 
-    const meanStatsPerDay = this.getMeanStatsPerDay(data);
-    return {
-      labels: meanStatsPerDay.map(stat =>stat.date),
-      values: meanStatsPerDay.map(stat =>stat.meansStats[this.selectedMetric]),
-      tooltips: meanStatsPerDay.map(dayStat => `Moyenne du ${dayStat.date}`)
-    };
+    const days = parseInt(this.selectedMonths, 10);
+    if (days <= 30) return 'day';
+    return 'month';
   }
 
-  //methode qui renvoie les moyennes des données par quiz attempt fait le meme jour
-  private getMeanStatsPerDay(data :QuizAttempt[]): {
-    date: string,
-    meansStats: { [K in keyof QuizAttemptStats]: number}
-  }[] {
-    //quiz attempt regroupés par jour
-    const quizAttemptGrouped : { [date:string]: QuizAttempt[] } ={};
-    data.forEach(attempt => {
-      //recupere les 10premiers char donc YYYY-MM--DD
-      const day=new Date(attempt.date).toISOString().slice(0,10);
-      if(!quizAttemptGrouped[day]) quizAttemptGrouped[day] = [];
-      quizAttemptGrouped[day].push(attempt);
+  private getXAxisConfig(): {
+    unit: 'day' | 'month';
+    stepSize: number;
+    autoSkip: boolean;
+  } {
+    switch (this.selectedMonths) {
+      case '7':
+        return { unit: 'day', stepSize: 1, autoSkip: false };
+      case '30':
+        return { unit: 'day', stepSize: 1, autoSkip: true };
+      case '180':
+      case '365':
+        return { unit: 'month', stepSize: 1, autoSkip: false };
+      case 'allTime': {
+        const now = Date.now();
+        const created = new Date(this.user().dateOfCreation || now).getTime();
+        const ageDays = Math.ceil((now - created) / (1000 * 60 * 60 * 24));
+        const autoSkip = ageDays > 365 ? true : false;
+        return ageDays > 730
+          ? { unit: 'month', stepSize: 6, autoSkip }
+          : { unit: 'month', stepSize: 1, autoSkip };
+      }
+      default:
+        return { unit: 'day', stepSize: 1, autoSkip: false };
+    }
+  }
+
+  private getDateLimit(): Date {
+    const now = new Date();
+    if (this.selectedMonths === 'allTime') {
+      return new Date(this.user().dateOfCreation || now);
+    }
+    const days = parseInt(this.selectedMonths, 10);
+    const limit = new Date(now);
+    limit.setDate(now.getDate() - days);
+    return limit;
+  }
+
+  public updateChart(): void {
+    if (!this.chart) return;
+
+    const filteredByMonths = this.filterByMonths(
+      this.userQuizAttempts ?? [],
+      this.selectedMonths
+    );
+    const selectedQuizIds = this.selectedItems.map((i) => i.id.toString());
+    const filteredData = filteredByMonths.filter((a) =>
+      selectedQuizIds.includes(a.quizId.toString())
+    );
+
+    const stats = this.getMeanStatsPerInterval(filteredData);
+    const points = stats.map((i) => {
+      const [year, month, day] = i.label.split('-').map(Number);
+      return {
+        x: new Date(year, month - 1, day),
+        y: i.meansStats[this.selectedMetric],
+      };
     });
 
-    //moyenne des stats
-    const statKeys = Object.keys(this.quizAttemptStatsLabels) as (keyof QuizAttemptStats) [];
-    return Object.entries(quizAttemptGrouped).map(([date,attempts]) => {
-      const meansStats: any = {};
-      statKeys.forEach(stat => {
-        const values = attempts
-        .map(attempt => attempt.globalStats[stat])
-        .filter(v=> typeof v ==='number' &&!isNaN(v));
-        meansStats[stat] = values.length ? Number((values.reduce((sum, v) => sum + (v as number), 0) / values.length).toFixed(2)) : 0;
-      });
-      return {date, meansStats};
-    }) ;
-  }
-  public updateChart(): void {
-  if (!this.chart) {
-    return;
-  }
-  const filteredByMonths = this.filterByMonths(this.userQuizAttempts ?? [], this.selectedMonths);
-  const selectedQuizIds = this.selectedItems.map(i => i.id.toString());
-  const filteredData = filteredByMonths.filter(a => selectedQuizIds.includes(a.quizId.toString()));
+    this.chart.data.datasets[0].data = points;
+    this.chart.data.datasets[0].label =
+      this.quizAttemptStatsLabels[this.selectedMetric];
 
-  const stats = this.getMeanStatsPerInterval(filteredData);
-  const points = stats.map(i => {
-     const [year, month, day] = i.label.split('-').map(Number);
-  return {
-    x: new Date(year, month - 1, day),
-    y: i.meansStats[this.selectedMetric]
-  };
-  }
-  );
-  console.log('Points for chart:', points);
-  this.chart.data.datasets[0].data = points;
-  this.chart.data.datasets[0].label = this.quizAttemptStatsLabels[this.selectedMetric];
+    const { unit, stepSize, autoSkip } = this.getXAxisConfig();
+    const xScale = this.chart.options.scales.x;
+    xScale.time.unit = unit;
+    xScale.time.stepSize = stepSize;
+    xScale.min = this.getDateLimit();
+    xScale.max = new Date();
 
-  const now = new Date();
-  let dateLimit = new Date(now);
-  if (this.selectedMonths === 'allTime') {
-    const created = new Date(this.user().dateOfCreation || now);
-    dateLimit = created;
-  } else {
-    dateLimit.setDate(now.getDate() - parseInt(this.selectedMonths, 10));
+    xScale.ticks = {
+      source: 'auto',
+      autoSkip,
+      maxRotation: 0,
+      callback: (value: number | string) => {
+        const date = new Date(value);
+        return date.toLocaleDateString('fr-FR', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+        });
+      },
+    };
+
+    this.chart.update();
   }
 
-  let unit: 'day'|'week'|'month';
-  let stepSize: number;
-  switch (this.selectedMonths) {
-    case '7':
-      unit = 'day';    stepSize = 1;   break;
-    case '30':
-      unit = 'week';   stepSize = 1;   break;
-    case '180':
-    case '365':
-      unit = 'month';  stepSize = 1;   break;
-    case 'allTime':
-      const ageDays = Math.ceil((now.getTime() - new Date(this.user().dateOfCreation||now).getTime())
-                                / (1000*60*60*24));
-      if (ageDays > 730) { unit = 'month'; stepSize = 6; }
-      else { unit = 'month'; stepSize = 1; }
-      break;
-    default:
-      unit = 'day'; stepSize = 1;
-  }
+  private getMeanStatsPerInterval(data: QuizAttempt[]): {
+    label: string;
+    meansStats: { [K in keyof QuizAttemptStats]: number };
+  }[] {
+    if (!data.length) return [];
 
-  const xScale = this.chart.options.scales.x;
-  xScale.time.unit     = unit;
-  xScale.time.stepSize = stepSize;
-  xScale.min           = dateLimit;
-  xScale.max           = now;
+    const gran = this.getGranularity();
+    const groups: Record<string, QuizAttempt[]> = {};
 
-  this.chart.update();
-}
+    data.forEach((attempt) => {
+      const d = new Date(attempt.date);
+      let key: string, label: string;
 
-private getMeanStatsPerInterval(data: QuizAttempt[]): {
-  label: string,
-  meansStats: { [K in keyof QuizAttemptStats]: number }
-}[] {
-  if (!data.length) return [];
-  const now = Date.now();
-  let accountAgeDays = 0;
-  if (this.selectedMonths === 'allTime') {
-    const created = new Date(this.user().dateOfCreation || now).getTime();
-    accountAgeDays = Math.ceil((now - created) / (1000*60*60*24));
-  }
-
-  type Granularity = 'day'|'week'|'month'|'semester';
-  let gran: Granularity;
-  switch (this.selectedMonths) {
-    case '7':
-      gran = 'day';
-      break;
-    case '30':
-      gran = 'week';
-      break;
-    case '180':
-    case '365':
-      gran = 'month';
-      break;
-    case 'allTime':
-      gran = accountAgeDays > 730 ? 'semester' : 'month';
-      break;
-    default:
-      gran = 'day';
-  }
-
-  const groups: Record<string, QuizAttempt[]> = {};
-  data.forEach(attempt => {
-    const d = new Date(attempt.date);
-    let key: string, label: string;
-
-    if (gran === 'day') {
-      key   = d.toISOString().slice(0,10);
-      label = key;
-    }
-    else if (gran === 'week') {
-      const dayNum = d.getUTCDay() || 7;
-      const monday = new Date(d);
-      monday.setUTCDate(d.getUTCDate() + 1 - dayNum);
-      label = monday.toISOString().slice(0,10);
-      const year = monday.getUTCFullYear();
-      const week = Math.ceil((((+monday - +new Date(Date.UTC(year,0,1))) / 86400000)+1)/7);
-      key = `${year}-W${String(week).padStart(2,'0')}`;
-    }
-    else if (gran === 'month') {
-      const m = d.getUTCMonth()+1;
-      label = `${d.getUTCFullYear()}-${String(m).padStart(2,'0')}-01`;
-      key   = `${d.getUTCFullYear()}-${String(m).padStart(2,'0')}`;
-    }
-    else { // semester
-      const month = d.getUTCMonth();        // 0=Jan
-      const semStartMonth = month < 6 ? 0 : 6;
-      label = `${d.getUTCFullYear()}-${String(semStartMonth+1).padStart(2,'0')}-01`;
-      key   = `${d.getUTCFullYear()}-S${semStartMonth<6?1:2}`;
-    }
-
-    if (!groups[key]) groups[key] = [];
-    groups[key].push(attempt);
-  });
-
-  const statKeys = Object.keys(this.quizAttemptStatsLabels) as (keyof QuizAttemptStats)[];
-  return Object.entries(groups)
-    .sort((a,b) => {
-      const la = a[1].length ? a[0] : '';
-      const lb = b[1].length ? b[0] : '';
-      return la.localeCompare(lb);
-    })
-    .map(([grpKey, attempts]) => {
-      let label: string;
-      if (gran === 'week' || gran === 'semester') {
-        const d0 = new Date(attempts[0].date);
-        if (gran === 'week') {
-          const dayNum = d0.getUTCDay() || 7;
-          const monday = new Date(d0);
-          monday.setUTCDate(d0.getUTCDate() + 1 - dayNum);
-          label = monday.toISOString().slice(0,10);
-        } else {
-          const month = d0.getUTCMonth();
-          const semStart = month < 6 ? 0 : 6;
-          label = `${d0.getUTCFullYear()}-${String(semStart+1).padStart(2,'0')}-01`;
-        }
+      if (gran === 'day') {
+        key = label = d.toISOString().slice(0, 10);
+      } else if (gran === 'month') {
+        const m = d.getUTCMonth() + 1;
+        key = `${d.getUTCFullYear()}-${String(m).padStart(2, '0')}`;
+        label = `${key}-01`;
       } else {
-        label = (gran === 'day')
-          ? grpKey
-          : `${grpKey}-01`;
+        const month = d.getUTCMonth();
+        const semStartMonth = month < 6 ? 0 : 6;
+        key = `${d.getUTCFullYear()}-S${semStartMonth < 6 ? 1 : 2}`;
+        label = `${d.getUTCFullYear()}-${String(semStartMonth + 1).padStart(
+          2,
+          '0'
+        )}-01`;
       }
 
-      const meansStats = {} as { [K in keyof QuizAttemptStats]: number };
-      statKeys.forEach(stat => {
-        const vals = attempts
-          .map(a => a.globalStats[stat])
-          .filter(v => typeof v === 'number' && !isNaN(v as any)) as number[];
-        meansStats[stat] = vals.length
-          ? Number((vals.reduce((sum,n) => sum + n, 0) / vals.length).toFixed(2))
-          : 0;
-      });
-
-      return { label, meansStats };
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(attempt);
     });
-}
 
-  public onMetricChange(event:any){
+    const statKeys = Object.keys(
+      this.quizAttemptStatsLabels
+    ) as (keyof QuizAttemptStats)[];
+    return Object.entries(groups)
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([key, attempts]) => {
+        const meansStats = {} as { [K in keyof QuizAttemptStats]: number };
+        statKeys.forEach((stat) => {
+          const vals = attempts
+            .map((a) => a.globalStats[stat])
+            .filter((v) => typeof v === 'number') as number[];
+          meansStats[stat] = vals.length
+            ? +(vals.reduce((sum, n) => sum + n, 0) / vals.length).toFixed(2)
+            : 0;
+        });
+
+        const label =
+          gran === 'semester'
+            ? new Date(attempts[0].date).getUTCFullYear() +
+              '-' +
+              (new Date(attempts[0].date).getUTCMonth() < 6 ? '01' : '07') +
+              '-01'
+            : gran === 'day'
+            ? key
+            : `${key}-01`;
+
+        return { label, meansStats };
+      });
+  }
+
+  public onMetricChange(event: any) {
     this.selectedMetric = event.target.value as keyof QuizAttemptStats;
     this.updateChart();
   }
 
-  public onDateChange(event:any){
-    this.selectedMonths = (event.target.value);
+  public onDateChange(event: any) {
+    this.selectedMonths = event.target.value;
     this.updateChart();
   }
-
-  private filterBySelectedQuizzes(data: QuizAttempt[]): QuizAttempt[] {
-    const selectedQuizIds = this.selectedItems.map(item => item.id.toString());
-  
-    return data.filter(quizAttempt => selectedQuizIds.includes(quizAttempt.quizId.toString()));
-  } 
 }

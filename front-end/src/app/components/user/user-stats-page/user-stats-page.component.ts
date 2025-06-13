@@ -57,6 +57,7 @@ export class UserStatsPageComponent implements OnInit, OnDestroy {
 
       if (this.currentUser){
         this.quizAttempts$ = this.userStatsService.getQuizAttemptsByUserId(this.userID()!);
+        console.log('Quiz attempts:', this.quizAttempts$);
       }
     });
   }

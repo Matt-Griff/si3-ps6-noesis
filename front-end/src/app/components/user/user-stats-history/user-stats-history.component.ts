@@ -27,9 +27,10 @@ export class UserStatsHistoryComponent implements OnInit{
   }
 
   ngOnInit() {
-    this.quizzes = this.quizService.getAllQuizzes();
-    this.updateAttemptsWithQuizName();
-
+    this.quizService.quizzes$.subscribe((quizzes: Quiz[]) => {
+      this.quizzes = quizzes;
+      this.updateAttemptsWithQuizName();
+    });
   }
 
 
