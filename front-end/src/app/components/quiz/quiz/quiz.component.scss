@@ -52,6 +52,7 @@
 .play-button {
   position: absolute;
   bottom: 15px;
+  width: 95%;
   left: 50%;
   transform: translateX(-50%);
   padding: 10px 28px;
@@ -59,7 +60,7 @@
   color: white;
   border: none;
   cursor: pointer;
-  border-radius: 30px;
+  border-radius: 5px;
   font-size: 1rem;  
   font-weight: 600;
   box-shadow: 0 4px 10px rgba(0,0,0,0.3);
@@ -69,7 +70,7 @@
 
   &:hover {
     background-color: #43A047;
-    transform: translateX(-50%) scale(1.05);
+    transform: translateX(-50%) scale(1.02);
     box-shadow: 0 4px 8px rgba(0,0,0,0.2);
   }
 
@@ -82,8 +83,20 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  width: 100%;
   margin-left: 5px;
   padding-bottom: 5px;
   margin-bottom: 30px;
+  max-width: calc(100vw / 3 - 70px); 
+}
+
+@media (max-width: 1024px) {
+  .game-description {
+    max-width: calc(100vw / 2 - 70px); 
+  }
+}
+
+@media (max-width: 600px) {
+  .game-description {
+    max-width: calc(100vw - 70px); 
+  }
 }
