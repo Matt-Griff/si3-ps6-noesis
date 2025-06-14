@@ -14,7 +14,7 @@
 }
 
 .hoverable:hover {
-  transform: scale(1.05);
+  transform: scale(1.01);
   position: relative;
   z-index: 10;
 }
@@ -35,6 +35,49 @@
   overflow: hidden;
 }
 
+
+.game-component {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-bottom: 50px; // Espace pour le bouton
+
+  &.hoverable:hover {
+    cursor: pointer;
+    // Vos styles hover existants
+  }
+}
+
+.play-button {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 28px;
+  background: linear-gradient(135deg, #4CAF50, #81C784);
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 30px;
+  font-size: 1rem;  
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+  z-index: 2;
+  animation: pulse 1.8s infinite;
+
+  &:hover {
+    background-color: #43A047;
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+
+  &:active {
+    transform: translateX(-50%) scale(0.98);
+  }
+}
+
 .game-description {
   white-space: nowrap;
   overflow: hidden;
@@ -42,4 +85,5 @@
   width: 100%;
   margin-left: 5px;
   padding-bottom: 5px;
+  margin-bottom: 30px;
 }

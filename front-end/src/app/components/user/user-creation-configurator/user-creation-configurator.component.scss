@@ -112,8 +112,26 @@
 
 #user-profile-configuration-container button {
     background-color: #007bff;
-    height: calc(3 * 2.5rem + 2 * 0.5rem);
+    height: auto;
+    padding: 10px 20px;
+    font-size: 16px;
 }
+
+#buttons-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: row;
+  width: 50%;
+  gap: 10px; 
+}
+
+.equal-button {
+  flex: 1;
+  text-align: center;
+}
+
+
 
 .profile-picture-preview {
     width: 100px;

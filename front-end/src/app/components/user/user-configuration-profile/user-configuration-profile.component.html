@@ -338,6 +338,10 @@
         <button id="saveButton" type="submit" [disabled]="!isFormModified()">
           Sauvegarder
         </button>
+        <div *ngIf="showSaveMessage" class="save-message">
+          ✅ Modifications sauvegardées avec succès !
+        </div>
+
       </div>
     </div>
   </form>

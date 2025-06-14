@@ -4,4 +4,5 @@
   <img class="game-icon" src="{{ quiz.image }}" alt="quiz.title" />
   <h3 class="game-title">{{ quiz.name }}</h3>
   <span class="game-description">{{ [quiz.description] }}</span>
+  <button *ngIf="clickable" class="play-button" (click)="onPlayClick($event)">Jouer</button>
 </div>
