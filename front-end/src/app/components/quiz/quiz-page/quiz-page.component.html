@@ -76,10 +76,19 @@
                     [src]="answer.image"
                     [alt]="answer.text"
                     class="answer-img"
-                    [ngStyle]="{ 'width': getImageSize() }">
+                    [ngStyle]="{ 
+                        'width': getImageSize(),
+                        'object-fit': isImageVertical(answer.image) ? 'contain' : 'cover',
+                        
+                    }">
 
 
-                <div class="caption-wrapper">
+                <div class="caption-wrapper"
+                    [ngClass]="{
+                        'absolute': quiz.withImage && answer.image,
+                        'static' : !quiz.withImage || !answer.image
+                    }"
+                >
                     <div class="caption"
                     [ngStyle]="{
                         'font-size': getFontSize(),
