@@ -17,6 +17,7 @@ export class UserConfigurationProfileComponent implements OnInit {
   fontSizes = Object.values(FontSize);
   imageSizes = Object.values(ImageSize);
   previousValues: { [key: string]: number } = {};
+  showSaveMessage = false;
 
   ngOnInit(): void {
     const config = this.userService.getCurrentUserConfiguration();
@@ -42,6 +43,12 @@ export class UserConfigurationProfileComponent implements OnInit {
     if (val < 1){
       this.formGroup.get('skipToNextQuestionAfterXFails')?.setValue(1,{ emitEvent: false});
     }
+    this.formGroup.valueChanges.subscribe(() => {
+      if (this.showSaveMessage) {
+        this.showSaveMessage = false;
+      }
+    });
+
     });
 
     const autoCheckDisable = (field: string) => {
@@ -111,6 +118,7 @@ export class UserConfigurationProfileComponent implements OnInit {
     } else {
       console.error('Aucun utilisateur connecté.');
     }
+    this.showSaveMessage = true;
   }
 
   clear():void{

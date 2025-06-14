@@ -5,7 +5,9 @@
     <h2 class="quiz-title">{{ entry.key }}</h2>
     <div class="quiz-list-container">
       <div *ngFor="let quiz of entry.value" class="quiz-item">
-        <app-quiz [quiz]="quiz" (selected)="selected($event)"></app-quiz> 
+        <app-quiz [quiz]="quiz" 
+        [clickable]="true"
+        (play)="selected($event)"></app-quiz> 
       </div>
     </div>
   </div>

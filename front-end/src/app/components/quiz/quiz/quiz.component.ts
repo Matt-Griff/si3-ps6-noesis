@@ -16,12 +16,23 @@ export class QuizComponent implements OnInit{
 
   @Output()
   selected: EventEmitter<Quiz> = new EventEmitter<Quiz>();
+
+  @Output()
+  play = new EventEmitter<Quiz>();
+
   
   constructor(){
 
   }
 
   ngOnInit(): void {
+  }
+
+
+  onPlayClick(event: MouseEvent){
+    event.stopPropagation();
+    if (!this.clickable) return;
+    this.play.emit(this.quiz);
   }
 
   clickSelected(){

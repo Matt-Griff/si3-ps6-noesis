@@ -42,7 +42,9 @@ export class UserProfileCardComponent {
     }
 
     delete() {
-        this.userService.deleteUser(this.user.id);
+        if (confirm("Voulez-vous vraiment supprimer ce profil ?")) {
+            this.userService.deleteUser(this.user.id);
+        }
     }
 
 }
