@@ -22,12 +22,15 @@ export class QuizListComponent implements OnInit {
       this.quizList = quizzes;
     });
 
+
+
     this.quizService.quizzes$.subscribe((quizzes: Quiz[]) => {
       this.quizList = quizzes;
       quizzes.forEach((quiz: Quiz) => {
         this.quizMap.has(quiz.theme) ? this.quizMap.get(quiz.theme)?.push(quiz) : this.quizMap.set(quiz.theme, [quiz]);
       });
     });
+    console.log("Quiz list initialized:", this.quizList);
   }
   ngOnInit(): void {}
 

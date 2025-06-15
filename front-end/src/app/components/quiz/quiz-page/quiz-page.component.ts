@@ -289,6 +289,12 @@ export class quizPage implements OnInit, OnDestroy{
     }
   }
 
+  isImageVertical(imageUrl: string): boolean {
+    const img = new Image();
+    img.src = imageUrl;
+    return img.width <= img.height; 
+  }
+
   getColorDifficulty(difficulty: Difficulty): string {
     switch (difficulty) {
       case Difficulty.Easy:

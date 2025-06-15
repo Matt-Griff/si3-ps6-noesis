@@ -13,9 +13,7 @@
       [user]="currentUser!"
     ></app-user-stats-charts>
   </app-user-stats-layout-container>
-</ng-container>
 
-<ng-container *ngIf="quizAttempts$ | async as quizAttempts">
   <app-user-stats-history
     [userQuizAttempts]="quizAttempts"
     [user]="currentUser!"
