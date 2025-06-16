@@ -28,11 +28,11 @@
 
         <div class="form-group">
             <label for="profile-picture">Photo de profil</label>
-            <input type="text" class="form-input" placeholder="Entrez le lien de la photo de profil" formControlName="profilePictureUrl">
+            <input type="text" class="form-input" placeholder="Entrez le lien de la photo de profil. Formats acceptés : .jpg, .jpeg, .png, .gif, .webp, .bmp, .svg" formControlName="profilePictureUrl">
         </div>
 
         <div class="profile-picture-preview">
-            <img *ngIf="formGroup.get('profilePictureUrl')?.value" [ngSrc]="formGroup.get('profilePictureUrl')?.value" alt="Aperçu de la photo de profil" class="profile-picture-preview-img">
+            <img *ngIf="formGroup.get('profilePictureUrl')?.value" width="200" height="200" [ngSrc]="formGroup.get('profilePictureUrl')?.value" alt="Aperçu de la photo de profil" class="profile-picture-preview-img">
         </div>
 
         <!-- <div class="form-group">

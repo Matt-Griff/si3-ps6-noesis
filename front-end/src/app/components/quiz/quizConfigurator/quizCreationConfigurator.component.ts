@@ -19,6 +19,7 @@ export class QuizCreationConfigurator implements OnInit {
 
     public formGroup!: FormGroup;
     private initialFormValues: any = {};
+    private initialQuestions: Question[] = [];
 
     public warningMessage: string = "";
     private disableGuard: boolean = false;
@@ -63,16 +64,25 @@ export class QuizCreationConfigurator implements OnInit {
 
     public cancelQuiz(): void {
         if(this.quizCreationService.isNewQuiz(this.quiz.id)) {
-            this.quizCreationService.deleteQuiz(this.quiz.id);
+            this.quizCreationService.removeTemporaryQuiz(this.quiz.id);
         }
         this.router.navigate(['/homepage']);       
     }
 
     public isFormModified(): boolean {
-        const currentValues = this.formGroup.value;
-        return Object.keys(currentValues).some(key => {
-            return currentValues[key] !== this.initialFormValues[key];
+        const formValuesChanged = Object.keys(this.formGroup.value).some(key => {
+            return this.formGroup.value[key] !== this.initialFormValues[key];
         });
+
+        const questionsChanged = this.quiz.questions.length !== this.initialQuestions.length ||
+            this.quiz.questions.some((q, index) => {
+                return q.id !== this.initialQuestions[index]?.id ||
+                    q.intitule !== this.initialQuestions[index]?.intitule ||
+                    q.answers.length !== this.initialQuestions[index]?.answers.length ||
+                    q.answers.some((a, aIndex) => a.text !== this.initialQuestions[index]?.answers[aIndex]?.text);
+            });
+
+        return formValuesChanged || questionsChanged;
     }
 
     public isGoingToQuestionConfig(): boolean {
