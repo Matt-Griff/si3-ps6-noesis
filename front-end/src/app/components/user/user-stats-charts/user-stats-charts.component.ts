@@ -213,6 +213,13 @@ export class UserStatsChartsComponent implements OnInit {
   private getDateLimit(): Date {
     const now = new Date();
     if (this.selectedMonths === 'allTime') {
+      const userDate = new Date(this.user().dateOfCreation ?? Date.now());
+      //dans le cas ou l'utilitsateur existe depuis moins d'1mois
+      if ( now.getTime() - userDate.getTime() < 30 * 24 * 60 * 60 * 1000) {
+        now.setMonth(now.getMonth() - 1);
+        return now;
+      }
+    
       return new Date(this.user().dateOfCreation || now);
     }
     const days = parseInt(this.selectedMonths, 10);
@@ -234,6 +241,7 @@ export class UserStatsChartsComponent implements OnInit {
     );
 
     const stats = this.getMeanStatsPerInterval(filteredData);
+    console.log('Filtered Data:', filteredData);
     const points = stats.map((i) => {
       const [year, month, day] = i.label.split('-').map(Number);
       return {
@@ -247,11 +255,17 @@ export class UserStatsChartsComponent implements OnInit {
       this.quizAttemptStatsLabels[this.selectedMetric];
 
     const { unit, stepSize, autoSkip } = this.getXAxisConfig();
+    console.log(
+      `Updating chart with unit: ${unit}, stepSize: ${stepSize}, autoSkip: ${autoSkip}`);
     const xScale = this.chart.options.scales.x;
     xScale.time.unit = unit;
     xScale.time.stepSize = stepSize;
     xScale.min = this.getDateLimit();
     xScale.max = new Date();
+    console.log('X Scale:', xScale);
+    console.log('Chart Data:', this.chart.data.datasets[0].data);
+    console.log('Min Date:', xScale.min);
+    console.log('Max Date:', xScale.max);
 
     xScale.ticks = {
       source: 'auto',
@@ -267,8 +281,6 @@ export class UserStatsChartsComponent implements OnInit {
         );
       },
     };
-
-    //bla
     this.chart.update();
   }
 
