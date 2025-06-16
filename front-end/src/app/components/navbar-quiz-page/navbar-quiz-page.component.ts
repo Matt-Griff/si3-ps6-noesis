@@ -26,8 +26,13 @@ export class NavbarQuizPage implements OnInit{
     }
 
     ngOnInit(): void {
-        this.isAdmin = localStorage.getItem('isAdmin') === 'true';
-        this.isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        if(localStorage.getItem('isAdmin') === null) {
+            localStorage.setItem('isAdmin', 'true');
+            this.isAdmin = true;
+        } else {
+            this.isAdmin = localStorage.getItem('isAdmin') === 'true';
+        }
+        this.isLoggedIn = true;
         this.profilePicture = localStorage.getItem('profilePicture') ?? './assets/utilisateur.png';
         this.user = this.userService.getCurrentUser()
     }

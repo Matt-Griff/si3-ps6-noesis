@@ -8,17 +8,18 @@ import { UserService } from 'src/services/user-service.service';
 })
 export class HomepageComponent {
   
-  public isAdmin: boolean = false; 
+  public isAdmin: boolean = true; 
 
   constructor(public UserService: UserService) { 
 
   }
 
   ngOnInit() {
-    if(localStorage.getItem("isAdmin") === "true") {
+    if(localStorage.getItem('isAdmin') === null) {
+      localStorage.setItem('isAdmin', 'true');
       this.isAdmin = true;
     } else {
-      this.isAdmin = false;
+      this.isAdmin = localStorage.getItem('isAdmin') === 'true';
     }
   }
 
