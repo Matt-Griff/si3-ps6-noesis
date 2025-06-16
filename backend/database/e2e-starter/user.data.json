@@ -1,0 +1,45 @@
+[
+  {
+    "id": 1748091231439,
+    "surname": "Zhao",
+    "firstName": "Xin",
+    "dateOfBirth": "2018-06-24",
+    "gender": "M",
+    "profilePicture": "./assets/utilisateur.png",
+    "configurationProfile": {
+      "RemoveAnswerAfterXFails_enabled": true,
+      "interactionReminderAfterXSeconds_enabled": true,
+      "skipToNextQuestionAfterXFails_enabled": true,
+      "hintAfterXSeconds": 10,
+      "interactionReminderAfterXSeconds": 5,
+      "RemoveAnswerAfterXFails": 3,
+      "skipToNextQuestionAfterXFails": 3,
+      "confirmationBeforeValidation": true,
+      "fontSize": "Medium",
+      "imageSize": "Medium",
+      "maximumOfAnswersPerQuestion": 4
+    }
+  },
+  {
+    "id": 1749981453904,
+    "surname": "Jean",
+    "firstName": "Lia",
+    "dateOfBirth": "2025-06-01",
+    "gender": "M",
+    "profilePicture": "https://www.bayshore.ca/wp-content/uploads/2019/06/Does-Your-Senior-Loved-One-Need-an-Intervention.jpg",
+    "configurationProfile": {
+      "RemoveAnswerAfterXFails_enabled": true,
+      "interactionReminderAfterXSeconds_enabled": true,
+      "skipToNextQuestionAfterXFails_enabled": true,
+      "hintAfterXSeconds": 5,
+      "interactionReminderAfterXSeconds": 10,
+      "RemoveAnswerAfterXFails": 2,
+      "skipToNextQuestionAfterXFails": 3,
+      "confirmationBeforeValidation": false,
+      "fontSize": "Medium",
+      "imageSize": "Medium",
+      "maximumOfAnswersPerQuestion": 4
+    },
+    "dateOfCreation": "2025-06-15T09:57:32.438Z"
+  }
+]
