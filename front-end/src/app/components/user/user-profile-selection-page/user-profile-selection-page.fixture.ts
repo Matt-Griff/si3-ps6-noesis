@@ -8,5 +8,9 @@ export class UserProfileSelectionPageFixture extends E2EComponentFixture {
     getUserConnectButton(userName: string, userSurname: string, userBirthdate: string) {
         return this.getUserCard(userName, userSurname, userBirthdate).locator('button:has-text("Connexion")');
     }
+
+    getUserStatsButton(userName: string, userSurname: string, userBirthdate: string) {
+        return this.getUserCard(userName, userSurname, userBirthdate).locator('button:has-text("Statistiques")');
+    }
     
 }
