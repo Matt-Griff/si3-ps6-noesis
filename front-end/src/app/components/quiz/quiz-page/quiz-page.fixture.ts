@@ -1,6 +1,6 @@
 import { E2EComponentFixture } from "e2e/e2e-component.fixture";
 
-export class quizPageFixture extends E2EComponentFixture {
+export class QuizPageFixture extends E2EComponentFixture {
     getIndice(){
         return this.page.waitForSelector('div.indice-container-all');
     }
@@ -27,6 +27,14 @@ export class quizPageFixture extends E2EComponentFixture {
 
     getHint(){
         return this.page.locator('div.indice-container');
+    }
+
+    getFeedBack(){
+        return this.page.locator('div.feedback-answer');
+    }
+
+    getCorrectAnswer() {
+        return this.page.locator('.answer-btn-quiz[data-correct="true"]');
     }
 
 }
