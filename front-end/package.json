@@ -32,6 +32,7 @@
     "@angular/compiler-cli": "^17.2.2",
     "@playwright/test": "^1.53.0",
     "@types/jasmine": "~4.3.0",
+    "copyfiles": "^2.4.1",
     "jasmine-core": "~4.5.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.1.0",
