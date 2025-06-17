@@ -125,6 +125,14 @@ export class QuizCreationService {
         localStorage.setItem("questions", JSON.stringify(questions));
     }
 
+    public updateTemporaryQuizQuestion(quizId: string, questions: Question[]): void {
+        const quiz = this.temporaryQuizzes.find(q => q.id === quizId);
+        if (quiz) {
+            quiz.questions = questions;
+        }
+        this.temporaryQuizList$$.next(this.temporaryQuizzes);
+    }
+
     public getQuizById(quizId: string): Quiz | undefined {
         return this.quizList.find(q => q.id == quizId) || this.temporaryQuizzes.find(q => q.id == quizId);
     }

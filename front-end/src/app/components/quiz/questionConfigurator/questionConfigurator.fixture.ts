@@ -40,4 +40,8 @@ export class QuestionConfigurator extends E2EComponentFixture {
     get btnReturn(){
         return this.page.locator("button.back-button");
     }
+
+    get warningMessageContent1() {
+        return 'Il faut au moins 2 réponses dont 1 bonne'
+    }
 }

@@ -6,6 +6,7 @@ import { QuizCreationConfiguratorFixture } from 'src/app/components/quiz/quizCon
 
 test.describe('Create quiz scenario', () => {
     test('Test create quiz scenario', async ({ page }) => {
+        test.setTimeout(60000);
         await page.goto(testUrl);
 
         const navbarQuizPageFixture = new NavbarQuizPageFixture(page);
@@ -50,33 +51,52 @@ test.describe('Create quiz scenario', () => {
             await expect(messageErreur).toContainText(quizCreationConfiguratorFixture.questionsPasDefinit);
         });
 
-        await test.step('Add a new question', async () => {
-            const addQuestionButton = quizCreationConfiguratorFixture.buttonAjouterQuestion;
-            await expect(addQuestionButton).toBeVisible();
-            await addQuestionButton.click();
+        for(let i = 0; i < 2; i++) {
+            await test.step('Add a new question', async () => {
+                const addQuestionButton = quizCreationConfiguratorFixture.buttonAjouterQuestion;
+                await expect(addQuestionButton).toBeVisible();
+                await addQuestionButton.click();
+        
+                await expect(page).toHaveURL(newQuestionUrl);
+                const questionConfiguratorFixture = new QuestionConfigurator(page);
     
-            await expect(page).toHaveURL(newQuestionUrl);
-            const questionConfiguratorFixture = new QuestionConfigurator(page);
+                await expect(questionConfiguratorFixture.inputQuizName).toBeVisible();
+                await expect(questionConfiguratorFixture.inputHint).toBeVisible();
+                await expect(questionConfiguratorFixture.selectDifficulty).toBeVisible();
+                await expect(questionConfiguratorFixture.btnAddAnswer).toBeVisible();
+                await expect(questionConfiguratorFixture.pWarningMessage).toBeVisible();
+                await expect(questionConfiguratorFixture.btnReturn).toBeVisible();
+    
+                // Fill the question form
+                await questionConfiguratorFixture.inputQuizName.fill('Question de test');
+                await questionConfiguratorFixture.inputHint.fill('Indice de la question de test');
+                await questionConfiguratorFixture.selectDifficulty.selectOption('Facile');
+    
+                // Check the warning message
+                await expect(questionConfiguratorFixture.pWarningMessage).toContainText(questionConfiguratorFixture.warningMessageContent1);
+                await expect(questionConfiguratorFixture.pWarningMessage).toBeVisible();
+    
+                // Add answers
+                await questionConfiguratorFixture.btnAddAnswer.click();
+                await (await questionConfiguratorFixture.inputTextAnswer(0)).fill('Réponse 1 - Fausse');
+                await questionConfiguratorFixture.btnSelectCorrectAnswer(0).click();
+                await questionConfiguratorFixture.btnAddAnswer.click();
+                await (await questionConfiguratorFixture.inputTextAnswer(1)).fill('Réponse 2 - Correcte');
+                await questionConfiguratorFixture.btnSelectCorrectAnswer(1).click();
 
-            await expect(questionConfiguratorFixture.inputQuizName).toBeVisible();
-            await expect(questionConfiguratorFixture.inputHint).toBeVisible();
-            await expect(questionConfiguratorFixture.selectDifficulty).toBeVisible();
-            await expect(questionConfiguratorFixture.btnAddAnswer).toBeVisible();
-            await expect(questionConfiguratorFixture.pWarningMessage).toBeVisible();
-            await expect(questionConfiguratorFixture.btnReturn).toBeVisible();
 
-            // Fill the question form
-            await questionConfiguratorFixture.inputQuizName.fill('Question de test');
-            await questionConfiguratorFixture.inputHint.fill('Indice de la question de test');
-            await questionConfiguratorFixture.selectDifficulty.selectOption('Facile');
+                // retourner au quiz
+                await questionConfiguratorFixture.btnReturn.click();
+                await expect(page).toHaveURL(testUrl+"/quiz-creation");
+            });
+        }
 
-            // Add answers
-            await questionConfiguratorFixture.btnAddAnswer.click();
-            await (await questionConfiguratorFixture.inputTextAnswer(0)).fill('Réponse 1');
-            await questionConfiguratorFixture.btnSelectCorrectAnswer(0).click();
-            await questionConfiguratorFixture.btnAddAnswer.click();
-            await (await questionConfiguratorFixture.inputTextAnswer(1)).fill('Réponse 2');
-            await questionConfiguratorFixture.btnSelectCorrectAnswer(1).click();
+        await test.step('Save the quiz', async () => {
+            const buttonEnregistrer = quizCreationConfiguratorFixture.buttonEnregistrer;
+            await expect(buttonEnregistrer).toBeVisible();
+            await buttonEnregistrer.click();
+            await expect(page).toHaveURL( testUrl+ "/homepage");
         });
+       
     });
 });
