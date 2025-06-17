@@ -6,8 +6,8 @@ export class NavbarQuizPageFixture extends E2EComponentFixture {
         return this.page.locator('div.nav-element:has-text("Gestion des profils")');
     }
 
-    get newProfilsButton() {
-        return this.page.locator('div.nav-element:has-text("Nouvel acceuilli")');
+    get newProfileButton() {
+        return this.page.locator('div.nav-element:has-text("Nouvel accueilli")');
     }
 
     get newQuizButton() {
