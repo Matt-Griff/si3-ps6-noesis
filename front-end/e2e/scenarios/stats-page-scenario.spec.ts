@@ -1,13 +1,15 @@
-import { Chart } from "chart.js";
 import { testUrl } from "e2e/e2e.config";
 import test, { expect } from "playwright/test";
 import { NavbarQuizPageFixture } from "src/app/components/navbar-quiz-page/navbar-quiz-page.fixture";
+import { QuizPageFixture } from "src/app/components/quiz/quiz-page/quiz-page.fixture";
+import { QuizListFixture } from "src/app/components/quiz/quizList/quizList.fixture";
 import { StatsDetailsFixture } from "src/app/components/user/stats-details/stats-details.fixure";
 import { UserProfileSelectionPageFixture } from "src/app/components/user/user-profile-selection-page/user-profile-selection-page.fixture";
 import { UserStatsChartsFixture } from "src/app/components/user/user-stats-charts/user-stats-charts.fixture";
 import { UserStatsHistoryFixture } from "src/app/components/user/user-stats-history/user-stats-history.fixture";
 import { UserStatsProfileInfoFixture } from "src/app/components/user/user-stats-profile-info/user-stats-profile-info.fixture";
 
+let tableSize = 0;
 test.describe("Stats page",() => {
     test("should display the page with all its components", async ({ page }) => {
         await page.goto(testUrl)
@@ -70,6 +72,8 @@ test.describe("Stats page",() => {
                 "Indices utilisés",
                 "Actions"
             ]);
+
+            tableSize = await userStatsHistoryFixture.rowsCount;
         });
 
         await test.step("Check if the details table is displayed", async () => {
@@ -91,6 +95,10 @@ test.describe("Stats page",() => {
 
         const navBarFixture = new NavbarQuizPageFixture(page);
         const profileSelectionFixture = new UserProfileSelectionPageFixture(page);
+
+        const quizListFixgture = new QuizListFixture(page);
+        const quizPageFixture = new QuizPageFixture(page);
+        
         const userStatsProfileInfoFixture = new UserStatsProfileInfoFixture(page);
         const userStatsHistoryFixture = new UserStatsHistoryFixture(page);
         const statsDetailsFixture = new StatsDetailsFixture(page);
@@ -99,12 +107,66 @@ test.describe("Stats page",() => {
         await navBarFixture.gestionProfilsButton.click();
         await profileSelectionFixture.getUserConnectButton("Zhao", "Xin", "24/06/2018").click();
 
-        expect(page).toHaveURL(new RegExp(`${testUrl}/statistiques/accueilli/\\d+`));
+        // This test is about testing playability of the game,
+        // That's why there ain't no assertions here.
+        await test.step("Do the first quiz of the list", async () => {
+            const question = "La geographie du monde";
+            const description = "Testez vos connaissances sur le monde !";
+            await quizListFixgture.getPlayButton(question, description).click();
 
-        
+            await quizPageFixture.getAnswerButton("Paris").click();
+            (await quizPageFixture.getValidateButton()).click();
+            await quizPageFixture.getNextButton().click();
 
+            for(let i = 0; i < 3; i++) {
+                await quizPageFixture.getAnswerButton("Inde").click();
+                await (await quizPageFixture.getValidateButton()).click();
+            }
+
+            const returnButton = await quizPageFixture.getReturnButton();
+            await returnButton.waitForElementState("visible");
+            await returnButton.click();
+        });
+
+        // After that we can asume that the score will be 50 % in the stats page
+        // No hint have been used
+        // Date is today
+        // Skipped question will be 50 % (1 out of 2)
+
+        await test.step("Check if the stats page has been updated", async () => {
+            await navBarFixture.disconnectButton.click();
+            await navBarFixture.gestionProfilsButton.click();
+            await profileSelectionFixture.getUserStatsButton("Zhao", "Xin", "24/06/2018").click();
+
+            expect(page).toHaveURL(new RegExp(`${testUrl}/statistiques/accueilli/\\d+`));
+
+            expect(await userStatsHistoryFixture.rowsCount).toBeGreaterThan(tableSize);
+            expect(await userStatsHistoryFixture.header).toBeVisible();
+
+            expect(await userStatsHistoryFixture.mostRecentAttempt).toBeVisible();
+            const mostRecentAttempt = await userStatsHistoryFixture.mostRecentAttempt.locator('td');
+            expect(await mostRecentAttempt.nth(0).textContent()).toContain("La geographie du monde"); // Quiz Title
+            expect(await mostRecentAttempt.nth(1).textContent()).toContain(formatDateDDMMYYYY(new Date())); // Quiz attempt date
+            expect(await mostRecentAttempt.nth(2).textContent()).toContain("50%"); // Quiz score
+            // Time is non-testable because we can't control the time it takes to answer the questions
+            expect(await mostRecentAttempt.nth(4).textContent()).toContain("2"); // Average attempts on questions
+            expect(await mostRecentAttempt.nth(5).textContent()).toContain("50%"); // Skipped questions
+            expect(await mostRecentAttempt.nth(6).textContent()).toContain("0%"); // Hints used
+
+            await userStatsHistoryFixture.mostRecentAttempt.locator('button:has-text("Détails")').click();
+            expect(page).toHaveURL(new RegExp(`${testUrl}/statistiques/accueilli/\\d+/quiz/\\d+/attempt/\\d+`));
+
+            expect(await statsDetailsFixture.title).toBeTruthy();
+            
+            expect(await statsDetailsFixture.tableRows).toHaveLength(3);
+        });
 
     });
-        
-
 });
+        
+function formatDateDDMMYYYY(date: Date): string {
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0'); // Les mois commencent à 0
+    const year = date.getFullYear();
+    return `${day}-${month}-${year}`;
+}

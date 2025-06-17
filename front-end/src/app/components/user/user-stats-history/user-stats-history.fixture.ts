@@ -20,4 +20,8 @@ export class UserStatsHistoryFixture extends E2EComponentFixture {
     get detailsButtons() {
         return this.page.locator('table tbody tr td button:has-text("Détails")');
     }
+
+    get mostRecentAttempt() {
+        return this.page.locator('table tbody tr').last();
+    }
 }

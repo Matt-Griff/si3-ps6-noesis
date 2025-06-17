@@ -18,7 +18,7 @@
         <tbody>
           <tr *ngFor="let quizAttempt of this.attemptsWithQuizName" class="game-entry" >
             <td>{{ quizAttempt.quizName }}</td>
-            <td>{{ quizAttempt.date | date:'yyyy-MM-dd' }}</td>
+            <td>{{ quizAttempt.date | date:'dd-MM-yyyy' }}</td>
             <td>{{ quizAttempt.globalStats.avgScore | number:'1.0-2' }}%</td>
             <td>{{ quizAttempt.globalStats.avgTimePerQuestion | number:'1.0-2' }} secondes</td> 
             <td>{{ quizAttempt.globalStats.avgNumberOfAttemptsPerQuestion }}</td>

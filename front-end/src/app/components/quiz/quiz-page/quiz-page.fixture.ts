@@ -1,6 +1,6 @@
 import { E2EComponentFixture } from "e2e/e2e-component.fixture";
 
-export class quizPageFixture extends E2EComponentFixture {
+export class QuizPageFixture extends E2EComponentFixture {
     getIndice(){
         return this.page.waitForSelector('div.indice-container-all');
     }
@@ -11,6 +11,10 @@ export class quizPageFixture extends E2EComponentFixture {
 
     getAnswerButton(answer: string) {
         return this.page.locator(`button:has-text("${answer}")`);
+    }
+
+    getValidateButton() {
+        return this.page.waitForSelector("button:has-text('Valider mon choix')");
     }
 
     getNextButton() {
