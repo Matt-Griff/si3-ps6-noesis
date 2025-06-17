@@ -49,6 +49,12 @@
   gap: 5px;
 }
 
+
+::ng-deep angular2-multiselect .filter-select-all {
+  display: none !important;
+}
+
+
 .filters label {
   font-size: 14px;
   font-weight: bold;

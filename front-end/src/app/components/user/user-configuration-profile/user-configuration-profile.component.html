@@ -1,4 +1,3 @@
-<app-navbar-quiz-page></app-navbar-quiz-page>
 <div class="quizNumberConfig">
   <div id="configContainer1">
     <div class="configTitle">
@@ -77,6 +76,7 @@
 
         <label class="switch">
           <input
+            id="switch-interactionReminder"
             type="checkbox"
             [checked]="formGroup.get('interactionReminderAfterXSeconds_enabled')?.value"
             (change)="toggleActivation('interactionReminderAfterXSeconds', $event)" />
@@ -128,6 +128,7 @@
 
         <label class="switch">
           <input type="checkbox"
+                 id="#switch-removeAnswer"
                  [checked]="formGroup.get('RemoveAnswerAfterXFails_enabled')?.value"
                  (change)="toggleActivation('RemoveAnswerAfterXFails', $event)" />
           <span class="slider round"></span>
@@ -179,6 +180,7 @@
 
         <label class="switch">
           <input type="checkbox"
+                 id="#switch-skipToNextQuestion"
                  [checked]="formGroup.get('skipToNextQuestionAfterXFails_enabled')?.value"
                  (change)="toggleActivation('skipToNextQuestionAfterXFails', $event)" />
           <span class="slider round"></span>
