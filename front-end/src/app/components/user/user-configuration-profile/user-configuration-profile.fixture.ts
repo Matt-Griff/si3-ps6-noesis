@@ -1,9 +1,9 @@
 import { E2EComponentFixture } from "e2e/e2e-component.fixture";
 
 export class UserConfigurationFixture extends E2EComponentFixture {
-    //a récupérer 
+
     //input temps affichage indice
-    get sliderTempsAffichageIndice() {
+    get inputTempsAffichageIndice() {
         return this.page.locator('#hintAfterXSeconds');
     }
 
@@ -61,5 +61,9 @@ export class UserConfigurationFixture extends E2EComponentFixture {
     //bouton sauvegarder
     get buttonSauvegarder() {
         return this.page.locator('button:has-text("Sauvegarder")');
+    }
+    //buton retour
+    get buttonRetour() {
+        return this.page.locator('button:has-text("Retour")');
     }
 }
