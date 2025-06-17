@@ -5,12 +5,6 @@ export class UserStatsChartsFixture extends E2EComponentFixture {
         return this.page.locator("canvas#performanceChart");
     }
 
-    get chart() {
-        return this.page.evaluate(() => {
-            const canvas = document.querySelector("canvas#performanceChart");
-            return canvas ? (canvas as HTMLCanvasElement).getContext("2d") : null;
-        });
-    }
 
     get chartsSelectors() {
         return this.page.locator('div.filters label select');

@@ -1,3 +1,4 @@
+import { Chart } from "chart.js";
 import { testUrl } from "e2e/e2e.config";
 import test, { expect } from "playwright/test";
 import { NavbarQuizPageFixture } from "src/app/components/navbar-quiz-page/navbar-quiz-page.fixture";
@@ -31,7 +32,7 @@ test.describe("Stats page",() => {
             expect(page).toHaveURL(new RegExp(`${testUrl}/statistiques/accueilli/\\d+`));
         });
 
-           await test.step("Check if profile config is displayed", async () => {
+        await test.step("Check if profile config is displayed", async () => {
             expect(await userStatsProfileInfoFixture.displayedName).toBeVisible();
             expect(await userStatsProfileInfoFixture.displayedName.textContent()).toContain("Xin Zhao");
 
@@ -49,8 +50,13 @@ test.describe("Stats page",() => {
         });
 
         await test.step("Check if chart has data", async () => {
-            const chart = userStatsChartFixture.chart;
-            expect(chart).not.toBeNull();
+            const datasets = await userStatsChartFixture.chartCanvas.evaluate((canvas: HTMLCanvasElement) => {
+                // @ts-ignore
+                const chart = window.Chart && window.Chart.getChart ? window.Chart.getChart(canvas) : null;
+                return chart?.data?.datasets;
+            });
+            
+            expect(datasets[0].data.length).toBeGreaterThan(0);
         });
 
         await test.step("Check if the history table is displayed", async () => {
@@ -99,7 +105,7 @@ test.describe("Stats page",() => {
         const quizListFixgture = new QuizListFixture(page);
         const quizPageFixture = new QuizPageFixture(page);
         
-        const userStatsProfileInfoFixture = new UserStatsProfileInfoFixture(page);
+        const userStatsChartFixture = new UserStatsChartsFixture(page);
         const userStatsHistoryFixture = new UserStatsHistoryFixture(page);
         const statsDetailsFixture = new StatsDetailsFixture(page);
 
@@ -140,6 +146,15 @@ test.describe("Stats page",() => {
 
             expect(page).toHaveURL(new RegExp(`${testUrl}/statistiques/accueilli/\\d+`));
 
+            const datasets = await userStatsChartFixture.chartCanvas.evaluate((canvas: HTMLCanvasElement) => {
+                // @ts-ignore
+                const chart = window.Chart && window.Chart.getChart ? window.Chart.getChart(canvas) : null;
+                return chart?.data?.datasets;
+            });
+            
+            expect(formatDateDDMMYYYY(datasets[0].data[datasets[0].data.length - 1]["x"])).toBe(formatDateDDMMYYYY(new Date()));
+            expect(datasets[0].data[datasets[0].data.length - 1]["y"]).toBe(50);
+
             expect(await userStatsHistoryFixture.rowsCount).toBeGreaterThan(tableSize);
             expect(await userStatsHistoryFixture.header).toBeVisible();
 
@@ -153,12 +168,15 @@ test.describe("Stats page",() => {
             expect(await mostRecentAttempt.nth(5).textContent()).toContain("50%"); // Skipped questions
             expect(await mostRecentAttempt.nth(6).textContent()).toContain("0%"); // Hints used
 
+
             await userStatsHistoryFixture.mostRecentAttempt.locator('button:has-text("Détails")').click();
             expect(page).toHaveURL(new RegExp(`${testUrl}/statistiques/accueilli/\\d+/quiz/\\d+/attempt/\\d+`));
 
             expect(await statsDetailsFixture.title).toBeTruthy();
             
             expect(await statsDetailsFixture.tableRows).toHaveLength(3);
+
+           
         });
 
     });
