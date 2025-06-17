@@ -1,0 +1,1214 @@
+[
+  {
+    "id": 1748210878844,
+    "userId": 1748091231439,
+    "quizId": 1747033471424,
+    "date": "2025-05-25T22:07:58.834Z",
+    "globalStats": {
+      "avgTimePerQuestion": 1.8305000000000002,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229609,
+        "time": 2.067,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1747040229612,
+        "time": 1.594,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1748210884700,
+    "userId": 1748091231439,
+    "quizId": 1747033471424,
+    "date": "2025-05-25T22:08:04.692Z",
+    "globalStats": {
+      "avgTimePerQuestion": 1.61,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229609,
+        "time": 2.031,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1747040229612,
+        "time": 1.189,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1748238833052,
+    "userId": 1,
+    "quizId": 1747646658101,
+    "date": "2025-05-26T05:53:53.046Z",
+    "globalStats": {
+      "avgTimePerQuestion": 2.5484999999999998,
+      "avgNumberOfAttemptsPerQuestion": 1.5,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1,
+        "time": 2.166,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 2,
+        "time": 2.931,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 1,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1748242683600,
+    "userId": 1748091231439,
+    "quizId": 1747033471424,
+    "date": "2025-05-26T06:58:03.596Z",
+    "globalStats": {
+      "avgTimePerQuestion": 1.86,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229609,
+        "time": 2.172,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1747040229612,
+        "time": 1.548,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1748243330785,
+    "userId": 1,
+    "quizId": 1747033471424,
+    "date": "2025-05-26T07:08:50.776Z",
+    "globalStats": {
+      "avgTimePerQuestion": 1.693,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229612,
+        "time": 1.693,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1748244449825,
+    "userId": 1748091231439,
+    "quizId": 1748244352856,
+    "date": "2025-05-26T07:27:29.820Z",
+    "globalStats": {
+      "avgTimePerQuestion": 7.1815,
+      "avgNumberOfAttemptsPerQuestion": 1.5,
+      "avgInteractionRemindersPerQuestion": 0.25,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 25,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1748244352905,
+        "time": 2.653,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1748244352933,
+        "time": 2.1,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1748244352912,
+        "time": 2.969,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1748244352958,
+        "time": 21.004,
+        "hintUsed": true,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 2,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1748244689256,
+    "userId": 1748091231439,
+    "quizId": 1748000000001,
+    "date": "2025-05-26T07:31:29.222Z",
+    "globalStats": {
+      "avgTimePerQuestion": 0,
+      "avgNumberOfAttemptsPerQuestion": 0,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 0,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": []
+  },
+  {
+    "id": 1748244942698,
+    "userId": 1748091231439,
+    "quizId": 1748000000001,
+    "date": "2025-05-26T07:35:42.689Z",
+    "globalStats": {
+      "avgTimePerQuestion": 61.020999999999994,
+      "avgNumberOfAttemptsPerQuestion": 1.5,
+      "avgInteractionRemindersPerQuestion": 0.5,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 50,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1748000000100,
+        "time": 4.494,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 1,
+        "skip": false
+      },
+      {
+        "questionId": 1748000000101,
+        "time": 231.688,
+        "hintUsed": true,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1748000000103,
+        "time": 3.244,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1748000000104,
+        "time": 4.658,
+        "hintUsed": true,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 1,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1748792225854,
+    "userId": 1748091231439,
+    "quizId": 1747033471424,
+    "date": "2025-06-01T15:37:05.848Z",
+    "globalStats": {
+      "avgTimePerQuestion": 4.9755,
+      "avgNumberOfAttemptsPerQuestion": 2.5,
+      "avgInteractionRemindersPerQuestion": 0.5,
+      "avgScore": 50,
+      "avgRemovedAnswers": 0,
+      "hintRate": 50,
+      "skipRate": 50
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229609,
+        "time": 6.518,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 1,
+        "skip": false
+      },
+      {
+        "questionId": 1747040229612,
+        "time": 3.433,
+        "hintUsed": true,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 2,
+        "skip": true
+      }
+    ]
+  },
+  {
+    "id": 1748844234998,
+    "userId": 1,
+    "quizId": 1747033471424,
+    "date": "2025-06-02T06:03:54.995Z",
+    "globalStats": {
+      "avgTimePerQuestion": 2.04,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229609,
+        "time": 1.374,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1747040229612,
+        "time": 2.706,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749560264598,
+    "userId": 1,
+    "quizId": 1747033471424,
+    "date": "2025-06-10T12:57:44.597Z",
+    "globalStats": {
+      "avgTimePerQuestion": 2.531,
+      "avgNumberOfAttemptsPerQuestion": 2,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229612,
+        "time": 2.531,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 1,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749560397202,
+    "userId": 1,
+    "quizId": 1747033471424,
+    "date": "2025-06-10T12:59:57.192Z",
+    "globalStats": {
+      "avgTimePerQuestion": 0,
+      "avgNumberOfAttemptsPerQuestion": 0,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 0,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": []
+  },
+  {
+    "id": 1749561350645,
+    "userId": 1748091231439,
+    "quizId": 1747033471424,
+    "date": "2025-06-10T13:15:50.636Z",
+    "globalStats": {
+      "avgTimePerQuestion": 33.6015,
+      "avgNumberOfAttemptsPerQuestion": 2,
+      "avgInteractionRemindersPerQuestion": 100,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 100,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229609,
+        "time": 14.325,
+        "hintUsed": true,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1747040229612,
+        "time": 52.878,
+        "hintUsed": true,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 2,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749562530437,
+    "userId": 1,
+    "quizId": 1747033471424,
+    "date": "2025-06-10T13:35:30.429Z",
+    "globalStats": {
+      "avgTimePerQuestion": 1.0865,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229609,
+        "time": 1.313,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1747040229612,
+        "time": 0.86,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749562534342,
+    "userId": 1,
+    "quizId": 1747033471424,
+    "date": "2025-06-10T13:35:34.337Z",
+    "globalStats": {
+      "avgTimePerQuestion": 0.6495,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229609,
+        "time": 0.766,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1747040229612,
+        "time": 0.533,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749567602122,
+    "userId": 1749566773194,
+    "quizId": 1747033471424,
+    "date": "2025-06-10T15:00:02.116Z",
+    "globalStats": {
+      "avgTimePerQuestion": 3.419,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229609,
+        "time": 4.154,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1747040229612,
+        "time": 2.684,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749567961898,
+    "userId": 1,
+    "quizId": 1748000000001,
+    "date": "2025-06-10T15:06:01.894Z",
+    "globalStats": {
+      "avgTimePerQuestion": 9.129999999999999,
+      "avgNumberOfAttemptsPerQuestion": 2.5,
+      "avgInteractionRemindersPerQuestion": 50,
+      "avgScore": 50,
+      "avgRemovedAnswers": 0,
+      "hintRate": 50,
+      "skipRate": 50
+    },
+    "questionStats": [
+      {
+        "questionId": 1748000000100,
+        "time": 17.052,
+        "hintUsed": true,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 2,
+        "skip": false
+      },
+      {
+        "questionId": 1748000000104,
+        "time": 1.208,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 1,
+        "skip": true
+      }
+    ]
+  },
+  {
+    "id": 1749569009651,
+    "userId": 1748091231439,
+    "quizId": 1748244352856,
+    "date": "2025-06-10T15:23:29.644Z",
+    "globalStats": {
+      "avgTimePerQuestion": 17.0935,
+      "avgNumberOfAttemptsPerQuestion": 1.8333333333333333,
+      "avgInteractionRemindersPerQuestion": 50,
+      "avgScore": 50,
+      "avgRemovedAnswers": 0,
+      "hintRate": 50,
+      "skipRate": 50
+    },
+    "questionStats": [
+      {
+        "questionId": 1748244352905,
+        "time": 23.557,
+        "hintUsed": true,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 2,
+        "skip": true
+      },
+      {
+        "questionId": 1748244352933,
+        "time": 17.809,
+        "hintUsed": true,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1748244352958,
+        "time": 8.505,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1748244352912,
+        "time": 4.202,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749569323878,
+    "userId": 1,
+    "quizId": 1,
+    "date": "2025-06-10T15:28:43.874Z",
+    "globalStats": {
+      "avgTimePerQuestion": 7.841,
+      "avgNumberOfAttemptsPerQuestion": 2,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1,
+        "time": 7.841,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 1,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749569339396,
+    "userId": 1,
+    "quizId": 1,
+    "date": "2025-06-10T15:28:59.393Z",
+    "globalStats": {
+      "avgTimePerQuestion": 2.111,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1,
+        "time": 2.111,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749569370927,
+    "userId": 1748091231439,
+    "quizId": 1,
+    "date": "2025-06-10T15:29:30.921Z",
+    "globalStats": {
+      "avgTimePerQuestion": 6.237,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1,
+        "time": 6.237,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749569390963,
+    "userId": 1748091231439,
+    "quizId": 1,
+    "date": "2025-06-10T15:29:50.960Z",
+    "globalStats": {
+      "avgTimePerQuestion": 16.347,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 100,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 100,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1,
+        "time": 16.347,
+        "hintUsed": true,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749587572377,
+    "userId": 1,
+    "quizId": 1749582565274,
+    "date": "2025-06-10T20:32:52.375Z",
+    "globalStats": {
+      "avgTimePerQuestion": 2.2735,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1,
+        "time": 3.524,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 2,
+        "time": 1.023,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749671591867,
+    "userId": 1,
+    "quizId": 1749587562416,
+    "date": "2025-06-11T19:53:11.863Z",
+    "globalStats": {
+      "avgTimePerQuestion": 1.8695,
+      "avgNumberOfAttemptsPerQuestion": 1.5,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1,
+        "time": 1.142,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 2,
+        "time": 2.597,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 1,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749905453005,
+    "userId": 1748091231440,
+    "quizId": 1749567424299,
+    "date": "2025-06-14T12:50:52.998Z",
+    "globalStats": {
+      "avgTimePerQuestion": 2.2095,
+      "avgNumberOfAttemptsPerQuestion": 1.5,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1749567424325,
+        "time": 3.247,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 1,
+        "skip": false
+      },
+      {
+        "questionId": 1749567424335,
+        "time": 1.172,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749907890014,
+    "userId": 1,
+    "quizId": 1749671584771,
+    "date": "2025-06-14T13:31:30.012Z",
+    "globalStats": {
+      "avgTimePerQuestion": 0.968,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1749671584782,
+        "time": 1.386,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1749671584787,
+        "time": 0.55,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749919225206,
+    "userId": 1,
+    "quizId": 1748244352856,
+    "date": "2025-06-14T16:40:24.862Z",
+    "globalStats": {
+      "avgTimePerQuestion": 2.9750000000000005,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 25,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 25,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1748244352905,
+        "time": 4.019,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1748244352933,
+        "time": 1.971,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1748244352912,
+        "time": 2.572,
+        "hintUsed": true,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1748244352958,
+        "time": 3.338,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749919253139,
+    "userId": 1748091231439,
+    "quizId": 1747033471424,
+    "date": "2025-06-14T16:40:53.130Z",
+    "globalStats": {
+      "avgTimePerQuestion": 4.359,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 50,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 50,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229609,
+        "time": 3.178,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1747040229612,
+        "time": 5.54,
+        "hintUsed": true,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749993596355,
+    "userId": 1749981453904,
+    "quizId": 1747033471424,
+    "date": "2025-06-15T13:19:56.347Z",
+    "globalStats": {
+      "avgTimePerQuestion": 2.585,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229612,
+        "time": 2.585,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749993623304,
+    "userId": 1748091231439,
+    "quizId": 1747033471424,
+    "date": "2025-06-15T13:20:23.295Z",
+    "globalStats": {
+      "avgTimePerQuestion": 2.302,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229612,
+        "time": 2.302,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749993642248,
+    "userId": 1749981453904,
+    "quizId": 1747033471424,
+    "date": "2025-06-15T13:20:42.242Z",
+    "globalStats": {
+      "avgTimePerQuestion": 2.9494999999999996,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 50,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 50,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229609,
+        "time": 4.257,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1747040229612,
+        "time": 1.642,
+        "hintUsed": true,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749993713184,
+    "userId": 1,
+    "quizId": 1747033471424,
+    "date": "2025-06-15T13:21:52.837Z",
+    "globalStats": {
+      "avgTimePerQuestion": 2.539,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229612,
+        "time": 2.539,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749993722728,
+    "userId": 1749981453904,
+    "quizId": 1747033471424,
+    "date": "2025-06-15T13:22:02.717Z",
+    "globalStats": {
+      "avgTimePerQuestion": 1.741,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229609,
+        "time": 1.925,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1747040229612,
+        "time": 1.557,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749993780063,
+    "userId": 1749981453904,
+    "quizId": 1747033471424,
+    "date": "2025-06-15T13:23:00.053Z",
+    "globalStats": {
+      "avgTimePerQuestion": 3.3259999999999996,
+      "avgNumberOfAttemptsPerQuestion": 2.5,
+      "avgInteractionRemindersPerQuestion": 50,
+      "avgScore": 50,
+      "avgRemovedAnswers": 0,
+      "hintRate": 50,
+      "skipRate": 50
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229609,
+        "time": 2.264,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 1,
+        "skip": false
+      },
+      {
+        "questionId": 1747040229612,
+        "time": 4.388,
+        "hintUsed": true,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 2,
+        "skip": true
+      }
+    ]
+  },
+  {
+    "id": 1749994239349,
+    "userId": 1749981453904,
+    "quizId": 1747033471424,
+    "date": "2025-06-15T13:30:39.338Z",
+    "globalStats": {
+      "avgTimePerQuestion": 3.292,
+      "avgNumberOfAttemptsPerQuestion": 2,
+      "avgInteractionRemindersPerQuestion": 50,
+      "avgScore": 50,
+      "avgRemovedAnswers": 0,
+      "hintRate": 50,
+      "skipRate": 50
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229609,
+        "time": 3.107,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1747040229612,
+        "time": 3.477,
+        "hintUsed": true,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 2,
+        "skip": true
+      }
+    ]
+  },
+  {
+    "id": 1749994248902,
+    "userId": 1749981453904,
+    "quizId": 1747033471424,
+    "date": "2025-06-15T13:30:48.895Z",
+    "globalStats": {
+      "avgTimePerQuestion": 2.1805,
+      "avgNumberOfAttemptsPerQuestion": 1,
+      "avgInteractionRemindersPerQuestion": 0,
+      "avgScore": 100,
+      "avgRemovedAnswers": 0,
+      "hintRate": 0,
+      "skipRate": 0
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229609,
+        "time": 3.073,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1747040229612,
+        "time": 1.288,
+        "hintUsed": false,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      }
+    ]
+  },
+  {
+    "id": 1749996022879,
+    "userId": 1749981453904,
+    "quizId": 1747033471424,
+    "date": "2025-06-15T14:00:22.873Z",
+    "globalStats": {
+      "avgTimePerQuestion": 16.5425,
+      "avgNumberOfAttemptsPerQuestion": 2,
+      "avgInteractionRemindersPerQuestion": 100,
+      "avgScore": 50,
+      "avgRemovedAnswers": 0,
+      "hintRate": 100,
+      "skipRate": 50
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229609,
+        "time": 21.348,
+        "hintUsed": true,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 0,
+        "skip": false
+      },
+      {
+        "questionId": 1747040229612,
+        "time": 11.737,
+        "hintUsed": true,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 2,
+        "skip": true
+      }
+    ]
+  },
+  {
+    "id": 1749997462021,
+    "userId": 1749981453904,
+    "quizId": 1747033471424,
+    "date": "2025-06-15T14:24:22.012Z",
+    "globalStats": {
+      "avgTimePerQuestion": 24.333,
+      "avgNumberOfAttemptsPerQuestion": 2.5,
+      "avgInteractionRemindersPerQuestion": 100,
+      "avgScore": 50,
+      "avgRemovedAnswers": 0,
+      "hintRate": 100,
+      "skipRate": 50
+    },
+    "questionStats": [
+      {
+        "questionId": 1747040229609,
+        "time": 25.373,
+        "hintUsed": true,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 1,
+        "skip": false
+      },
+      {
+        "questionId": 1747040229612,
+        "time": 23.293,
+        "hintUsed": true,
+        "interactionReminderUsage": 0,
+        "numberOfFails": 2,
+        "skip": true
+      }
+    ]
+  }
+]
