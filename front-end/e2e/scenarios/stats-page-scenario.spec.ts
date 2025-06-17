@@ -2,6 +2,7 @@ import { Chart } from "chart.js";
 import { testUrl } from "e2e/e2e.config";
 import test, { expect } from "playwright/test";
 import { NavbarQuizPageFixture } from "src/app/components/navbar-quiz-page/navbar-quiz-page.fixture";
+import { StatsDetailsFixture } from "src/app/components/user/stats-details/stats-details.fixure";
 import { UserProfileSelectionPageFixture } from "src/app/components/user/user-profile-selection-page/user-profile-selection-page.fixture";
 import { UserStatsChartsFixture } from "src/app/components/user/user-stats-charts/user-stats-charts.fixture";
 import { UserStatsHistoryFixture } from "src/app/components/user/user-stats-history/user-stats-history.fixture";
@@ -15,6 +16,7 @@ test.describe("Stats page",() => {
         const profileSelectionFixture = new UserProfileSelectionPageFixture(page);
         const userStatsProfileInfoFixture = new UserStatsProfileInfoFixture(page);
         const userStatsHistoryFixture = new UserStatsHistoryFixture(page);
+        const statsDetailsFixture = new StatsDetailsFixture(page);
         
         await test.step("Navigate to user profile selection page", async () => {
             await navBarFixture.gestionProfilsButton.click();
@@ -57,19 +59,52 @@ test.describe("Stats page",() => {
 
             // Table header tests
             expect(await userStatsHistoryFixture.historyTableHeader).toBeVisible();
-            const headers = await userStatsHistoryFixture.historyTableHeader.allTextContents();
+            const headers = await userStatsHistoryFixture.historyTableHeader.locator('th').allTextContents();
             expect(headers).toEqual([
                 "Quiz",
                 "Date",
                 "Score",
                 "Temps par question",
                 "Tentatives moyennes",
-                "Questions répondues",
+                "Questions passées",
                 "Indices utilisés",
                 "Actions"
             ]);
         });
-        
+
+        await test.step("Check if the details table is displayed", async () => {
+            const buttons = await userStatsHistoryFixture.detailsButtons;
+            const rowsCount = await userStatsHistoryFixture.rowsCount;
+            expect(buttons).toHaveCount(rowsCount);
+
+            const buttonToClick = buttons.nth(0);
+            await buttonToClick.click();
+
+            expect(await statsDetailsFixture.title).toBeTruthy();
+
+            expect(page).toHaveURL(new RegExp(`${testUrl}/statistiques/accueilli/\\d+/quiz/\\d+/attempt/\\d+`));
+        });
+
     });
+
+    test("should add stats after a quiz attempt", async ({ page }) => {
+
+        const navBarFixture = new NavbarQuizPageFixture(page);
+        const profileSelectionFixture = new UserProfileSelectionPageFixture(page);
+        const userStatsProfileInfoFixture = new UserStatsProfileInfoFixture(page);
+        const userStatsHistoryFixture = new UserStatsHistoryFixture(page);
+        const statsDetailsFixture = new StatsDetailsFixture(page);
+
+        await page.goto(testUrl);
+        await navBarFixture.gestionProfilsButton.click();
+        await profileSelectionFixture.getUserConnectButton("Zhao", "Xin", "24/06/2018").click();
+
+        expect(page).toHaveURL(new RegExp(`${testUrl}/statistiques/accueilli/\\d+`));
+
+        
+
+
+    });
+        
 
 });

@@ -13,6 +13,10 @@ export class UserStatsChartsFixture extends E2EComponentFixture {
     }
 
     get chartsSelectors() {
-        return this.page.locator('div.filters');
+        return this.page.locator('div.filters label select');
+    }
+
+    get chartMultiSelect() {
+        return this.page.locator('div.filters label angular2-multiselect');
     }
 }

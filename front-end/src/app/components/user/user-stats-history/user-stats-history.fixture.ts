@@ -12,4 +12,12 @@ export class UserStatsHistoryFixture extends E2EComponentFixture {
     get historyTable() {
         return this.page.locator('table tbody');
     }
+
+    get rowsCount() {
+        return this.page.locator('table tbody tr').count();
+    }
+
+    get detailsButtons() {
+        return this.page.locator('table tbody tr td button:has-text("Détails")');
+    }
 }
