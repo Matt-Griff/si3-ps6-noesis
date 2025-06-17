@@ -1,35 +1,63 @@
-  <div id="historyContainer" class="history">
-    <h2>Historique des parties</h2>
+<div id="historyContainer" class="history">
+  <h2>Historique des parties</h2>
 
-    <div class="history-list">
-      <table class="quiz-table">
-        <thead>
-          <tr>
-            <th>Quiz</th>
-            <th>Date</th>
-            <th>Score</th>
-            <th>Temps par question</th>
-            <th>Tentatives moyennes</th>
-            <th>Questions passées</th>
-            <th>Indices utilisés</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let quizAttempt of this.attemptsWithQuizName" class="game-entry" >
-            <td>{{ quizAttempt.quizName }}</td>
-            <td>{{ quizAttempt.date | date:'yyyy-MM-dd' }}</td>
-            <td>{{ quizAttempt.globalStats.avgScore | number:'1.0-2' }}%</td>
-            <td>{{ quizAttempt.globalStats.avgTimePerQuestion | number:'1.0-2' }} secondes</td> 
-            <td>{{ quizAttempt.globalStats.avgNumberOfAttemptsPerQuestion }}</td>
-            <td>{{ quizAttempt.globalStats.skipRate + '%'}}</td>
-            
-            <td>{{ quizAttempt.globalStats.hintRate + '%'}}</td>
-            <td>
-              <button (click)="goToQuizDetails(quizAttempt.quizId, quizAttempt.id)" class="details-btn">Détails</button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+  <div class="history-list">
+    <table class="quiz-table">
+      <thead>
+        <tr>
+          <th (click)="onSort('quizName')">
+            Quiz {{ getSortIcon("quizName") }}
+          </th>
+          <th (click)="onSort('date')">Date {{ getSortIcon("date") }}</th>
+          <th (click)="onSort('globalStats.avgScore')">
+            Score {{ getSortIcon("globalStats.avgScore") }}
+          </th>
+          <th (click)="onSort('globalStats.avgTimePerQuestion')">
+            Temps par question
+            {{ getSortIcon("globalStats.avgTimePerQuestion") }}
+          </th>
+          <th (click)="onSort('globalStats.avgNumberOfAttemptsPerQuestion')">
+            Tentatives
+            {{ getSortIcon("globalStats.avgNumberOfAttemptsPerQuestion") }}
+          </th>
+          <th (click)="onSort('globalStats.skipRate')">
+            Passées {{ getSortIcon("globalStats.skipRate") }}
+          </th>
+          <th (click)="onSort('globalStats.hintRate')">
+            Indices {{ getSortIcon("globalStats.hintRate") }}
+          </th>
+
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let quizAttempt of this.attemptsWithQuizName"
+          class="game-entry"
+        >
+          <td>{{ quizAttempt.quizName }}</td>
+          <td>{{ quizAttempt.date | date : "dd-MM-yyyy" }}</td>
+          <td>{{ quizAttempt.globalStats.avgScore | number : "1.0-2" }}%</td>
+          <td>
+            {{
+              quizAttempt.globalStats.avgTimePerQuestion | number : "1.0-2"
+            }}
+            secondes
+          </td>
+          <td>{{ quizAttempt.globalStats.avgNumberOfAttemptsPerQuestion }}</td>
+          <td>{{ quizAttempt.globalStats.skipRate + "%" }}</td>
+
+          <td>{{ quizAttempt.globalStats.hintRate + "%" }}</td>
+          <td>
+            <button
+              (click)="goToQuizDetails(quizAttempt.quizId, quizAttempt.id)"
+              class="details-btn"
+            >
+              Détails
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </div>
+</div>
