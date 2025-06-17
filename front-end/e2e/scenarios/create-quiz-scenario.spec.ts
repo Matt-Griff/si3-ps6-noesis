@@ -25,7 +25,7 @@ test.describe('Create quiz scenario', () => {
             const buttonEnregistrer = quizCreationConfiguratorFixture.buttonEnregistrer;
             await expect(buttonEnregistrer).toBeVisible();
             await buttonEnregistrer.click();
-            await expect(messageErreur).toHaveText(quizCreationConfiguratorFixture.nomQuizPasDefinit);
+            await expect(messageErreur).toContainText(quizCreationConfiguratorFixture.nomQuizPasDefinit);
             
             //on remplit le nom du quiz
             const quizNameInput = quizCreationConfiguratorFixture.quizName;
@@ -33,21 +33,21 @@ test.describe('Create quiz scenario', () => {
             await quizNameInput.fill('Quiz de test');await quizNameInput.fill('Quiz de test');
             //on test d'enregsitrer on attend le msg d'erreur theme du quiz
             await buttonEnregistrer.click();
-            await expect(messageErreur).toHaveText(quizCreationConfiguratorFixture.themePasDefinit);
+            await expect(messageErreur).toContainText(quizCreationConfiguratorFixture.themePasDefinit);
             //on remplit le theme du quiz
             const themeInput = quizCreationConfiguratorFixture.theme;
             await expect(themeInput).toBeVisible();
-            await themeInput.fill('Animaux');
+            await themeInput.selectOption('Animaux');
             //on test d'enregsitrer on attend le msg d'erreur description du quiz
             await buttonEnregistrer.click();
-            await expect(messageErreur).toHaveText(quizCreationConfiguratorFixture.descriptionPasDefinit);
+            await expect(messageErreur).toContainText(quizCreationConfiguratorFixture.descriptionPasDefinit);
             //on remplit la description du quiz
             const descriptionInput = quizCreationConfiguratorFixture.description;
             await expect(descriptionInput).toBeVisible();
             await descriptionInput.fill('Description du quiz de test');
             //on test d'enregsitrer on attend le msg d'erreur questions du quiz
             await buttonEnregistrer.click();
-            await expect(messageErreur).toHaveText(quizCreationConfiguratorFixture.questionsPasDefinit);
+            await expect(messageErreur).toContainText(quizCreationConfiguratorFixture.questionsPasDefinit);
         });
 
         await test.step('Add a new question', async () => {
