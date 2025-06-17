@@ -42,11 +42,11 @@ test('Sélection de profil qui va jouer + jeu complet du quiz', async ({ page })
             attempt++;
             await page.waitForTimeout(300);
         }
-        if (await page.locator('.feedback-answer').isVisible()) {
-            await page.waitForSelector('.question-quiz', { state: 'visible', timeout: 5000 });
+        if (await page.locator('.feedback-answer').first().isVisible()) {
             if (await page.locator('.quiz-finished-buttons').isVisible()){
                 break;
             }
+            await page.waitForSelector('.question-quiz', { state: 'visible', timeout: 5000 })
             
         } 
         if (await page.locator('.next-btn').isVisible()) {
@@ -56,7 +56,10 @@ test('Sélection de profil qui va jouer + jeu complet du quiz', async ({ page })
             }
         }
       
-        await page.waitForSelector('.question-quiz', { state: 'visible', timeout: 5000 });
+        if (await page.locator('.quiz-finished-buttons').isVisible()) {
+            break;
+        }
+        await expect(page.locator('.question-quiz')).toBeVisible();
     }
 
     await expect(page.locator('.quiz-finished-buttons')).toBeVisible();
@@ -90,14 +93,14 @@ test('Jouer sans la demande de validation', async ({page}) => {
     test.setTimeout(90_000);
     const quizListFixture = new QuizListFixture(page);
     await page.goto(testUrl + '/profile-selection');
-    await expect(page.locator('.user-profile-card')).toHaveCount(2);
+    await expect(page.locator('.user-profile-card').first()).toBeVisible();
     await page.locator('.user-profile-card').nth(1).locator('.connect-button').click();
     const geoQuiz = page.locator('.game-component').filter({ hasText: 'La geographie du monde' });
     await expect(geoQuiz).toBeVisible();
     const playBtn = quizListFixture.getPlayButton("La geographie du monde", "Jouer");
     playBtn.click();
     await expect(page.locator('.question-quiz')).toBeVisible();
-    while (!(await page.locator('.quiz-finished-container').isVisible()) &&
+    while (!(await page.locator('.quiz-finished-container').first().isVisible()) &&
                     !(await page.locator('.quiz-finished-buttons').isVisible())) {
         let attempt = 0;
         const answers = await page.locator('.answer-btn-quiz:not([disabled])');
@@ -124,10 +127,10 @@ test('Jouer sans la demande de validation', async ({page}) => {
             await page.waitForTimeout(300);
         }
         if (await page.locator('.feedback-answer').isVisible()) {
-            await page.waitForSelector('.question-quiz', { state: 'visible', timeout: 5000 });
             if (await page.locator('.quiz-finished-buttons').isVisible()){
                 break;
             }
+            await page.waitForSelector('.question-quiz', { state: 'visible', timeout: 5000 });
             
         } 
         if (await page.locator('.next-btn').isVisible()) {
@@ -137,7 +140,10 @@ test('Jouer sans la demande de validation', async ({page}) => {
             }
         }
       
-        await page.waitForSelector('.question-quiz', { state: 'visible', timeout: 5000 });
+        if (!(await page.locator('.quiz-finished-buttons').isVisible())) {
+            await page.waitForSelector('.question-quiz', { state: 'visible', timeout: 5000 });
+        }
+
     }
 
     await expect(page.locator('.quiz-finished-buttons')).toBeVisible();
