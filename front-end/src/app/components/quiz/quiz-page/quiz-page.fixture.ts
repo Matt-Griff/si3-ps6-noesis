@@ -28,5 +28,18 @@ export class quizPageFixture extends E2EComponentFixture {
     getHint(){
         return this.page.locator('div.indice-container');
     }
+ 
+
+    getConfimationButton() {
+        return this.page.locator('div.validation-buttons');
+    }
+
+    getMessage() {
+        return this.page.locator('div.feedback-message');
+    }
+
+    getFeedbackAnswer() {
+        return this.page.locator('div.feedback-answer');
+    }
 
 }

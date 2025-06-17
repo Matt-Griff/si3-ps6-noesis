@@ -152,13 +152,13 @@ export class UserConfigurationProfileComponent implements OnInit {
   getFontSize(){
     switch (this.formGroup.value.fontSize) {
       case 'Small':
-        return '1em';
+        return '1rem';
       case 'Medium':
-        return '2em';
+        return '2rem';
       case 'Large':
-        return '3em';
+        return '3rem';
       default:
-        return '1em';
+        return '1rem';
     }
   }
 }
