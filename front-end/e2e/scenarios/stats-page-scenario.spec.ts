@@ -63,14 +63,14 @@ test.describe("Stats page",() => {
             expect(await userStatsHistoryFixture.historyTableHeader).toBeVisible();
             const headers = await userStatsHistoryFixture.historyTableHeader.locator('th').allTextContents();
             expect(headers).toEqual([
-                "Quiz",
-                "Date",
-                "Score",
-                "Temps par question",
-                "Tentatives moyennes",
-                "Questions passées",
-                "Indices utilisés",
-                "Actions"
+                "Quiz ",
+                "Date ",
+                "Score ",
+                "Temps par question ",
+                "Tentatives ",
+                "Passées ",
+                "Indices ",
+                "Actions "
             ]);
 
             tableSize = await userStatsHistoryFixture.rowsCount;
