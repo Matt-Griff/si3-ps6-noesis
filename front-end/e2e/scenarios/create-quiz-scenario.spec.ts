@@ -1,6 +1,7 @@
 import { test, expect, request } from '@playwright/test';
-import { testUrl } from 'e2e/e2e.config';
+import { newQuestionUrl, testUrl } from 'e2e/e2e.config';
 import { NavbarQuizPageFixture } from 'src/app/components/navbar-quiz-page/navbar-quiz-page.fixture';
+import { QuestionConfigurator } from 'src/app/components/quiz/questionConfigurator/questionConfigurator.fixture';
 import { QuizCreationConfiguratorFixture } from 'src/app/components/quiz/quizConfigurator/quizCreactionConfigurator.fixture';
 
 test.describe('Create quiz scenario', () => {
@@ -10,13 +11,14 @@ test.describe('Create quiz scenario', () => {
         const navbarQuizPageFixture = new NavbarQuizPageFixture(page);
         const quizCreationConfiguratorFixture = new QuizCreationConfiguratorFixture(page);
 
-        await expect(page).toHaveURL("http://localhost:4200/homepage");
+        await expect(page).toHaveURL(testUrl + "/homepage");
         await expect(navbarQuizPageFixture.whoIsConnected).toHaveText("Admin");
 
         await test.step('Click on "Nouveau quiz', async () => {
             await navbarQuizPageFixture.newQuizButton.click();
             await expect(page).toHaveURL("http://localhost:4200/quiz-creation");
         });
+        
         await test.step('Fill the quiz creation form', async () => {
             const messageErreur = quizCreationConfiguratorFixture.warningMessage;
             //on test d'enregsitrer on attend le msg d'erreur nom du quiz
@@ -49,7 +51,32 @@ test.describe('Create quiz scenario', () => {
         });
 
         await test.step('Add a new question', async () => {
-            
+            const addQuestionButton = quizCreationConfiguratorFixture.buttonAjouterQuestion;
+            await expect(addQuestionButton).toBeVisible();
+            await addQuestionButton.click();
+    
+            await expect(page).toHaveURL(newQuestionUrl);
+            const questionConfiguratorFixture = new QuestionConfigurator(page);
+
+            await expect(questionConfiguratorFixture.inputQuizName).toBeVisible();
+            await expect(questionConfiguratorFixture.inputHint).toBeVisible();
+            await expect(questionConfiguratorFixture.selectDifficulty).toBeVisible();
+            await expect(questionConfiguratorFixture.btnAddAnswer).toBeVisible();
+            await expect(questionConfiguratorFixture.pWarningMessage).toBeVisible();
+            await expect(questionConfiguratorFixture.btnReturn).toBeVisible();
+
+            // Fill the question form
+            await questionConfiguratorFixture.inputQuizName.fill('Question de test');
+            await questionConfiguratorFixture.inputHint.fill('Indice de la question de test');
+            await questionConfiguratorFixture.selectDifficulty.selectOption('Facile');
+
+            // Add answers
+            await questionConfiguratorFixture.btnAddAnswer.click();
+            await (await questionConfiguratorFixture.inputTextAnswer(0)).fill('Réponse 1');
+            await questionConfiguratorFixture.btnSelectCorrectAnswer(0).click();
+            await questionConfiguratorFixture.btnAddAnswer.click();
+            await (await questionConfiguratorFixture.inputTextAnswer(1)).fill('Réponse 2');
+            await questionConfiguratorFixture.btnSelectCorrectAnswer(1).click();
         });
     });
 });

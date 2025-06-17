@@ -30,14 +30,14 @@ export class QuestionConfigurator extends E2EComponentFixture {
     }
     
     inputTextAnswer(id: number) {
-        return this.page.locator(`input.answer_${id}`);
+        return this.page.getByRole('textbox', { name: 'Texte de la réponse :' }).nth(id);
     }
 
     inputImageAnswer(id: number) {
-        return this.page.locator(`input.image_${id}`);
+        return this.page.waitForSelector(`input#image-${id}`);
     }
 
     get btnReturn(){
-        return this.page.locator("btn.back-button");
+        return this.page.locator("button.back-button");
     }
 }
