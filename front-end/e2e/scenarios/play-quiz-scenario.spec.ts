@@ -1,6 +1,6 @@
-import { getPlatform } from '@angular/core';
 import { test, expect } from '@playwright/test';
 import { testUrl } from 'e2e/e2e.config';
+import { QuizModificatorFixture} from 'src/app/components/quiz/quiz-modificator/quiz-modificator.fixture';
 import { QuizPageFixture } from 'src/app/components/quiz/quiz-page/quiz-page.fixture';
 import { QuizListFixture } from 'src/app/components/quiz/quizList/quizList.fixture';
 
@@ -61,4 +61,25 @@ test('Sélection de profil qui va jouer + jeu complet du quiz', async ({ page })
 
     await expect(page.locator('.quiz-finished-buttons')).toBeVisible();
 });
+
+
+
+
+test('La psychologue teste le jeu complet', async ({page}) => {
+    test.setTimeout(90_000);
+    await page.goto(testUrl);
+    const quizModificatorFixture = new QuizModificatorFixture(page);
+    const quizPageFixture = new QuizPageFixture(page);
+    const testBtn = quizModificatorFixture.getTestPlayButton("La geographie du monde");
+    await testBtn.click();
+    await expect(page.locator('.question-quiz')).toBeVisible();
+    while(!(await page.locator('.quiz-finished-container').first().isVisible())){
+        const correctAnswer = quizPageFixture.getCorrectAnswer();
+        await correctAnswer.click();
+        const nextBtn = quizPageFixture.getNextButton();
+        await nextBtn.waitFor({ state: 'visible' });
+        await nextBtn.click();
+    }
+    await expect(page.locator('.quiz-finished-buttons')).toBeVisible();
+})
 
