@@ -1,0 +1,4 @@
+Scénarios de tests 
+
+
+La configuration du profil d'un utilisateur a été jugé comme l'une de nos features les plus importantes car elle permet d'adapter l'expérience de jeu en fonction du stade de la maladie de l'accueilli. Afin de tester cette fonctionnalité, nous avons mis au point un scénario. Celui-ci permet depuis la page de selection des profils d'aller sur la configuration d'un utilisateur, de modifier chacun de ses champs puis de sauvegarder, enfin on retourne sur la page de selections afin de revenir sur la configuration de ce même utilisateur afin de s'assurer que la modification a bien été sauvegardé pour l'ensemble des champs.
