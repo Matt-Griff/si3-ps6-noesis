@@ -37,7 +37,6 @@ test.describe('Configure', ()=>{
         });
 
         await test.step('Modify all items from the form', async ()=> {
-            page.pause();
             const inputTempsAffichageIndice = userConfigurationFixture.inputTempsAffichageIndice;
             await expect(inputTempsAffichageIndice).toBeVisible();
             await inputTempsAffichageIndice.fill('0');
@@ -79,7 +78,6 @@ test.describe('Configure', ()=>{
 
             const switchModaleConfirmation = userConfigurationFixture.switchModaleConfirmation;
             await expect(switchModaleConfirmation).toBeVisible();
-            await switchModaleConfirmation.click();
             await switchModaleConfirmation.click();
             switchValModaleConfirmation = await switchModaleConfirmation.isChecked();
 
