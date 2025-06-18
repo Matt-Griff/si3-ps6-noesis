@@ -13,6 +13,10 @@ export class QuizPageFixture extends E2EComponentFixture {
         return this.page.locator(`button:has-text("${answer}")`);
     }
 
+    getValidateButton() {
+        return this.page.waitForSelector("button:has-text('Valider mon choix')");
+    }
+
     getNextButton() {
         return this.page.locator('button:has-text("Suivant")');
     }
@@ -27,6 +31,19 @@ export class QuizPageFixture extends E2EComponentFixture {
 
     getHint(){
         return this.page.locator('div.indice-container');
+    }
+ 
+
+    getConfimationButton() {
+        return this.page.locator('div.validation-buttons');
+    }
+
+    getMessage() {
+        return this.page.locator('div.feedback-message');
+    }
+
+    getFeedbackAnswer() {
+        return this.page.locator('div.feedback-answer');
     }
 
     getFeedBack(){

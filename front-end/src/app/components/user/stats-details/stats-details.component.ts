@@ -34,8 +34,7 @@ export class StatsDetailsComponent implements OnInit {
       this.quizAttemptId = Number(params.get('quizAttemptId')) || 0;
       this.userId = Number(params.get('userId')) || 0;
     });
-    console.log("Quiz ID:", this.quizId);
-    console.log("User ID:", this.userId);
+
 
     this.userStatsService.getQuizQuestionsByQuizAttemptId(this.quizAttemptId).subscribe(questionStats =>
       {

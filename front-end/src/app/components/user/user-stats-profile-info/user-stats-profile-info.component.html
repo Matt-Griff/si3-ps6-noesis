@@ -17,16 +17,16 @@
     </div>
     <div class="config-item">
       <label>Rappel d’interaction (s)</label>
-      <span>{{ configProfile.interactionReminderAfterXSeconds }}</span>
+      <span>{{ configProfile.interactionReminderAfterXSeconds === 999 ? 'Désactivé' : configProfile.interactionReminderAfterXSeconds }}</span>
     </div>
 
     <div class="config-item">
       <label>Échecs avant suppression</label>
-      <span>{{ configProfile.RemoveAnswerAfterXFails }}</span>
+      <span>{{ configProfile.RemoveAnswerAfterXFails === 999 ? 'Désactivé' : configProfile.RemoveAnswerAfterXFails }}</span>
     </div>
     <div class="config-item">
       <label>Échecs avant question suivante</label>
-      <span>{{ configProfile.skipToNextQuestionAfterXFails }}</span>
+      <span>{{ configProfile.skipToNextQuestionAfterXFails === 999 ? 'Désactivé' : configProfile.skipToNextQuestionAfterXFails }}</span>
     </div>
 
     <div class="config-item">

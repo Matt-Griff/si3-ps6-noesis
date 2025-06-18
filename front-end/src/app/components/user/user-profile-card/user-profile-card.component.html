@@ -1,5 +1,5 @@
 <div class="user-profile-card">
-    <img [src]="user.profilePicture" alt="User Profile" class="profile-picture" *ngIf="user.profilePicture">
+    <img [ngSrc]="user.profilePicture" alt="User Profile" class="profile-picture" *ngIf="user.profilePicture" width="100" height="100">
     <div class="user-info">
         <p class="user-surname">{{ user.surname }}</p>
         <p class="user-name">{{ user.firstName }}</p>

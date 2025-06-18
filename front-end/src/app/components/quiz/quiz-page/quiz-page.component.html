@@ -16,7 +16,7 @@
             </div>
 
             
-            <img *ngIf="quiz.questions[questionNumberInt()].img" ngSrc="quiz.questions[questionNumberInt()].img" alt="Image de la question" class="question-image">
+            <img *ngIf="quiz.questions[questionNumberInt()].img" src="quiz.questions[questionNumberInt()].img" alt="Image de la question" class="question-image">
             
             <div class="next-button" [ngClass]="{ 'hidden': !quiz.questions[questionNumberInt()].showNextButton }">
                 <button class="next-btn" (click)="nextQuestion()">Suivant</button>

@@ -25,7 +25,7 @@ export class quizPage implements OnInit, OnDestroy{
   numberOfErrorsThreshold: number = 3; 
   numberOfErrors: number = 0;
   displayAnswer: boolean = false;
-  answerTimer : number = 2000;
+  answerTimer : number = 6000;
   config!: ConfigurationProfile; 
   displayInteractionReminder: boolean = false; 
   answerDisabled: boolean = false; 
@@ -266,13 +266,13 @@ export class quizPage implements OnInit, OnDestroy{
   getFontSize(): string {
     switch (this.config.fontSize) {
       case 'Small':
-        return '1em';
+        return '1rem';
       case 'Medium':
-        return '2em';
+        return '2rem';
       case 'Large':
-        return '3em';
+        return '3rem';
       default:
-        return '1em';
+        return '1rem';
     }
   }
 

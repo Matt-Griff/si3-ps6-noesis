@@ -59,6 +59,6 @@ export class QuestionsContainerComponent implements OnInit {
     public deleteQuestion(id: string): void {
         this.questions = this.questions.filter((question) => question.id !== id);
         this.questions$.next(this.questions);
-        this.quizCreationService.updateQuizQuestions(this.quiz.id, this.questions);
+        this.quizCreationService.updateTemporaryQuizQuestion(this.quiz.id, this.questions);
     }
 }
