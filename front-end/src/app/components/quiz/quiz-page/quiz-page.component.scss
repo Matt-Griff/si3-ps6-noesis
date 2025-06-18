@@ -221,7 +221,7 @@ li:hover {
 .answer-btn-quiz.wrong-answer {
   border: 2px solid #dc3545;
   background-color: #f84756;
-  animation: shakeAndFade 1s forwards;
+  animation: shake 1s ease-in-out 0s 2;
 }
 
 .answer-img {
@@ -427,4 +427,24 @@ li:hover {
   margin: 10px;
   font-size: 2rem;
   border-radius: 5px;
+}
+
+@keyframes shake {
+  0% {
+    margin-left: 0rem;
+  }
+  25% {
+    margin-left: 0.5rem;
+  }
+  75% {
+    margin-left: -0.5rem;
+  }
+  100% {
+    margin-left: 0rem;
+  }
+}
+
+
+.collapse{
+  animation: shakeAndFade 1s forwards;
 }
