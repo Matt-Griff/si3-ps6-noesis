@@ -2,9 +2,9 @@ import { test, expect, request } from '@playwright/test';
 import { newQuestionUrl, testUrl } from 'e2e/e2e.config';
 import { NavbarQuizPageFixture } from 'src/app/components/navbar-quiz-page/navbar-quiz-page.fixture';
 import { QuestionConfigurator } from 'src/app/components/quiz/questionConfigurator/questionConfigurator.fixture';
-import { quizPageFixture } from 'src/app/components/quiz/quiz-page/quiz-page.fixture';
+import { QuizPageFixture } from 'src/app/components/quiz/quiz-page/quiz-page.fixture';
 import { QuizCreationConfiguratorFixture } from 'src/app/components/quiz/quizConfigurator/quizCreactionConfigurator.fixture';
-import { quizListFixture } from 'src/app/components/quiz/quizList/quizList.fixture';
+import { QuizListFixture } from 'src/app/components/quiz/quizList/quizList.fixture';
 import { UserProfileSelectionPageFixture } from 'src/app/components/user/user-profile-selection-page/user-profile-selection-page.fixture';
 
 test.describe('Create quiz and play it completely', () => {
@@ -218,8 +218,8 @@ test.describe('Create quiz and play it completely', () => {
 
         const navbarQuizPageFixture = new NavbarQuizPageFixture(page);
         const userProfileSelectionPageFixture = new UserProfileSelectionPageFixture(page);
-        const quizList = new quizListFixture(page);
-        const quizPage = new quizPageFixture(page);
+        const quizList = new QuizListFixture(page);
+        const quizPage = new QuizPageFixture(page);
 
         await expect(navbarQuizPageFixture.whoIsConnected).toHaveText("Admin");
 
