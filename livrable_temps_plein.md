@@ -13,6 +13,8 @@ Le premier test de scénario s'assure de l'affichage correct de chaque composant
 - Le graphique des performances de l'accueilli
 - Le tableau représentant l'historique des quiz joués.
 
+On ne vérifie pas que des données soient présentes puisqu'il est possible qu'un accueilli n'ait pas encore joué de quiz.
+
 Le second test commence d'abord par jouer au premier quiz de la liste, il comporte 2 questions, le but ici va être de vérifier que les données récupérées à la fin de ce dernier seront exactes.
 La première question sera répondue correctement, la seconde question sera répondue incorrectement.
 Ensuite, on va bien vérifier que le score de l'accueilli sur le dernier quiz joué est bien de 50% et qu'un nouveau point a été ajouté dans le graphique des performances de l'accueilli.
