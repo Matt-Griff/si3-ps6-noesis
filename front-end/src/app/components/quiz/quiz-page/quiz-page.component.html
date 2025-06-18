@@ -44,7 +44,7 @@
             
             <!-- version servicesUpdate --> 
             <div *ngIf="displayAnswer" class="feedback-answer">
-                La reponse était {{ quizLogic.getCorrectAnswers(quiz, quiz.questions[questionNumberInt()].id)}}
+                La réponse était {{ quizLogic.getCorrectAnswers(quiz, quiz.questions[questionNumberInt()].id)}}
             </div>              
             
             <div *ngIf="quiz.questions[questionNumberInt()].message && !displayAnswer" class="feedback-message" 
@@ -64,6 +64,7 @@
             <ng-container *ngFor="let answer of listAnswers; let i = index">
             <button  *ngIf="!answer.hidden"
                 class="answer-btn-quiz"
+                [attr.data-correct]="answer.isCorrect ? 'true' : null"
                 [ngClass]="{
                     'selected': quiz.questions[questionNumberInt()].selectedOptionId === answer.id,
                     'correct': ((quiz.questions[questionNumberInt()].answerChecked && answer.isCorrect && quiz.questions[questionNumberInt()].selectedOptionId === answer.id) || (displayAnswer &&  answer.isCorrect)),

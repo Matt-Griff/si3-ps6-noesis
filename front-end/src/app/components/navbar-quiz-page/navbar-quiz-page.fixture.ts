@@ -1,0 +1,20 @@
+import { E2EComponentFixture } from "e2e/e2e-component.fixture";
+
+export class NavbarQuizPageFixture extends E2EComponentFixture {
+
+    get gestionProfilsButton() {
+        return this.page.locator('div.nav-element:has-text("Gestion des profils")');
+    }
+
+    get newProfileButton() {
+        return this.page.locator('div.nav-element:has-text("Nouvel accueilli")');
+    }
+
+    get newQuizButton() {
+        return this.page.locator('div.nav-element:has-text("Nouveau quiz")');
+    }
+
+    get homeButton() {
+        return this.page.locator('div.nav-element:has-text("Accueil")');
+    }
+}
