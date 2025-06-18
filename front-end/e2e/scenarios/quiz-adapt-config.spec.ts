@@ -1,8 +1,8 @@
 import { test, expect, request } from '@playwright/test';
 import { testUrl } from 'e2e/e2e.config';
 import { NavbarQuizPageFixture } from 'src/app/components/navbar-quiz-page/navbar-quiz-page.fixture';
-import { quizPageFixture } from 'src/app/components/quiz/quiz-page/quiz-page.fixture';
-import { quizListFixture } from 'src/app/components/quiz/quizList/quizList.fixture';
+import { QuizPageFixture } from 'src/app/components/quiz/quiz-page/quiz-page.fixture';
+import { QuizListFixture } from 'src/app/components/quiz/quizList/quizList.fixture';
 import { UserProfileSelectionPageFixture } from 'src/app/components/user/user-profile-selection-page/user-profile-selection-page.fixture';
 
 function getImageSizeRatio(imageSize: string): number {
@@ -75,7 +75,7 @@ test.describe('Quiz adapt config', () => {
         const maximumOfAnswersPerQuestion = config.maximumOfAnswersPerQuestion;
 
         // Click sur le quiz 
-        const quizList = new quizListFixture(page);
+        const quizList = new QuizListFixture(page);
         await quizList.getPlayButton("La geographie du monde","Testez vos connaissances sur le monde !").click();
 
         // Vérification des configurations du quiz
@@ -84,7 +84,7 @@ test.describe('Quiz adapt config', () => {
         // Vérification de l'URL du quiz
         await expect(page).toHaveURL("http://localhost:4200/quizPage/1747033471424");
     
-        const quizPage = new quizPageFixture(page);
+        const quizPage = new QuizPageFixture(page);
         await quizPage.getIndice();
 
         let timeEnd = new Date().getTime();
