@@ -1,17 +1,17 @@
 import { Answer, Question } from "src/models/question.model";
 import { Quiz } from "src/models/quiz.model";
 
-const isAnswerValid = (answer: Answer, question:Question) => {
+const isAnswerValid = (answer: Answer, question:Question, questionId: number, answerId: number) => {
     if(!answer.text || answer.text.startsWith("default")) {
         return {
             isPassed:false,
-            message: "Le texte de la réponse n°" + answer.id + " de la question " + question.id + " est incomplet"
+            message: "Le texte de la réponse n°" + answerId + " de la question " + questionId + " est incomplet"
         };
     }
     if(answer.isCorrect === undefined) {
         return {
             isPassed:false,
-            message: "La réponse n°" + answer.id + " de la question "+ question.id +" n'est pas définie comme correcte ou incorrecte"
+            message: "La réponse n°" + answerId + " de la question "+ questionId +" n'est pas définie comme correcte ou incorrecte"
         };
     }
 
@@ -21,34 +21,36 @@ const isAnswerValid = (answer: Answer, question:Question) => {
     }
 }
 
-const isQuestionValid = (question: Question) => {
+const isQuestionValid = (question: Question, questionId: number) => {
     if(!question.intitule || question.intitule.startsWith("default")) {
         return {
             isPassed: false,
-            message: "L'intitulé de la question n°" + question.id + " est incomplet"
+            message: "L'intitulé de la question n°" + questionId + " est incomplet"
         }
     }
     if(!question.answers || question.answers.length < 2) {
         return {
             isPassed: false,
-            message: "Il faut au moins deux réponses pour la question n°" + question.id
+            message: "Il faut au moins deux réponses pour la question n°" + questionId
         };
     }
     if(!question.answers.some((answer) => answer.isCorrect)) {
         return {
             isPassed: false,
-            message: "Il faut au moins une réponse correcte pour la question n°" + question.id
+            message: "Il faut au moins une réponse correcte pour la question n°" + questionId
         }
     }
     
+    let answerId = 1;
     for(const answer of question.answers) {
-        const answerValidation = isAnswerValid(answer, question);
+        const answerValidation = isAnswerValid(answer, question, questionId, answerId);
         if(!answerValidation.isPassed) {
             return {
                 isPassed: false,
                 message: answerValidation.message
             }
         }
+        answerId++;
     }
 
     return {
@@ -87,14 +89,16 @@ const isQuizValid = (quiz: Quiz) => {
         }
     }
 
+    let questionId = 1;
     for(const question of quiz.questions) {
-        const questionValidation = isQuestionValid(question);
+        const questionValidation = isQuestionValid(question, questionId);
         if(!questionValidation.isPassed) {
             return {
                 isPassed: false,
                 message: questionValidation.message
             }
         }
+        questionId++;
     }
 
     return {
