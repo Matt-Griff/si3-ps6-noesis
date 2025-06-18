@@ -21,4 +21,8 @@ export class NavbarQuizPageFixture extends E2EComponentFixture {
     get disconnectButton() {
         return this.page.locator('div.nav-element:has-text("Déconnexion")');
     }
+    
+    get whoIsConnected(){
+        return this.page.locator('span.username');
+    }
 }
