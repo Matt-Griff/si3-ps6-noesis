@@ -14,11 +14,11 @@ test('Créer un nouvel accueilli et  le configurer', async ({ page }) => {
     await page.fill('input[formcontrolname="surname"]', 'Dupont');
     await page.fill('input[formcontrolname="firstName"]', 'Louis');
     await page.fill('input[formcontrolname="dateOfBirth"]', '1951-04-29'); 
-    await page.selectOption('select[formcontrolname="gender"]', 'F');
     await page.fill(
         'input[formcontrolname="profilePictureUrl"]',
-        'https://www.google.com/url?sa=i&url=https%3A%2F%2Fstock.adobe.com%2Fsearch%3Fk%3Dold%2Bman&psig=AOvVaw0AzyZtZ4Qn52u-nFtF3rFW&ust=1750249868200000&source=images&cd=vfe&opi=89978449&ved=0CBEQjRxqFwoTCODx7v-6-I0DFQAAAAAdAAAAABAR'
+        'https://as2.ftcdn.net/v2/jpg/00/37/35/73/1000_F_37357312_6GMQYcwMQwtw0N0s1NZ8bYogUv9buHHq.jpg'
     );
+    await page.selectOption('select[formcontrolname="gender"]', 'F');
     const userCreationFixture = new UserCreationFixture(page);
     const configurateBtn = userCreationFixture.getConfigurationButton();
     await configurateBtn.click();

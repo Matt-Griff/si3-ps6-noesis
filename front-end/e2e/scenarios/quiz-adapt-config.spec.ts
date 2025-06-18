@@ -158,7 +158,7 @@ test.describe('Quiz adapt config', () => {
         // Vérification du message de confirmation
         msg = await quizPage.getFeedbackAnswer();
         expect(msg).toBeVisible();
-        expect(await msg.textContent()).toContain("La reponse était Égypte");
+        expect(await msg.textContent()).toContain("La réponse était Égypte");
         
         // Fin du quiz
         let returnBtn = await quizPage.getReturnButton();
