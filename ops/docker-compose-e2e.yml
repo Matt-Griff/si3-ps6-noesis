@@ -38,4 +38,4 @@ services:
     depends_on:
       - frontend
     volumes:
-      - ./test_results:/app/playwright-report
+      - ./test_results:/app/e2e-results

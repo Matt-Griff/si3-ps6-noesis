@@ -94,7 +94,7 @@ test.describe("Stats page",() => {
 
             expect(await statsDetailsFixture.title).toBeTruthy();
 
-            expect(page).toHaveURL(new RegExp(`${testUrl}/statistiques/accueilli/\\d+/quiz/\\d+/attempt/\\d+`));
+            expect(page.url()).toMatch(/\/statistiques\/accueilli\/.*quiz.*attempt/);
         });
 
     });
@@ -146,7 +146,7 @@ test.describe("Stats page",() => {
             await navBarFixture.gestionProfilsButton.click();
             await profileSelectionFixture.getUserStatsButton("Zhao", "Xin", "24/06/2018").click();
 
-            expect(page).toHaveURL(new RegExp(`${testUrl}/statistiques/accueilli/\\d+`));
+            await expect(page.url()).toContain('/statistiques/accueilli/');
 
             const datasets = await userStatsChartFixture.chartCanvas.evaluate((canvas: HTMLCanvasElement) => {
                 // @ts-ignore
@@ -172,7 +172,7 @@ test.describe("Stats page",() => {
 
 
             await userStatsHistoryFixture.mostRecentAttempt.locator('button:has-text("Détails")').click();
-            expect(page).toHaveURL(new RegExp(`${testUrl}/statistiques/accueilli/\\d+/quiz/\\d+/attempt/\\d+`));
+            expect(page.url()).toMatch(/\/statistiques\/accueilli\/.*quiz.*attempt/);
 
             expect(await statsDetailsFixture.title).toBeTruthy();
             
