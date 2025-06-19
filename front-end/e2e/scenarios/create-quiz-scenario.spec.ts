@@ -262,4 +262,21 @@ test.describe('Create quiz and play it completely', () => {
 
         await expect(page).toHaveURL(testUrl + "/homepage");
     });
+
+    test('Test delete created quiz', async ({ page }) => {
+        await page.goto(testUrl);
+
+        const navbarQuizPageFixture = new NavbarQuizPageFixture(page);
+        const quizListFixture = new QuizListFixture(page);
+
+        await expect(navbarQuizPageFixture.whoIsConnected).toHaveText("Admin");
+
+        await quizListFixture.getDeleteButton("Quiz de test", "Description du quiz de test").last().click();
+
+        const confirmDeleteButton = quizListFixture.getSupprissionConfirmationButton();
+        await expect(confirmDeleteButton).toBeVisible();
+        await confirmDeleteButton.click();
+
+        await expect(quizListFixture.getQuizCard("Quiz de test", "Description du quiz de test")).not.toBeVisible();
+    });
 });
