@@ -19,7 +19,7 @@ services:
       context: ../front-end
       dockerfile: Dockerfile
       args:
-        NODE_ENV = docker-deploy
+        NODE_ENV : 'docker-deploy'
     ports:
       - "8080:80"
     image: "frontend"

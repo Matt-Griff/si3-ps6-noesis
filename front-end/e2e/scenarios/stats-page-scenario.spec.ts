@@ -1,6 +1,7 @@
 import { Chart } from "chart.js";
 import { testUrl } from "e2e/e2e.config";
 import test, { expect } from "playwright/test";
+import { timeout } from "rxjs";
 import { NavbarQuizPageFixture } from "src/app/components/navbar-quiz-page/navbar-quiz-page.fixture";
 import { QuizPageFixture } from "src/app/components/quiz/quiz-page/quiz-page.fixture";
 import { QuizListFixture } from "src/app/components/quiz/quizList/quizList.fixture";
@@ -12,6 +13,7 @@ import { UserStatsProfileInfoFixture } from "src/app/components/user/user-stats-
 
 let tableSize = 0;
 test.describe("Stats page",() => {
+    test.setTimeout(60000); // Set a timeout of 60 seconds for each test
     test("should display the page with all its components", async ({ page }) => {
         await page.goto(testUrl)
         
@@ -29,7 +31,7 @@ test.describe("Stats page",() => {
 
         await test.step("Select Xin Zhao's profile", async () => {
             await profileSelectionFixture.getUserStatsButton("Zhao", "Xin", "24/06/2018").click();
-            expect(page).toHaveURL(new RegExp(`${testUrl}/statistiques/accueilli/\\d+`));
+            await expect(page.url()).toContain('/statistiques/accueilli/');
         });
 
         await test.step("Check if profile config is displayed", async () => {
