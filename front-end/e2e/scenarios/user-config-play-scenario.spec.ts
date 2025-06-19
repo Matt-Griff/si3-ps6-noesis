@@ -1,4 +1,3 @@
-import { profilesUrl } from 'e2e/e2e.config';
 import { UserConfigurationFixture } from 'src/app/components/user/user-configuration-profile/user-configuration-profile.fixture';
 import { UserProfileSelectionPageFixture } from 'src/app/components/user/user-profile-selection-page/user-profile-selection-page.fixture';
 import { test, expect, request } from '@playwright/test';
@@ -129,7 +128,7 @@ test.describe('Configure', () => {
   });
 
   test('Configurate a profil successfully', async ({ page }) => {
-    await page.goto(profilesUrl);
+    await page.goto(testUrl + '/profile-selection');
     //fixtures
     const userProfileSelectionFixture = new UserProfileSelectionPageFixture(
       page
@@ -326,7 +325,7 @@ test.describe('Configure', () => {
 
     // Click on the "Gestion des profils" button
     await navbarQuizPageFixture.gestionProfilsButton.click();
-    await expect(page).toHaveURL(profilesUrl);
+    await expect(page).toHaveURL(testUrl + '/profile-selection');
 
     // Click on connexion button
     const userProfileSelectionPageFixture = new UserProfileSelectionPageFixture(
@@ -460,7 +459,7 @@ test.describe('Configure', () => {
   
     // Click on the "Gestion des profils" button
     await navbarQuizPageFixture.gestionProfilsButton.click();
-    await expect(page).toHaveURL(profilesUrl);
+    await expect(page).toHaveURL(testUrl + '/profile-selection');
   
     // Click on the delete button of the profile
     const userProfileSelectionPageFixture = new UserProfileSelectionPageFixture(page);

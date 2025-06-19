@@ -1,5 +1,5 @@
 import { test, expect, request } from '@playwright/test';
-import { newQuestionUrl, testUrl } from 'e2e/e2e.config';
+import { testUrl } from 'e2e/e2e.config';
 import { NavbarQuizPageFixture } from 'src/app/components/navbar-quiz-page/navbar-quiz-page.fixture';
 import { QuestionConfigurator } from 'src/app/components/quiz/questionConfigurator/questionConfigurator.fixture';
 import { QuizPageFixture } from 'src/app/components/quiz/quiz-page/quiz-page.fixture';
@@ -20,7 +20,7 @@ test.describe('Create quiz and play it completely', () => {
 
         await test.step('Click on "Nouveau quiz', async () => {
             await navbarQuizPageFixture.newQuizButton.click();
-            await expect(page).toHaveURL('http://localhost:4200/quiz-creation');
+            await expect(page).toHaveURL(testUrl + '/quiz-creation');
         });
 
         await test.step('Fill the quiz creation form', async () => {
@@ -66,7 +66,7 @@ test.describe('Create quiz and play it completely', () => {
             await expect(addQuestionButton).toBeVisible();
             await addQuestionButton.click();
 
-            await expect(page).toHaveURL(newQuestionUrl);
+            await expect(page).toHaveURL(testUrl + "/question-config");
             const questionConfiguratorFixture = new QuestionConfigurator(page);
 
             await expect(questionConfiguratorFixture.inputQuizName).toBeVisible();
@@ -87,7 +87,7 @@ test.describe('Create quiz and play it completely', () => {
             await expect(addQuestionButton).toBeVisible();
             await addQuestionButton.click();
 
-            await expect(page).toHaveURL(newQuestionUrl);
+            await expect(page).toHaveURL(testUrl + "/question-config");
             const questionConfiguratorFixture = new QuestionConfigurator(page);
 
             await expect(questionConfiguratorFixture.inputQuizName).toBeVisible();
@@ -136,7 +136,7 @@ test.describe('Create quiz and play it completely', () => {
             await expect(addQuestionButton).toBeVisible();
             await addQuestionButton.click();
 
-            await expect(page).toHaveURL(newQuestionUrl);
+            await expect(page).toHaveURL(testUrl + "/question-config");
             const questionConfiguratorFixture = new QuestionConfigurator(page);
 
             // Check the visibility of the elements
@@ -176,7 +176,7 @@ test.describe('Create quiz and play it completely', () => {
             await expect(addQuestionButton).toBeVisible();
             await addQuestionButton.click();
 
-            await expect(page).toHaveURL(newQuestionUrl);
+            await expect(page).toHaveURL(testUrl + "/question-config");
             const questionConfiguratorFixture = new QuestionConfigurator(page);
 
             await expect(questionConfiguratorFixture.inputQuizName).toBeVisible();
@@ -224,10 +224,10 @@ test.describe('Create quiz and play it completely', () => {
         await expect(navbarQuizPageFixture.whoIsConnected).toHaveText("Admin");
 
         await navbarQuizPageFixture.gestionProfilsButton.click();
-        await expect(page).toHaveURL("http://localhost:4200/profile-selection");
+        await expect(page).toHaveURL(testUrl + "/profile-selection");
 
         await userProfileSelectionPageFixture.getUserConnectButton("Jean", "Lia", "01/06/2025").click();
-        await expect(page).toHaveURL("http://localhost:4200/homepage");
+        await expect(page).toHaveURL(testUrl + "/homepage");
         await expect(navbarQuizPageFixture.whoIsConnected).toHaveText("Lia");
 
         await quizList.getPlayButton("Quiz de test", "Description du quiz de test").last().click();
@@ -260,6 +260,6 @@ test.describe('Create quiz and play it completely', () => {
         const returnBtn = await quizPage.getReturnButton();
         await returnBtn.click();
 
-        await expect(page).toHaveURL("http://localhost:4200/homepage");
+        await expect(page).toHaveURL(testUrl + "/homepage");
     });
 });
