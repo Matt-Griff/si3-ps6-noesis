@@ -1,0 +1,25 @@
+services:
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    ports:
+      - "8081:9428"
+    image: "backend"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9428/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    volumes:
+      - ../backend/database:/app/database
+    
+  frontend:
+    build:
+      context: ../front-end
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    image: "frontend"
+    depends_on:
+      - backend
