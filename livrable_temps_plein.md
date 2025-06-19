@@ -1,5 +1,7 @@
 # Noèsis
 
+## Partie Tests End-to-End
+
 Noèsis est une application de quiz adaptatif spécialement conçue pour les personnes atteintes de la maladie d’Alzheimer.
 
 Avant de procéder aux phases de test, nous avons tout d’abord identifié ce qui était important dans notre application. Pour ce faire, nous avons défini trois critères fondamentaux qui orientent notre démarche de conception centrée sur l’utilisateur :
