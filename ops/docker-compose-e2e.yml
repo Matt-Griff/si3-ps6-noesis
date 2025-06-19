@@ -1,0 +1,54 @@
+services:
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    image: "backend"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9428/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    volumes:
+      - ../backend/database:/app/database
+    networks:
+      - back
+    
+  frontend:
+    build:
+      context: ../front-end
+      dockerfile: Dockerfile
+      args:
+        NODE_ENV: docker-test
+    image: "frontend"
+    depends_on:
+      - backend
+    networks:
+      - front
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/"]
+      interval: 1m30s
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+
+  playwright:
+    build: 
+      context: ../front-end
+      dockerfile: Dockerfile.playwright
+      args:
+        URL : "http://frontend:80"
+    image: "playwright"
+    depends_on:
+      - frontend
+    networks:
+      - front
+    volumes:
+      - ./test_results:/app/playwright-report
+
+
+networks:
+  front:
+    driver: bridge
+  back:
+    driver: bridge

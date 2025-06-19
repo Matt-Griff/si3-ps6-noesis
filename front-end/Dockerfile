@@ -2,13 +2,15 @@ FROM node:20.19-alpine3.21 AS build
 
 WORKDIR /app
 
+ARG NODE_ENV
+
 COPY package*.json ./
 
 RUN npm install
 
 COPY . .
 
-RUN node_modules/.bin/ng build --configuration docker-deploy
+RUN node_modules/.bin/ng build --configuration ${NODE_ENV}
 
 FROM nginx:1.25
 
