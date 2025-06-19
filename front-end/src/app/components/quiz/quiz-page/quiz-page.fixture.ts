@@ -45,6 +45,9 @@ export class QuizPageFixture extends E2EComponentFixture {
     getFeedbackAnswer() {
         return this.page.locator('div.feedback-answer');
     }
+    getQuestion() {
+        return this.page.locator('div.question-quiz');
+    }
 
     getFeedBack(){
         return this.page.locator('div.feedback-answer');
