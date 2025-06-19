@@ -16,5 +16,9 @@ export class UserProfileSelectionPageFixture extends E2EComponentFixture {
     getUserModifyButton(userName: string, userSurname: string, userBirthdate: string) {
         return this.getUserCard(userName, userSurname, userBirthdate).locator('button:has-text("Modifier")');
     }
+
+    getUserDeleteButton(userName: string, userSurname: string, userBirthdate: string) {
+        return this.getUserCard(userName, userSurname, userBirthdate).locator('button:has-text("Supprimer")');
+    }
     
 }
