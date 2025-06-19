@@ -12,7 +12,6 @@ import { QuizCreationPage } from './components/quiz/quizCreation/quizCreationPag
 import { QuizCreationConfigurator } from './components/quiz/quizConfigurator/quizCreationConfigurator.component';
 import { QuestionsContainerComponent } from './components/quiz/questionsContainer/questionsContainer.component';
 import { QuestionComponent } from './components/quiz/question/question.component';
-import { QuizPage2 } from './components/quiz/quiz-page-2/quiz-page-2.component';
 import { UserStatsPageComponent } from './components/user/user-stats-page/user-stats-page.component';
 import { UserStatsLayoutContainerComponent } from './components/user/user-stats-layout-container/user-stats-layout-container.component';
 import { UserStatsProfileInfoComponent } from './components/user/user-stats-profile-info/user-stats-profile-info.component';
@@ -54,7 +53,6 @@ import { HomepageComponent } from './components/homepage/homepage.component';
     QuestionComponent,
     QuestionConfiguratorComponent,
     AnswerComponent,
-    QuizPage2,
     UserStatsPageComponent,
     UserStatsLayoutContainerComponent,
     UserStatsProfileInfoComponent,
