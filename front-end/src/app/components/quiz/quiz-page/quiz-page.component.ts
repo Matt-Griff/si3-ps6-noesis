@@ -14,7 +14,7 @@ import { ongletIndice } from '../ongletIndice/ongletIndice.component';
 @Component({
   selector: 'app-quiz-page',
   templateUrl: './quiz-page.component.html',
-  styleUrls: ['./quiz-page.component.scss']
+  styleUrls: ['./quiz-page.component.scss','./quiz-page.scss']
 })
 export class quizPage implements OnInit, OnDestroy{
   quiz!: Quiz;
