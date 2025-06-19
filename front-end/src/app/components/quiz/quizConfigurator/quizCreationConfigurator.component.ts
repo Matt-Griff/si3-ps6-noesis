@@ -17,6 +17,9 @@ export class QuizCreationConfigurator implements OnInit {
     @Input()
     public quiz: Quiz = {} as Quiz;
 
+    @Input()
+    public isUpdating: boolean = false;
+
     public formGroup!: FormGroup;
     private initialFormValues: any = {};
     private initialQuestions: Question[] = [];

@@ -20,7 +20,7 @@ export class QuizCreationPage implements OnInit, OnDestroy{
     public questions$$: BehaviorSubject<Question[]> = new BehaviorSubject<Question[]>([]);
     public questions: Question[] = [];
     private quizCreationService: QuizCreationService;
-    private isUpdating: boolean = false;
+    public isUpdating: boolean = false;
 
     @ViewChild(QuizCreationConfigurator)
     configuratorComponent!: QuizCreationConfigurator;

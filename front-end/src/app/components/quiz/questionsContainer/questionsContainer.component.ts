@@ -15,6 +15,8 @@ export class QuestionsContainerComponent implements OnInit {
 
     @Input()
     public quiz: Quiz = {} as Quiz;
+    @Input()
+    public isUpdating: boolean = false;
     public questions$: BehaviorSubject<Question[]> = new BehaviorSubject<Question[]>([]);
     public questions: Question[] = [];
     private quizCreationService: QuizCreationService;
