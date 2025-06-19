@@ -60,7 +60,7 @@
               "sourceMap": true,
               "namedChunks": true
             },
-            "prod" : {
+            "docker-deploy" : {
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
