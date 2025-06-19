@@ -6,7 +6,7 @@
     "hidden": false,
     "id": 1747042469325,
     "questionId": "1747040229609",
-    "nbClicked": 4
+    "nbClicked": 0
   },
   {
     "text": "Barcelone",
@@ -15,7 +15,7 @@
     "hidden": false,
     "id": 1747042469329,
     "questionId": "1747040229609",
-    "nbClicked": 5
+    "nbClicked": 0
   },
   {
     "text": "Paris",
@@ -24,7 +24,7 @@
     "hidden": false,
     "id": 1747042469330,
     "questionId": "1747040229609",
-    "nbClicked": 45
+    "nbClicked": 0
   },
   {
     "text": "Berlin",
@@ -33,7 +33,7 @@
     "hidden": false,
     "id": 1747042469357,
     "questionId": "1747040229609",
-    "nbClicked": 4
+    "nbClicked": 0
   },
   {
     "text": "Londres",
@@ -42,7 +42,7 @@
     "hidden": false,
     "id": 1747042469375,
     "questionId": "1747040229609",
-    "nbClicked": 3
+    "nbClicked": 0
   },
   {
     "text": "Lisbonne",
@@ -51,7 +51,7 @@
     "hidden": false,
     "id": 1747042469377,
     "questionId": "1747040229609",
-    "nbClicked": 2
+    "nbClicked": 0
   },
   {
     "text": "Madrid",
@@ -60,7 +60,7 @@
     "hidden": false,
     "id": 1747042469395,
     "questionId": "1747040229609",
-    "nbClicked": 4
+    "nbClicked": 0
   },
   {
     "text": "Amsterdam",
@@ -69,7 +69,7 @@
     "hidden": false,
     "id": 1747042469409,
     "questionId": "1747040229609",
-    "nbClicked": 3
+    "nbClicked": 0
   },
   {
     "text": "Arabie Saoudite",
@@ -78,7 +78,7 @@
     "hidden": false,
     "id": 1747042469410,
     "questionId": "1747040229612",
-    "nbClicked": 4
+    "nbClicked": 0
   },
   {
     "text": "Égypte",
@@ -87,7 +87,7 @@
     "hidden": false,
     "id": 1747042469429,
     "questionId": "1747040229612",
-    "nbClicked": 29
+    "nbClicked": 0
   },
   {
     "text": "Inde",
@@ -96,7 +96,7 @@
     "hidden": false,
     "id": 1747042469446,
     "questionId": "1747040229612",
-    "nbClicked": 4
+    "nbClicked": 0
   },
   {
     "text": "Australie",
@@ -105,7 +105,7 @@
     "hidden": false,
     "id": 1747042469448,
     "questionId": "1747040229612",
-    "nbClicked": 3
+    "nbClicked": 0
   },
   {
     "id": 1747846992146,
@@ -131,7 +131,7 @@
     "isCorrect": false,
     "hidden": false,
     "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project_2.jpg/250px-Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project_2.jpg",
-    "nbClicked": 15,
+    "nbClicked": 0,
     "questionId": "1748244352905"
   },
   {
@@ -140,7 +140,7 @@
     "isCorrect": false,
     "hidden": false,
     "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Louis_XV_France_by_Louis-Michel_van_Loo_002.jpg/330px-Louis_XV_France_by_Louis-Michel_van_Loo_002.jpg",
-    "nbClicked": 16,
+    "nbClicked": 0,
     "questionId": "1748244352905"
   },
   {
@@ -149,7 +149,7 @@
     "isCorrect": true,
     "hidden": false,
     "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Louis_XVI_en_costume_de_sacre_-_Joseph-Siffred_Duplessis.jpg/250px-Louis_XVI_en_costume_de_sacre_-_Joseph-Siffred_Duplessis.jpg",
-    "nbClicked": 14,
+    "nbClicked": 0,
     "questionId": "1748244352905"
   },
   {
@@ -158,7 +158,7 @@
     "isCorrect": false,
     "hidden": false,
     "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Louis_XIV_of_France.jpg/330px-Louis_XIV_of_France.jpg",
-    "nbClicked": 15,
+    "nbClicked": 0,
     "questionId": "1748244352905"
   },
   {
@@ -167,7 +167,7 @@
     "isCorrect": true,
     "hidden": false,
     "image": "",
-    "nbClicked": 3,
+    "nbClicked": 0,
     "questionId": "1748244352912"
   },
   {
@@ -176,7 +176,7 @@
     "isCorrect": false,
     "hidden": false,
     "image": "https://upload.wikimedia.org/wikipedia/commons/7/77/G%C3%A9rard_-_Louis_XVIII_of_France_in_Coronation_Robes.jpg",
-    "nbClicked": 1,
+    "nbClicked": 0,
     "questionId": "1748244352933"
   },
   {
@@ -203,7 +203,7 @@
     "isCorrect": false,
     "hidden": false,
     "image": "",
-    "nbClicked": 1,
+    "nbClicked": 0,
     "questionId": "1748244352912"
   },
   {
@@ -212,7 +212,7 @@
     "isCorrect": false,
     "hidden": false,
     "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Robespierre.jpg/330px-Robespierre.jpg",
-    "nbClicked": 2,
+    "nbClicked": 0,
     "questionId": "1748244352933"
   },
   {
@@ -221,7 +221,7 @@
     "isCorrect": true,
     "hidden": false,
     "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project_2.jpg/960px-Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project_2.jpg",
-    "nbClicked": 3,
+    "nbClicked": 0,
     "questionId": "1748244352933"
   },
   {
@@ -230,7 +230,7 @@
     "isCorrect": false,
     "hidden": false,
     "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Carlos_X_de_Francia_%28Fran%C3%A7ois_G%C3%A9rard%29.jpg/330px-Carlos_X_de_Francia_%28Fran%C3%A7ois_G%C3%A9rard%29.jpg",
-    "nbClicked": 3,
+    "nbClicked": 0,
     "questionId": "1748244352933"
   },
   {
@@ -248,7 +248,7 @@
     "isCorrect": true,
     "hidden": false,
     "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Contemporaine_afb_jeanne_d_arc.png/500px-Contemporaine_afb_jeanne_d_arc.png",
-    "nbClicked": 2,
+    "nbClicked": 0,
     "questionId": "1748244352958"
   },
   {
@@ -266,7 +266,7 @@
     "isCorrect": false,
     "hidden": false,
     "image": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Church_of_Fontevraud_Abbey_Eleanor_of_Aquitaine_effigy.jpg",
-    "nbClicked": 1,
+    "nbClicked" : 0,
     "questionId": "1748244352958"
   },
   {
@@ -284,7 +284,7 @@
     "isCorrect": false,
     "hidden": false,
     "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Catherine_de_M%C3%A9dicis_-_atelier_de_Fran%C3%A7ois_Clouet.jpg/330px-Catherine_de_M%C3%A9dicis_-_atelier_de_Fran%C3%A7ois_Clouet.jpg",
-    "nbClicked": 1,
+    "nbClicked" : 0,
     "questionId": "1748244352958"
   },
   {
@@ -312,7 +312,7 @@
     "isCorrect": true,
     "hidden": false,
     "questionId": "1748000000100",
-    "nbClicked": 9
+    "nbClicked" : 0
   },
   {
     "id": 1748000001001,
@@ -321,7 +321,7 @@
     "isCorrect": false,
     "hidden": false,
     "questionId": "1748000000100",
-    "nbClicked": 4
+    "nbClicked" : 0
   },
   {
     "id": 1748000001002,
@@ -330,7 +330,7 @@
     "isCorrect": false,
     "hidden": false,
     "questionId": "1748000000100",
-    "nbClicked": 2
+    "nbClicked" : 0
   },
   {
     "id": 1748000001003,
@@ -339,7 +339,7 @@
     "isCorrect": true,
     "hidden": false,
     "questionId": "1748000000101",
-    "nbClicked": 4
+    "nbClicked" : 0
   },
   {
     "id": 1748000001004,
@@ -357,7 +357,7 @@
     "isCorrect": false,
     "hidden": false,
     "questionId": "1748000000101",
-    "nbClicked": 1
+    "nbClicked" : 0
   },
   {
     "id": 1748000001009,
@@ -366,7 +366,7 @@
     "isCorrect": true,
     "hidden": false,
     "questionId": "1748000000103",
-    "nbClicked": 2
+    "nbClicked" : 0
   },
   {
     "id": 1748000001010,
@@ -393,7 +393,7 @@
     "isCorrect": true,
     "hidden": false,
     "questionId": "1748000000104",
-    "nbClicked": 2
+    "nbClicked" : 0
   },
   {
     "id": 1748000001013,
@@ -402,7 +402,7 @@
     "isCorrect": false,
     "hidden": false,
     "questionId": "1748000000104",
-    "nbClicked": 1
+    "nbClicked" : 0
   },
   {
     "id": 1748000001014,
@@ -411,6 +411,6 @@
     "isCorrect": false,
     "hidden": false,
     "questionId": "1748000000104",
-    "nbClicked": 2
+    "nbClicked" : 0
   }
 ]

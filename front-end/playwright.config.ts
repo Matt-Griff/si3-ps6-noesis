@@ -1,6 +1,7 @@
 import { PlaywrightTestConfig } from '@playwright/test';
 
 const config: PlaywrightTestConfig = {
+  timeout : 150000,
   reporter: [['html', { open: 'always' }]],
   use: {
     headless: false,
@@ -9,7 +10,7 @@ const config: PlaywrightTestConfig = {
     video: 'on-first-retry',
     screenshot: 'only-on-failure',
     launchOptions: {
-      slowMo: 200,
+      slowMo: 250,
     }
   },
 };

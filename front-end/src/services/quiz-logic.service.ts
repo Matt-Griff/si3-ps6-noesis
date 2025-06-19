@@ -46,7 +46,7 @@ export class QuizLogicService {
 
         setTimeout(() => {
           const toHide = question.answers.find(a => a.id === selectedOptionId);
-          if (toHide && question.numberOfErrors >= triedThreshold) {
+          if (toHide && toHide.nbClicked >= triedThreshold) {
             toHide.hidden = true;
           }
 
