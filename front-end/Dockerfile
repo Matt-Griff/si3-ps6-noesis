@@ -1,5 +1,7 @@
 FROM node:20.19-alpine3.21 AS build
 
+RUN apk add --no-cache curl
+
 WORKDIR /app
 
 COPY package*.json ./

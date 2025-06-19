@@ -7,7 +7,7 @@ services:
       - "8081:9428"
     image: "backend"
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9428/"]
+      test: ["CMD", "curl", "-f", "http://localhost:9428/api/status"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -21,5 +21,10 @@ services:
     ports:
       - "8080:80"
     image: "frontend"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
     depends_on:
       - backend
