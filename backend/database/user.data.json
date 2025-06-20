@@ -1,0 +1,204 @@
+[
+  {
+    "id": 1749983755281,
+    "surname": "Dubois",
+    "firstName": "Thomas",
+    "dateOfBirth": "1953-12-12",
+    "gender": "M",
+    "profilePicture": "https://plus.unsplash.com/premium_photo-1691003661034-270897091854?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "configurationProfile": {
+      "fontSize": "Medium",
+      "imageSize": "Medium",
+      "hintAfterXSeconds": 5,
+      "interactionReminderAfterXSeconds": 10,
+      "RemoveAnswerAfterXFails": 3,
+      "skipToNextQuestionAfterXFails": 3,
+      "confirmationBeforeValidation": true,
+      "maximumOfAnswersPerQuestion": 4
+    },
+    "dateOfCreation": "2025-06-15T10:35:52.877Z"
+  },
+  {
+    "id": 1749983881515,
+    "surname": "Robert",
+    "firstName": "Solène",
+    "dateOfBirth": "1948-03-15",
+    "gender": "F",
+    "profilePicture": "https://images.unsplash.com/photo-1616286608358-0e1b143f7d2f?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "configurationProfile": {
+      "fontSize": "Medium",
+      "imageSize": "Medium",
+      "hintAfterXSeconds": 5,
+      "interactionReminderAfterXSeconds": 10,
+      "RemoveAnswerAfterXFails": 3,
+      "skipToNextQuestionAfterXFails": 3,
+      "confirmationBeforeValidation": true,
+      "maximumOfAnswersPerQuestion": 4
+    },
+    "dateOfCreation": "2025-06-15T10:37:59.338Z"
+  },
+  {
+    "id": 1749984089123,
+    "surname": "Richard",
+    "firstName": "Samuel",
+    "dateOfBirth": "1947-09-22",
+    "gender": "M",
+    "profilePicture": "https://images.unsplash.com/photo-1612018883387-f29550e168e5?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "configurationProfile": {
+      "fontSize": "Medium",
+      "imageSize": "Medium",
+      "hintAfterXSeconds": 5,
+      "interactionReminderAfterXSeconds": 10,
+      "RemoveAnswerAfterXFails": 3,
+      "skipToNextQuestionAfterXFails": 3,
+      "confirmationBeforeValidation": true,
+      "maximumOfAnswersPerQuestion": 4
+    },
+    "dateOfCreation": "2025-06-15T10:41:26.308Z"
+  },
+  {
+    "id": 1749984175434,
+    "surname": "Martin",
+    "firstName": "Guillaume",
+    "dateOfBirth": "1951-04-23",
+    "gender": "M",
+    "profilePicture": "./assets/utilisateur.png",
+    "configurationProfile": {
+      "fontSize": "Medium",
+      "imageSize": "Medium",
+      "hintAfterXSeconds": 5,
+      "interactionReminderAfterXSeconds": 10,
+      "RemoveAnswerAfterXFails": 3,
+      "skipToNextQuestionAfterXFails": 3,
+      "confirmationBeforeValidation": true,
+      "maximumOfAnswersPerQuestion": 4
+    },
+    "dateOfCreation": "2025-06-15T10:42:53.766Z"
+  },
+  {
+    "id": 1749984349631,
+    "surname": "Laurent",
+    "firstName": "Marie",
+    "dateOfBirth": "1950-06-25",
+    "gender": "F",
+    "profilePicture": "https://static.vecteezy.com/system/resources/previews/042/717/859/large_2x/close-up-portrait-of-a-senior-old-black-african-american-woman-with-grey-hair-studio-isolated-on-white-background-photo.jpg",
+    "configurationProfile": {
+      "fontSize": "Medium",
+      "imageSize": "Medium",
+      "hintAfterXSeconds": 5,
+      "interactionReminderAfterXSeconds": 10,
+      "RemoveAnswerAfterXFails": 3,
+      "skipToNextQuestionAfterXFails": 3,
+      "confirmationBeforeValidation": true,
+      "maximumOfAnswersPerQuestion": 4
+    },
+    "dateOfCreation": "2025-06-15T10:45:47.580Z"
+  },
+  {
+    "id": 1749984406099,
+    "surname": "Durand",
+    "firstName": "Nicolas",
+    "dateOfBirth": "1951-01-17",
+    "gender": "F",
+    "profilePicture": "https://t4.ftcdn.net/jpg/00/58/54/07/360_F_58540776_2hIhJKUCrghGKszJhfeuul7hRpurV9RN.jpg",
+    "configurationProfile": {
+      "fontSize": "Medium",
+      "imageSize": "Medium",
+      "hintAfterXSeconds": 5,
+      "interactionReminderAfterXSeconds": 10,
+      "RemoveAnswerAfterXFails": 3,
+      "skipToNextQuestionAfterXFails": 3,
+      "confirmationBeforeValidation": true,
+      "maximumOfAnswersPerQuestion": 4
+    },
+    "dateOfCreation": "2025-06-15T10:46:44.369Z"
+  },
+  {
+    "id": 1750248522768,
+    "surname": "Donnadieu",
+    "firstName": "Adrienne",
+    "dateOfBirth": "1948-01-01",
+    "gender": "F",
+    "profilePicture": "./assets/utilisateur.png",
+    "configurationProfile": {
+      "fontSize": "Large",
+      "imageSize": "Large",
+      "hintAfterXSeconds": 5,
+      "interactionReminderAfterXSeconds": 10,
+      "RemoveAnswerAfterXFails": 2,
+      "skipToNextQuestionAfterXFails": 3,
+      "confirmationBeforeValidation": false,
+      "maximumOfAnswersPerQuestion": 4,
+      "RemoveAnswerAfterXFails_enabled": true,
+      "interactionReminderAfterXSeconds_enabled": true,
+      "skipToNextQuestionAfterXFails_enabled": true
+    },
+    "dateOfCreation": "2025-06-18T12:08:24.458Z"
+  },
+  {
+    "id": 1750250429328,
+    "surname": "tsst",
+    "firstName": "Honorine",
+    "dateOfBirth": "1949-01-01",
+    "gender": "F",
+    "profilePicture": "./assets/utilisateur.png",
+    "configurationProfile": {
+      "fontSize": "Large",
+      "imageSize": "Large",
+      "hintAfterXSeconds": 5,
+      "interactionReminderAfterXSeconds": 999,
+      "RemoveAnswerAfterXFails": 1,
+      "skipToNextQuestionAfterXFails": 3,
+      "confirmationBeforeValidation": true,
+      "maximumOfAnswersPerQuestion": 4,
+      "RemoveAnswerAfterXFails_enabled": true,
+      "interactionReminderAfterXSeconds_enabled": false,
+      "skipToNextQuestionAfterXFails_enabled": true
+    },
+    "dateOfCreation": "2025-06-18T12:39:33.687Z"
+  },
+  {
+    "id": 1750251463940,
+    "surname": "a",
+    "firstName": "Fernande",
+    "dateOfBirth": "1936-06-11",
+    "gender": "F",
+    "profilePicture": "./assets/utilisateur.png",
+    "configurationProfile": {
+      "RemoveAnswerAfterXFails_enabled": true,
+      "interactionReminderAfterXSeconds_enabled": true,
+      "skipToNextQuestionAfterXFails_enabled": true,
+      "hintAfterXSeconds": 20,
+      "interactionReminderAfterXSeconds": 15,
+      "RemoveAnswerAfterXFails": 2,
+      "skipToNextQuestionAfterXFails": 3,
+      "confirmationBeforeValidation": false,
+      "fontSize": "Large",
+      "imageSize": "Large",
+      "maximumOfAnswersPerQuestion": 4
+    },
+    "dateOfCreation": "2025-06-18T12:57:22.635Z"
+  },
+  {
+    "id": 1750252663418,
+    "surname": "a",
+    "firstName": "Michel",
+    "dateOfBirth": "1939-10-05",
+    "gender": "M",
+    "profilePicture": "./assets/utilisateur.png",
+    "configurationProfile": {
+      "RemoveAnswerAfterXFails_enabled": true,
+      "interactionReminderAfterXSeconds_enabled": true,
+      "skipToNextQuestionAfterXFails_enabled": true,
+      "hintAfterXSeconds": 5,
+      "interactionReminderAfterXSeconds": 10,
+      "RemoveAnswerAfterXFails": 2,
+      "skipToNextQuestionAfterXFails": 5,
+      "confirmationBeforeValidation": false,
+      "fontSize": "Large",
+      "imageSize": "Large",
+      "maximumOfAnswersPerQuestion": 4
+    },
+    "dateOfCreation": "2025-06-18T13:17:13.321Z"
+  }
+]
