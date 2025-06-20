@@ -143,3 +143,7 @@ Le port-forwarding est le même que pour l'exécution basique, le front-end va �
 Le heathchecking est également le même que pour l'exécution basique.
 
 A la fin des tests, les résultats sont stockés dans un volume `test-results` qui est monté ensuite dans le conteneur `playwright` pour que les résultats soient accessibles.
+
+### Run 
+
+Pour ce qui des run*.sh il faut mettre les fichiers en format de fin de ligne LF (Unix) et non pas CRLF (Windows). Pour cela, on peut utiliser la commande `dos2unix` sur les fichiers.

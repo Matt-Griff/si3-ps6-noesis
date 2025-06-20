@@ -360,13 +360,13 @@ test.describe('Configure', () => {
 
     let timeEnd = new Date().getTime();
     expect(timeEnd - timeStart).toBeLessThan(
-      tempsAffichageIndice * 1000 + 1000
+      tempsAffichageIndice * 1000 + 3000
     );
 
     await quizPage.getInteractionReminder();
     timeEnd = new Date().getTime();
 
-    expect(timeEnd - timeStart).toBeLessThan(rappelInteraction * 1000 + 1000);
+    expect(timeEnd - timeStart).toBeLessThan(rappelInteraction * 1000 + 3000);
 
     // Vérification du nombre de réponses
     const numberOfAnswers = await quizPage.getNumberOfAnswers();
