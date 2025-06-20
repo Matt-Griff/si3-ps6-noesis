@@ -1,0 +1,299 @@
+.configToggle.with-icon-aligned {
+  display: flex;
+  align-items: center;     /* 🔥 aligne verticalement tout */
+  justify-content: center;
+  gap: 10px;
+}
+
+.toggle-icon {
+  font-size: 20px;
+  opacity: 0.4;
+  transition: 0.2s;
+  user-select: none;
+}
+
+.toggle-icon.active {
+  opacity: 1;
+  font-weight: bold;
+}
+
+.toggle-icon.left.active {
+  color: #c62828; /* rouge pour ✗ */
+}
+
+.toggle-icon.right.active {
+  color: #2e7d32;
+  font-weight: bold; /* vert pour ✓ */
+}
+
+
+.configToggle.with-icon .toggle-status-icon::before {
+  content: '';
+}
+
+.configToggle.with-icon input:not(:checked) + .slider ~ .toggle-status-icon {
+  color: #c62828; /* rouge désactivé */
+}
+
+.save-message {
+  margin-top: 1rem;
+  text-align: center;
+  color: #155724;
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+  padding: 10px 15px;
+  border-radius: 5px;
+  font-weight: bold;
+  animation: fadeOut 4s forwards;
+}
+
+
+
+
+
+.info-icon {
+  background-color: #fff420;
+  color: rgb(5, 10, 74);
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  font-size: 12px;
+  text-align: center;
+  line-height: 16px;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  width: 220px;
+  background-color: #333;
+  color: #fff;
+  text-align: left;
+  padding: 8px;
+  border-radius: 6px;
+  position: absolute;
+  z-index: 10;
+  font-size: medium;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.info-icon-wrapper:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+
+
+
+.configSettingsParam {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  width: 100%;
+}
+
+
+
+.configSettingsDescription {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.configSettingsTitle {
+  padding-left: 10px;
+  padding-right: 10px;
+  font-size: 25px;
+}
+
+
+.configAide {
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+}
+
+.buttonContainer {
+  display: flex;
+  justify-content: space-evenly;
+  height: 100%;
+  align-items: center;
+  width: 100%;
+  border-radius: 5px;
+}
+
+#backButton {
+  background-color: #d84315;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 10px 5px 10px;
+  cursor: pointer;
+}
+
+.buttonContainer > button {
+  width: 40%;
+  height: 80%;
+  font-size: 20px;
+}
+
+#saveButton {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding:15px;
+  height: 100%;
+  cursor: pointer;
+}
+
+.configAideTitle {
+  font-size: 25px;
+  padding-left: 10px;
+  padding-top: 10px;
+  margin-bottom: 20px;
+}
+
+.configAideParam {
+  margin-left: 10px;
+}
+
+
+.configTailleTexte {
+  width: calc(100% - 10px);
+  height: calc(100% - 10px);
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  padding-top: 10px;
+  padding-left: 10px;
+}
+
+.config1 {
+  height: 100%;
+  width: 100%;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.configContainerTitle {
+  margin-bottom: 10px;
+  font-weight: bold;
+  text-align: center;
+  background-color: #00008b;
+  color: white;
+  padding: 5px 20px 5px 20px;
+  font-size: 20px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 10px 0;
+  padding-left: 10px;
+}
+
+.configContainerParam {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 100%;
+  gap: 5px;
+}
+
+.configParamButton {
+  background-color: #a0d1ff;
+  color: black;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 10px 5px 10px;
+  cursor: pointer;
+}
+
+.color1 {
+  background-color: #28a745;
+}
+
+.color2 {
+  background-color: #ffc107;
+}
+
+.color3 {
+  background-color: #d84315;
+}
+
+@media (max-width: 900px) {
+  .quizNumberConfig {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .quizNumberConfig > div {
+    width: 100%;
+  }
+}
+
+.config1 > .configSettingsTitle {
+  padding-left: 10px;
+  padding-right: 10px;
+  width: calc(100% - 20px);
+}
+
+.configTailleTexteParam {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  width: 100%;
+}
+
+.large-slider {
+  width: 50%;
+  height: 30px;
+}
+
+.large-select {
+  width: 50%;
+  height: 40px;
+  font-size: 1.2em;
+}
+
+#saveButton:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.back-button {
+  background-color: #00008b;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-size: 20px;
+  flex: 0 0 auto;
+  margin-left: 5px;
+}
+
+.font-size-container{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.font-size-preview{
+  background-color: #f5f5f5;
+  padding: 5px;
+  border-radius: 5px;
+}

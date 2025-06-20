@@ -6,7 +6,7 @@ import { FontSize, ImageSize, ConfigurationProfile } from 'src/models/configurat
 @Component({
   selector: 'app-user-configuration-profile',
   templateUrl: './user-configuration-profile.component.html',
-  styleUrls: ['./user-configuration-profile.component.scss']
+  styleUrls: ['./user-configuration-profile.component.scss', './user-configuration-profile.scss']
 })
 export class UserConfigurationProfileComponent implements OnInit {
   private formBuilder = inject(FormBuilder);

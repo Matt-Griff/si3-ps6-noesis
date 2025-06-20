@@ -1,3 +1,12 @@
-import { environment } from "environments/environment";
+import { environment } from 'src/environments/environment';
 
-export const testUrl = environment.frontendUrl;
+let testUrl2: string;
+
+// Prefer runtime env variable if available
+if (process.env['URL']) {
+  testUrl2 = process.env['URL'];
+} else {
+  testUrl2 = environment.frontendUrl;
+}
+
+export const testUrl = testUrl2;
