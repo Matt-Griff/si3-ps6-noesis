@@ -239,6 +239,10 @@ export class quizPage implements OnInit, OnDestroy{
       return;
     }
 
+    if(this.quiz.questions[this.questionNumberInt()].showNextButton){
+      return;
+    }
+
     console.log(`clickAnswer() → questionId: ${questionId}, answerId: ${answerId}`);
     if (!this.answerDisabled) {
       const question = this.quiz.questions[this.questionNumberInt()];
