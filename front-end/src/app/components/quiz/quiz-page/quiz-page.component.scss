@@ -117,3 +117,35 @@ li:hover {
   overflow: hidden;
   position: relative;
 }
+
+.next-btn {
+  z-index: 99;
+  display: flex;
+  position: relative;
+  right: 0;
+  color: white;
+  font-size: 4vw;
+  font-weight: bold;
+  align-items: center;
+  gap: 10px;
+  background-color: green;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border: none;
+  cursor: pointer;
+  justify-content: center;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.next-button {
+  display: flex;
+  position: absolute; 
+  justify-content: center;
+  left: 44vw;
+  top: 25vh;
+}
+
+.next-btn:hover {
+  background-color: #45a049;
+}
