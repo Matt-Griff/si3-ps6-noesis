@@ -1,4 +1,4 @@
 export const environment = {
-    backendUrl : 'http://back:9428/api',
-    frontendUrl: 'http://front:80',
+    backendUrl : 'http://backend:9428/api',
+    frontendUrl: 'http://frontend:80',
 };

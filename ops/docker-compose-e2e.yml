@@ -2,8 +2,8 @@ services:
   backend:
     build:
       context: ../backend
-      dockerfile: Dockerfile
-    image: "backend"
+      dockerfile: Dockerfile.playwright
+    image: "backend-e2e"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9428/"]
       interval: 30s
@@ -11,8 +11,6 @@ services:
       retries: 3
     volumes:
       - ../backend/database:/app/database
-    networks:
-      - back
     
   frontend:
     build:
@@ -20,11 +18,9 @@ services:
       dockerfile: Dockerfile
       args:
         NODE_ENV: docker-test
-    image: "frontend"
+    image: "frontend-e2e"
     depends_on:
       - backend
-    networks:
-      - front
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:80/"]
       interval: 1m30s
@@ -41,14 +37,5 @@ services:
     image: "playwright"
     depends_on:
       - frontend
-    networks:
-      - front
     volumes:
-      - ./test_results:/app/playwright-report
-
-
-networks:
-  front:
-    driver: bridge
-  back:
-    driver: bridge
+      - ./test_results:/app/e2e-results
