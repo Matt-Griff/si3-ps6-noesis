@@ -40,6 +40,15 @@ Apres avoir défini nos 3 critères nous avons lister chacune de nos fonctionali
 
 ## Scénarios de tests 
 
+
+### 1er scénario vérfication adapatabilité du jeu selon la configuration de l'accueilli
+
+Pour ce premier scénario nous testons tout dabord la création d'un nouveau profil accueilli. Puis une configuration précise lui sera enregsitrée (avec l'ensemble des champs paramètrables activés). L'objectif ici va être dans un seocnd temps de jouer à un quiz simple et de vérifier que l'ensemble des paramètres sont bien pris en compte pour adapter l'affichage des éléments du jeu comme la taille des textes, la taille des images, les temps d'apparitions de l'indice et du texte d'encouragement. La modale de confirmation avant de valider sa réponse...
+Ce scénario est essentiel puisque qu'il teste 3 des 4 fonctionnalités jugeés les plus primordiales selon nos critères.
+
+### 2e scénario vérifier les statistiques après une partie
+
+Tout dabord dans ce scénario on s'assure de la conformité de la page des statistiques avant même de jouer à un quiz. On test l'ensemble des éléments de la page à commencer si on est bien sur la page correspondante de l'accueilli sélectionné, puis on vérifie l'existence du graphique et de l'historique récapitulant les tentatives. On va se connecter en tant que ce même accueilli et jouer à un quiz simple. On s'assure de répondre juste seuelement à une question sur les deux et de n'utiliser aucun indice. Une fois le quiz terminé on vérifie la page de statistiques 
 ### Creation d'un utilisateur
 
 La configuration du profil d'un utilisateur a été jugé comme l'une de nos features les plus importantes car elle permet d'adapter l'expérience de jeu en fonction du stade de la maladie de l'accueilli. Afin de tester cette fonctionnalité, nous avons mis au point un scénario. Celui-ci permet depuis la page de selection des profils d'aller sur la configuration d'un utilisateur, de modifier chacun de ses champs puis de sauvegarder, enfin on retourne sur la page de selections afin de revenir sur la configuration de ce même utilisateur afin de s'assurer que la modification a bien été sauvegardé pour l'ensemble des champs.
