@@ -40,7 +40,6 @@ Apres avoir défini nos 3 critères nous avons lister chacune de nos fonctionali
 
 ## Scénarios de tests 
 
-
 ### 1er scénario vérfication adapatabilité du jeu selon la configuration de l'accueilli
 
 Pour ce premier scénario nous testons tout dabord la création d'un nouveau profil accueilli. Puis une configuration précise lui sera enregsitrée (avec l'ensemble des champs paramètrables activés). L'objectif ici va être dans un seocnd temps de jouer à un quiz simple et de vérifier que l'ensemble des paramètres sont bien pris en compte pour adapter l'affichage des éléments du jeu comme la taille des textes, la taille des images, les temps d'apparitions de l'indice et du texte d'encouragement. La modale de confirmation avant de valider sa réponse...
@@ -67,6 +66,14 @@ On ne vérifie pas que des données soient présentes puisqu'il est possible qu'
 Le second test commence d'abord par jouer au premier quiz de la liste, il comporte 2 questions, le but ici va être de vérifier que les données récupérées à la fin de ce dernier seront exactes.
 La première question sera répondue correctement, la seconde question sera répondue incorrectement.
 Ensuite, on va bien vérifier que le score de l'accueilli sur le dernier quiz joué est bien de 50% et qu'un nouveau point a été ajouté dans le graphique des performances de l'accueilli.
+
+## Créer un quiz et y jouer:
+Après avoir cliqué sur le bouton "Nouveau quiz" dans la barre de navigation, on tente d’enregistrer un quiz sans remplir les champs requis. Un message d’erreur est alors attendu. Tout au long du test, on essaie d’enregistrer le quiz avec des champs obligatoires laissés vides afin de vérifier si les messages d’erreur s’affichent correctement, ce qui permet de s'assurer que les contraintes de validation sont bien appliquées.
+Dans un second temps, on teste l’ajout de questions en cliquant sur le bouton "Ajouter une question". On renseigne alors le texte de la question, l’indice ainsi que le niveau de difficulté.
+Les contraintes liées aux questions sont également vérifiées : on essaie d’ajouter une question vide ou un nombre insuffisant de questions (par exemple une seule au lieu des deux minimum requises). Enfin, on procède à l’enregistrement du quiz puis on retourne à la page d’accueil.
+Enfin, on se connecte en tant qu’accueilli (Jean Lia), puis on sélectionne le quiz créé pour le lancer. On s’assure alors que les questions affichées correspondent bien à celles saisies lors de la création.
+En résumé, ce test permet de valider la création d'un quiz et le fait qu'on puisse y jouer après.
+Étant donné que le but de notre projet est de proposer un site web avec des quiz adaptatifs et personnalisés, cette fonctionnalité a été jugée essentielle à tester. Elle permet de garantir que la création d’un quiz respecte bien les contraintes attendues et que l’affichage côté accueilli est conforme aux données saisies. Cela contribue directement à la bien être utilisateur et à l'adaptabilité à la maladie.
 
 ## Partie Docker
 
