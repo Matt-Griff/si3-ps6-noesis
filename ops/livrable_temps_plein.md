@@ -40,16 +40,12 @@ Apres avoir défini nos 3 critères nous avons lister chacune de nos fonctionali
 
 ## Scénarios de tests 
 
-### 1er scénario vérfication adapatabilité du jeu selon la configuration de l'accueilli
+### Vérfication adapatabilité du jeu selon la configuration d'un accueilli
 
 Pour ce premier scénario nous testons tout dabord la création d'un nouveau profil accueilli. Puis une configuration précise lui sera enregsitrée (avec l'ensemble des champs paramètrables activés). L'objectif ici va être dans un seocnd temps de jouer à un quiz simple et de vérifier que l'ensemble des paramètres sont bien pris en compte pour adapter l'affichage des éléments du jeu comme la taille des textes, la taille des images, les temps d'apparitions de l'indice et du texte d'encouragement. La modale de confirmation avant de valider sa réponse...
 Ce scénario est essentiel puisque qu'il teste 3 des 4 fonctionnalités jugeés les plus primordiales selon nos critères.
 
-### 2e scénario vérifier les statistiques après une partie
-
-Tout dabord dans ce scénario on s'assure de la conformité de la page des statistiques avant même de jouer à un quiz. On test l'ensemble des éléments de la page à commencer si on est bien sur la page correspondante de l'accueilli sélectionné, puis on vérifie l'existence du graphique et de l'historique récapitulant les tentatives. On va se connecter en tant que ce même accueilli et jouer à un quiz simple. On s'assure de répondre juste seuelement à une question sur les deux et de n'utiliser aucun indice. Une fois le quiz terminé on vérifie la page de statistiques 
-
-### Statistiques d'un accueilli
+### Vérification des statistiques après une partie
 
 La visualisation des statistiques d'un accueilli sur ses performances lors des quiz est également une fonctionnnalité importante dans le cadre du Persona d'un accompagnant. Nous avons donc mis en place un scénario de test qui permet de vérifier que les statistiques sont, dans un premier temps, bien affichées sur la page de statistiques d'un accueilli en particulier, puis que ces dernières se mettent à jour en fonction des quiz joués par l'accueilli.
 
@@ -64,7 +60,8 @@ Le second test commence d'abord par jouer au premier quiz de la liste, il compor
 La première question sera répondue correctement, la seconde question sera répondue incorrectement.
 Ensuite, on va bien vérifier que le score de l'accueilli sur le dernier quiz joué est bien de 50% et qu'un nouveau point a été ajouté dans le graphique des performances de l'accueilli.
 
-## Créer un quiz et y jouer:
+### Créer un quiz et y jouer
+
 Après avoir cliqué sur le bouton "Nouveau quiz" dans la barre de navigation, on tente d’enregistrer un quiz sans remplir les champs requis. Un message d’erreur est alors attendu. Tout au long du test, on essaie d’enregistrer le quiz avec des champs obligatoires laissés vides afin de vérifier si les messages d’erreur s’affichent correctement, ce qui permet de s'assurer que les contraintes de validation sont bien appliquées.
 Dans un second temps, on teste l’ajout de questions en cliquant sur le bouton "Ajouter une question". On renseigne alors le texte de la question, l’indice ainsi que le niveau de difficulté.
 Les contraintes liées aux questions sont également vérifiées : on essaie d’ajouter une question vide ou un nombre insuffisant de questions (par exemple une seule au lieu des deux minimum requises). Enfin, on procède à l’enregistrement du quiz puis on retourne à la page d’accueil.
